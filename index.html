@@ -213,13 +213,19 @@
       margin-right: 0.4rem;
     }
 
+    .shop-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
     .shop-btn {
       background: transparent;
       border: 1px solid var(--accent);
       color: var(--accent);
-      padding: 0.45rem 1rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: bold;
       cursor: pointer;
       transition: all 0.2s;
@@ -227,6 +233,16 @@
 
     .shop-btn:hover {
       background: var(--accent);
+      color: #0f172a;
+    }
+
+    .shop-btn.secondary {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .shop-btn.secondary:hover {
+      background: #38bdf8;
       color: #0f172a;
     }
 
@@ -609,7 +625,10 @@
             <span class="shop-tag">開運選物推薦</span>
             <span id="shopProductText">琥珀甜橙木質調擴香瓶（提升職場行動力與正能量）</span>
           </div>
-          <button class="shop-btn" onclick="simulateAffiliateClick()">查看開運好物 →</button>
+          <div class="shop-actions">
+            <button class="shop-btn" onclick="openAffiliateLink('pinkoi')">Pinkoi 找設計款 →</button>
+            <button class="shop-btn secondary" onclick="openAffiliateLink('shopee')">蝦皮比價導購 →</button>
+          </div>
         </div>
       </div>
     </section>
@@ -728,17 +747,19 @@
     ];
 
     const luckyColorsPool = [
-      { name: "琥珀暖陽橘", hex: "#f59e0b", advice: "注入行動力與熱情，今天適合大膽表達想法、主動開啟新計畫。", product: "琥珀甜橙木質調擴香瓶（提升職場行動力與正能量）" },
-      { name: "靜謐星空藍", hex: "#3b82f6", advice: "幫助思緒沉澱與冷靜判斷，適合處理需要專注與邏輯的任務。", product: "海藍寶極簡純銀手鍊（穩定溝通磁場、助冷靜決策）" },
-      { name: "薰衣草淡紫", hex: "#a78bfa", advice: "提升直覺力與靈感，隨身搭配一點紫色小物能帶來意想不到的貴人運。", product: "天然紫水晶滾珠精油瓶（舒緩思緒、招貴人靈感）" },
-      { name: "森林鼠尾草綠", hex: "#10b981", advice: "帶來療癒與平衡能量，遇到壓力時深呼吸，保持自己的步調最順利。", product: "鼠尾草雪松療癒大豆蠟燭（淨化空間壓力、平衡身心）" },
-      { name: "珊瑚蜜桃粉", hex: "#fb7185", advice: "軟化溝通時的銳氣，今天在人際互動與感情交流上會特別順心。", product: "粉晶玫瑰保濕護手霜（增添柔和魅力與好人緣）" },
-      { name: "奶油珍珠白", hex: "#f8fafc", advice: "象徵歸零與純粹，適合整理環境與心情，為自己騰出迎接好運的空間。", product: "白水晶碎石消磁小夜燈（淨化負能量、提升睡眠品質）" },
-      { name: "焦糖奶茶棕", hex: "#b45309", advice: "穩定踏實的大地能量，能讓你做決定更果斷，財運與工作運同步加分。", product: "虎眼石皮革編織手環（增強自信決斷力與穩健財運）" },
-      { name: "薄荷蘇打青", hex: "#2dd4bf", advice: "帶來清新與好心情，遇到突發狀況也能幽默化解、輕鬆過關。", product: "青檸羅勒隨身淡香水（保持全天清爽好心情）" },
-      { name: "皇家酒釀紅", hex: "#e11d48", advice: "增強自信與氣場，適合在重要場合展現專業實力，吸引目光與肯定。", product: "石榴石絲絨質感卡夾（強化個人氣場與職場自信）" },
-      { name: "檸檬晨光黃", hex: "#facc15", advice: "點亮創意思維與樂觀心態，今天多微笑會替你招來許多小確幸。", product: "黃水晶招財桌面擺飾（聚集偏財好運與創意思維）" }
+      { name: "琥珀暖陽橘", hex: "#f59e0b", advice: "注入行動力與熱情，今天適合大膽表達想法、主動開啟新計畫。", product: "琥珀甜橙木質調擴香瓶（提升職場行動力與正能量）", keyword: "擴香瓶" },
+      { name: "靜謐星空藍", hex: "#3b82f6", advice: "幫助思緒沉澱與冷靜判斷，適合處理需要專注與邏輯的任務。", product: "海藍寶極簡純銀手鍊（穩定溝通磁場、助冷靜決策）", keyword: "海藍寶手鍊" },
+      { name: "薰衣草淡紫", hex: "#a78bfa", advice: "提升直覺力與靈感，隨身搭配一點紫色小物能帶來意想不到的貴人運。", product: "天然紫水晶滾珠精油瓶（舒緩思緒、招貴人靈感）", keyword: "紫水晶" },
+      { name: "森林鼠尾草綠", hex: "#10b981", advice: "帶來療癒與平衡能量，遇到壓力時深呼吸，保持自己的步調最順利。", product: "鼠尾草雪松療癒大豆蠟燭（淨化空間壓力、平衡身心）", keyword: "香氛蠟燭" },
+      { name: "珊瑚蜜桃粉", hex: "#fb7185", advice: "軟化溝通時的銳氣，今天在人際互動與感情交流上會特別順心。", product: "粉晶玫瑰保濕護手霜（增添柔和魅力與好人緣）", keyword: "粉晶" },
+      { name: "奶油珍珠白", hex: "#f8fafc", advice: "象徵歸零與純粹，適合整理環境與心情，為自己騰出迎接好運的空間。", product: "白水晶碎石消磁小夜燈（淨化負能量、提升睡眠品質）", keyword: "白水晶小夜燈" },
+      { name: "焦糖奶茶棕", hex: "#b45309", advice: "穩定踏實的大地能量，能讓你做決定更果斷，財運與工作運同步加分。", product: "虎眼石皮革編織手環（增強自信決斷力與穩健財運）", keyword: "虎眼石手鍊" },
+      { name: "薄荷蘇打青", hex: "#2dd4bf", advice: "帶來清新與好心情，遇到突發狀況也能幽默化解、輕鬆過關。", product: "青檸羅勒隨身淡香水（保持全天清爽好心情）", keyword: "淡香水" },
+      { name: "皇家酒釀紅", hex: "#e11d48", advice: "增強自信與氣場，適合在重要場合展現專業實力，吸引目光與肯定。", product: "石榴石絲絨質感卡夾（強化個人氣場與職場自信）", keyword: "石榴石" },
+      { name: "檸檬晨光黃", hex: "#facc15", advice: "點亮創意思維與樂觀心態，今天多微笑會替你招來許多小確幸。", product: "黃水晶招財桌面擺飾（聚集偏財好運與創意思維）", keyword: "黃水晶" }
     ];
+
+    let currentSearchKeyword = "擴香瓶";
 
     const zodiacData = [
       {
@@ -920,6 +941,7 @@
           colorNameEl.textContent = `${finalColor.name} ｜ 幸運數字：${luckyNum}`;
           adviceEl.textContent = `開運小語：${finalColor.advice}`;
           shopProductText.textContent = finalColor.product;
+          currentSearchKeyword = finalColor.keyword;
 
           btn.disabled = false;
           btn.textContent = "✨ 再抽一次";
@@ -927,22 +949,27 @@
       }, 75);
     }
 
-    function simulateAffiliateClick() {
+    function openAffiliateLink(platform) {
       const productText = document.getElementById("shopProductText").textContent;
-      const keyword = encodeURIComponent(productText.split("（")[0]);
-      const pinkoiUrl = `https://www.pinkoi.com/search?q=${keyword}`;
+      const encodedKw = encodeURIComponent(currentSearchKeyword);
+
+      const targetUrl = platform === "pinkoi"
+        ? `https://www.pinkoi.com/search?q=${encodedKw}`
+        : `https://shopee.tw/search?keyword=${encodedKw}`;
+
+      const platformName = platform === "pinkoi" ? "Pinkoi 設計館" : "蝦皮購物";
 
       const confirmGo = confirm(
         `【聯盟行銷 Affiliate 導購模組展示】\n\n` +
         `📦 推薦選品：${productText}\n` +
-        `💰 合作電商分潤率：12%（成交一筆預估分潤 NT$ 70）\n` +
+        `🔍 電商搜尋關鍵字：「${currentSearchKeyword}」（確保精準命中商品）\n` +
+        `💰 合作平台（${platformName}）預估分潤率：12%\n` +
         `🔗 追蹤參數：?utm_source=zodiac_guide&aff_id=demo2026\n\n` +
-        `按「確定」可實際開啟 Pinkoi 設計館搜尋結果頁，\n` +
-        `按「取消」則留在目前簡報畫面。`
+        `按「確定」立即前往 ${platformName} 查看搜尋結果！`
       );
 
       if (confirmGo) {
-        window.open(pinkoiUrl, "_blank");
+        window.open(targetUrl, "_blank");
       }
     }
 
