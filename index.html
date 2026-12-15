@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>星空探索｜十二星座全解析互動指南</title>
+  <title>星空探索｜十二星座全解析與個人化開運生活平台</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -11,6 +11,7 @@
       --bg-card-hover: #334155;
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.15);
+      --vip-purple: #8b5cf6;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: #334155;
@@ -27,7 +28,7 @@
       background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg-dark) 70%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 2rem 1rem;
+      padding: 2rem 1rem 4rem;
       line-height: 1.7;
     }
 
@@ -42,18 +43,18 @@
     }
 
     header h1 {
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       color: var(--accent);
       letter-spacing: 2px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
     header p {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
-    /* 今日星座幸運色抽籤區塊 */
+    /* 商業模組 1：今日幸運色抽籤 + 開運好物導購 */
     .lucky-banner {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(49, 46, 129, 0.65));
       border: 1px solid rgba(245, 158, 11, 0.45);
@@ -116,31 +117,30 @@
       box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
     }
 
-    .draw-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
     .lucky-result {
       display: none;
       margin-top: 1.25rem;
       padding-top: 1.25rem;
       border-top: 1px dashed rgba(148, 163, 184, 0.3);
-      align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 1.1rem;
       animation: fadeIn 0.35s ease;
     }
 
+    .lucky-main-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
     .color-swatch {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       border: 3px solid #ffffff;
       box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
       flex-shrink: 0;
-      transition: background-color 0.2s;
     }
 
     .lucky-details {
@@ -155,17 +155,61 @@
       font-size: 0.8rem;
       padding: 0.15rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .lucky-details h3 {
       font-size: 1.2rem;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
 
     .lucky-details p {
       color: #cbd5e1;
       font-size: 0.95rem;
+    }
+
+    /* 導購選物小卡 */
+    .shop-recommend-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .shop-info {
+      font-size: 0.92rem;
+    }
+
+    .shop-tag {
+      background: #10b981;
+      color: #064e3b;
+      font-weight: bold;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+    }
+
+    .shop-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .shop-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
     }
 
     /* 第一階段：十二星座網格 */
@@ -276,10 +320,10 @@
       font-weight: bold;
     }
 
-    /* 7大分類按鈕列 */
+    /* 7大免費分類 + 第8項 VIP 付費鎖定按鈕 */
     .category-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 0.75rem;
       margin-bottom: 1.5rem;
     }
@@ -309,6 +353,17 @@
       box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
     }
 
+    .tab-btn.vip-tab {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(245, 158, 11, 0.15));
+      border-color: var(--vip-purple);
+      color: #ddd6fe;
+    }
+
+    .tab-btn.vip-tab:hover {
+      background: var(--vip-purple);
+      color: #ffffff;
+    }
+
     /* 內容顯示卡片 */
     .content-box {
       background: var(--bg-card);
@@ -332,6 +387,162 @@
       white-space: pre-line;
     }
 
+    /* 商業模組 3：營運商業模式與營收試算面板 */
+    .bm-section {
+      margin-top: 3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .bm-toggle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .bm-toggle-header h3 {
+      color: #38bdf8;
+      font-size: 1.15rem;
+    }
+
+    .bm-content {
+      display: none;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .bm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .bm-card {
+      background: var(--bg-dark);
+      padding: 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .bm-card h4 {
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .bm-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .simulator-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .slider-row {
+      margin: 0.9rem 0;
+    }
+
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: #38bdf8;
+    }
+
+    .revenue-result {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(56, 189, 248, 0.3);
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .rev-num {
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    /* 商業模組 2：VIP 訂閱彈出視窗 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 999;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--vip-purple);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 1.8rem;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-box h3 {
+      color: #c4b5fd;
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .plan-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .plan-item.featured {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .plan-price {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin: 0.4rem 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -341,16 +552,16 @@
 <body>
   <div class="container">
     <header>
-      <h1>✨ 十二星座深度探索指南</h1>
-      <p id="headerSubtitle">請先點選一個你想了解的星座，進入專屬解析頁面</p>
+      <h1>✨ 十二星座深度探索與個人化開運平台</h1>
+      <p id="headerSubtitle">免費探索 12 星座 7 大心理維度，結合每日開運選物與進階星盤諮詢</p>
     </header>
 
-    <!-- 今日星座幸運色抽籤功能 -->
+    <!-- 商業模組 1：今日星座幸運色抽籤 + 情境導購變現 -->
     <section class="lucky-banner">
       <div class="lucky-header">
         <div class="lucky-title-group">
           <h2>🎨 今日星座幸運色抽籤</h2>
-          <p>選擇你的星座，抽取專屬今日開運色彩與能量指引</p>
+          <p>每日高頻互動留存機制（Retention）＋ 個人化開運好物推薦</p>
         </div>
         <div class="draw-controls">
           <select id="luckyZodiacSelect" class="zodiac-select"></select>
@@ -359,11 +570,22 @@
       </div>
 
       <div id="luckyResult" class="lucky-result">
-        <div id="colorSwatch" class="color-swatch"></div>
-        <div class="lucky-details">
-          <span id="luckyBadge" class="lucky-badge">今日專屬色票</span>
-          <h3 id="luckyColorName">琥珀暖陽橘 ｜ 幸運數字：7</h3>
-          <p id="luckyAdvice">開運小語：今天適合主動出擊，溫暖明亮的色調能為你帶來好人緣與靈感。</p>
+        <div class="lucky-main-row">
+          <div id="colorSwatch" class="color-swatch"></div>
+          <div class="lucky-details">
+            <span id="luckyBadge" class="lucky-badge">今日專屬色票</span>
+            <h3 id="luckyColorName">琥珀暖陽橘 ｜ 幸運數字：7</h3>
+            <p id="luckyAdvice">開運小語：今天適合主動出擊。</p>
+          </div>
+        </div>
+
+        <!-- 情境電商導購區塊 -->
+        <div class="shop-recommend-card">
+          <div class="shop-info">
+            <span class="shop-tag">開運選物推薦</span>
+            <span id="shopProductText">琥珀柑橘能量香氛蠟燭（提升今日行動氣場）</span>
+          </div>
+          <button class="shop-btn" onclick="simulateAffiliateClick()">查看開運好物 →</button>
         </div>
       </div>
     </section>
@@ -371,7 +593,7 @@
     <!-- 畫面一：選擇星座 -->
     <main id="zodiacGrid" class="zodiac-grid"></main>
 
-    <!-- 畫面二：7大分類解析 -->
+    <!-- 畫面二：7大免費分類 + VIP 付費解鎖 -->
     <section id="detailView" class="detail-view">
       <div class="top-bar">
         <div class="selected-info">
@@ -391,6 +613,83 @@
         <p class="content-text" id="contentText"></p>
       </div>
     </section>
+
+    <!-- 商業模組 3：商業模式架構與營收試算（作業展示用） -->
+    <section class="bm-section">
+      <div class="bm-toggle-header" onclick="toggleBM()">
+        <h3>📊 商業模式解析與營收試算模型（點擊展開／收合）</h3>
+        <span style="color: #94a3b8; font-size: 0.9rem;">Freemium 訂閱制 ＋ 導購分潤雙引擎 ▼</span>
+      </div>
+
+      <div id="bmContent" class="bm-content">
+        <div class="bm-grid">
+          <div class="bm-card">
+            <h4>1. 流量獲取（免費引流層）</h4>
+            <p>提供 12 星座 7 大核心解析與每日幸運色抽籤，零門檻吸引年輕族群分享與每日回訪。</p>
+          </div>
+          <div class="bm-card">
+            <h4>2. 導購變現（Affiliate 分潤）</h4>
+            <p>依據每日抽出的幸運色，精準推薦香氛、水晶飾品與療癒小物，賺取電商平台 8%～15% 導購佣金。</p>
+          </div>
+          <div class="bm-card">
+            <h4>3. 訂閱制變現（Freemium VIP）</h4>
+            <p>進階「雙人星盤深度合盤」與「年度流年運勢報告」採單次解鎖或月費訂閱，創造高毛利數位營收。</p>
+          </div>
+        </div>
+
+        <div class="simulator-box">
+          <strong style="color: #38bdf8;">💰 互動月營收試算模擬器</strong>
+          <div class="slider-row">
+            <label><span>每月活躍訪客數（MAU）</span><span id="mauVal">10,000 人</span></label>
+            <input type="range" id="mauSlider" min="1000" max="50000" step="1000" value="10000" oninput="calcRevenue()">
+          </div>
+          <div class="slider-row">
+            <label><span>VIP 付費轉換率（目標 2%～8%）</span><span id="convVal">3%</span></label>
+            <input type="range" id="convSlider" min="1" max="15" step="1" value="3" oninput="calcRevenue()">
+          </div>
+          <div class="revenue-result">
+            <div>
+              <div style="font-size: 0.85rem; color: #94a3b8;">VIP 訂閱月營收（客單價 $199）</div>
+              <div class="rev-num" id="subRev">NT$ 59,700</div>
+            </div>
+            <div>
+              <div style="font-size: 0.85rem; color: #94a3b8;">開運選物導購預估佣金</div>
+              <div class="rev-num" id="affRev">NT$ 18,000</div>
+            </div>
+            <div>
+              <div style="font-size: 0.85rem; color: #94a3b8;">預估總月營收</div>
+              <div class="rev-num" style="color: #f59e0b;" id="totalRev">NT$ 77,700</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 商業模組 2：VIP 付費解鎖彈窗 -->
+  <div id="vipModal" class="modal-overlay" onclick="closeVipModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3>🔮 解鎖專屬「雙人星盤合盤 × 流年深度報告」</h3>
+      <p style="color: #cbd5e1; font-size: 0.92rem;">
+        此為 <strong>Freemium 商業模式展示</strong>：基礎 7 大解析永久免費，進階個人化占星報告採會員訂閱制。
+      </p>
+      <div class="plan-cards">
+        <div class="plan-item">
+          <div style="color: #94a3b8; font-size: 0.85rem;">單次體驗方案</div>
+          <div class="plan-price">NT$ 99</div>
+          <div style="font-size: 0.82rem; color: #cbd5e1;">解鎖單一星座完整報告</div>
+        </div>
+        <div class="plan-item featured">
+          <div style="color: #f59e0b; font-size: 0.85rem; font-weight: bold;">🔥 熱門星象 VIP 月費</div>
+          <div class="plan-price">NT$ 199 / 月</div>
+          <div style="font-size: 0.82rem; color: #cbd5e1;">無限次雙人合盤＋每月運勢</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="back-btn" onclick="document.getElementById('vipModal').style.display='none'">先看免費內容</button>
+        <button class="draw-btn" onclick="demoVipUnlock()">體驗模擬解鎖</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -405,16 +704,16 @@
     ];
 
     const luckyColorsPool = [
-      { name: "琥珀暖陽橘", hex: "#f59e0b", advice: "注入行動力與熱情，今天適合大膽表達想法、主動開啟新計畫。" },
-      { name: "靜謐星空藍", hex: "#3b82f6", advice: "幫助思緒沉澱與冷靜判斷，適合處理需要專注與邏輯的任務。" },
-      { name: "薰衣草淡紫", hex: "#a78bfa", advice: "提升直覺力與靈感，隨身搭配一點紫色小物能帶來意想不到的貴人運。" },
-      { name: "森林鼠尾草綠", hex: "#10b981", advice: "帶來療癒與平衡能量，遇到壓力時深呼吸，保持自己的步調最順利。" },
-      { name: "珊瑚蜜桃粉", hex: "#fb7185", advice: "軟化溝通時的銳氣，今天在人際互動與感情交流上會特別順心。" },
-      { name: "奶油珍珠白", hex: "#f8fafc", advice: "象徵歸零與純粹，適合整理環境與心情，為自己騰出迎接好運的空間。" },
-      { name: "焦糖奶茶棕", hex: "#b45309", advice: "穩定踏實的大地能量，能讓你做決定更果斷，財運與工作運同步加分。" },
-      { name: "薄荷蘇打青", hex: "#2dd4bf", advice: "帶來清新與好心情，遇到突發狀況也能幽默化解、輕鬆過關。" },
-      { name: "皇家酒釀紅", hex: "#e11d48", advice: "增強自信與氣場，適合在重要場合展現專業實力，吸引目光與肯定。" },
-      { name: "檸檬晨光黃", hex: "#facc15", advice: "點亮創意思維與樂觀心態，今天多微笑會替你招來許多小確幸。" }
+      { name: "琥珀暖陽橘", hex: "#f59e0b", advice: "注入行動力與熱情，今天適合大膽表達想法、主動開啟新計畫。", product: "琥珀甜橙木質調擴香瓶（提升職場行動力與正能量）" },
+      { name: "靜謐星空藍", hex: "#3b82f6", advice: "幫助思緒沉澱與冷靜判斷，適合處理需要專注與邏輯的任務。", product: "海藍寶極簡純銀手鍊（穩定溝通磁場、助冷靜決策）" },
+      { name: "薰衣草淡紫", hex: "#a78bfa", advice: "提升直覺力與靈感，隨身搭配一點紫色小物能帶來意想不到的貴人運。", product: "天然紫水晶滾珠精油瓶（舒緩思緒、招貴人靈感）" },
+      { name: "森林鼠尾草綠", hex: "#10b981", advice: "帶來療癒與平衡能量，遇到壓力時深呼吸，保持自己的步調最順利。", product: "鼠尾草雪松療癒大豆蠟燭（淨化空間壓力、平衡身心）" },
+      { name: "珊瑚蜜桃粉", hex: "#fb7185", advice: "軟化溝通時的銳氣，今天在人際互動與感情交流上會特別順心。", product: "粉晶玫瑰保濕護手霜（增添柔和魅力與好人緣）" },
+      { name: "奶油珍珠白", hex: "#f8fafc", advice: "象徵歸零與純粹，適合整理環境與心情，為自己騰出迎接好運的空間。", product: "白水晶碎石消磁小夜燈（淨化負能量、提升睡眠品質）" },
+      { name: "焦糖奶茶棕", hex: "#b45309", advice: "穩定踏實的大地能量，能讓你做決定更果斷，財運與工作運同步加分。", product: "虎眼石皮革編織手環（增強自信決斷力與穩健財運）" },
+      { name: "薄荷蘇打青", hex: "#2dd4bf", advice: "帶來清新與好心情，遇到突發狀況也能幽默化解、輕鬆過關。", product: "青檸羅勒隨身淡香水（保持全天清爽好心情）" },
+      { name: "皇家酒釀紅", hex: "#e11d48", advice: "增強自信與氣場，適合在重要場合展現專業實力，吸引目光與肯定。", product: "石榴石絲絨質感卡夾（強化個人氣場與職場自信）" },
+      { name: "檸檬晨光黃", hex: "#facc15", advice: "點亮創意思維與樂觀心態，今天多微笑會替你招來許多小確幸。", product: "黃水晶招財桌面擺飾（聚集偏財好運與創意思維）" }
     ];
 
     const zodiacData = [
@@ -542,13 +841,13 @@
 
     let currentZodiacIndex = 0;
     let currentCategoryKey = "personality";
+    let vipUnlocked = false;
 
     const zodiacGrid = document.getElementById("zodiacGrid");
     const detailView = document.getElementById("detailView");
     const headerSubtitle = document.getElementById("headerSubtitle");
     const luckyZodiacSelect = document.getElementById("luckyZodiacSelect");
 
-    // 初始化首頁十二星座卡片與抽籤下拉選單
     function initGrid() {
       zodiacGrid.innerHTML = zodiacData.map((z, index) => `
         <div class="zodiac-card" onclick="selectZodiac(${index})">
@@ -564,7 +863,6 @@
       `).join("");
     }
 
-    // 今日星座幸運色抽籤功能
     function drawLuckyColor() {
       const btn = document.getElementById("drawBtn");
       const resultBox = document.getElementById("luckyResult");
@@ -572,6 +870,7 @@
       const badge = document.getElementById("luckyBadge");
       const colorNameEl = document.getElementById("luckyColorName");
       const adviceEl = document.getElementById("luckyAdvice");
+      const shopProductText = document.getElementById("shopProductText");
 
       const selectedIndex = parseInt(luckyZodiacSelect.value, 10);
       const selectedZodiac = zodiacData[selectedIndex];
@@ -596,6 +895,7 @@
           badge.textContent = `${selectedZodiac.symbol} ${selectedZodiac.name}・今日專屬能量色`;
           colorNameEl.textContent = `${finalColor.name} ｜ 幸運數字：${luckyNum}`;
           adviceEl.textContent = `開運小語：${finalColor.advice}`;
+          shopProductText.textContent = finalColor.product;
 
           btn.disabled = false;
           btn.textContent = "✨ 再抽一次";
@@ -603,11 +903,14 @@
       }, 75);
     }
 
-    // 選擇某個星座後切換畫面
+    function simulateAffiliateClick() {
+      alert("【商業模式展示：導購分潤機制】\n\n使用者點擊後將導向合作電商品牌頁面，若完成結帳，本平台可獲得 8%～15% 的導購分潤佣金（Affiliate Commission）。");
+    }
+
     function selectZodiac(index) {
       currentZodiacIndex = index;
       currentCategoryKey = "personality";
-      luckyZodiacSelect.value = index; // 同步更新上方幸運色抽籤選單
+      luckyZodiacSelect.value = index;
 
       const z = zodiacData[index];
       document.getElementById("detailSymbol").textContent = z.symbol;
@@ -622,10 +925,9 @@
       renderContent();
     }
 
-    // 渲染 7 個分類按鈕
     function renderTabs() {
       const tabsContainer = document.getElementById("categoryTabs");
-      tabsContainer.innerHTML = categories.map(cat => `
+      const freeTabs = categories.map(cat => `
         <button 
           class="tab-btn ${cat.key === currentCategoryKey ? 'active' : ''}" 
           onclick="selectCategory('${cat.key}')"
@@ -633,28 +935,83 @@
           ${cat.label}
         </button>
       `).join("");
+
+      const vipTab = `
+        <button 
+          class="tab-btn vip-tab ${currentCategoryKey === 'vip' ? 'active' : ''}" 
+          onclick="openVipModal()"
+        >
+          ${vipUnlocked ? '🔓 8. VIP 流年合盤' : '🔒 8. VIP 深度合盤'}
+        </button>
+      `;
+
+      tabsContainer.innerHTML = freeTabs + vipTab;
     }
 
-    // 切換分類
     function selectCategory(key) {
       currentCategoryKey = key;
       renderTabs();
       renderContent();
     }
 
-    // 更新內容卡片文字
     function renderContent() {
       const z = zodiacData[currentZodiacIndex];
+      if (currentCategoryKey === "vip") {
+        document.getElementById("contentTitle").textContent = `${z.symbol} ${z.name} — 8. VIP 專屬流年與合盤深度報告`;
+        document.getElementById("contentText").textContent = `🌟 【VIP 專屬解析已解鎖】\n\n• 事業轉折關鍵期：${z.name}今年在跨領域合作上有極佳貴人運，建議善用「${z.strengths.slice(0, 6)}」的核心優勢放大影響力。\n• 感情與人際建議：多與「${z.match.split('：')[1].slice(0, 8)}」交流，能獲得意想不到的情緒支持與靈感火花。`;
+        return;
+      }
+
       const cat = categories.find(c => c.key === currentCategoryKey);
       document.getElementById("contentTitle").textContent = `${z.symbol} ${z.name} — ${cat.label}`;
       document.getElementById("contentText").textContent = z[currentCategoryKey];
     }
 
-    // 返回十二星座選擇畫面
+    function openVipModal() {
+      if (vipUnlocked) {
+        selectCategory("vip");
+      } else {
+        document.getElementById("vipModal").style.display = "flex";
+      }
+    }
+
+    function closeVipModal(e) {
+      if (e.target.id === "vipModal") {
+        document.getElementById("vipModal").style.display = "none";
+      }
+    }
+
+    function demoVipUnlock() {
+      vipUnlocked = true;
+      document.getElementById("vipModal").style.display = "none";
+      selectCategory("vip");
+    }
+
     function goBack() {
       detailView.style.display = "none";
       zodiacGrid.style.display = "grid";
-      headerSubtitle.textContent = "請先點選一個你想了解的星座，進入專屬解析頁面";
+      headerSubtitle.textContent = "免費探索 12 星座 7 大心理維度，結合每日開運選物與進階星盤諮詢";
+    }
+
+    function toggleBM() {
+      const content = document.getElementById("bmContent");
+      content.style.display = content.style.display === "block" ? "none" : "block";
+    }
+
+    function calcRevenue() {
+      const mau = parseInt(document.getElementById("mauSlider").value, 10);
+      const conv = parseInt(document.getElementById("convSlider").value, 10);
+
+      document.getElementById("mauVal").textContent = `${mau.toLocaleString()} 人`;
+      document.getElementById("convVal").textContent = `${conv}%`;
+
+      const subRevenue = Math.round(mau * (conv / 100) * 199);
+      const affRevenue = Math.round(mau * 0.15 * 12); // 假設15%點擊導購，平均每點擊貢獻$12
+      const total = subRevenue + affRevenue;
+
+      document.getElementById("subRev").textContent = `NT$ ${subRevenue.toLocaleString()}`;
+      document.getElementById("affRev").textContent = `NT$ ${affRevenue.toLocaleString()}`;
+      document.getElementById("totalRev").textContent = `NT$ ${total.toLocaleString()}`;
     }
 
     initGrid();
