@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>星空探索｜十二星座全解析與個人化開運生活平台</title>
+  <title>星空探索｜十二星座深度解析與每日開運指南</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -54,24 +54,7 @@
       font-size: 0.98rem;
     }
 
-    .bm-pills {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.8rem;
-    }
-
-    .bm-pill {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      font-size: 0.8rem;
-      padding: 0.2rem 0.75rem;
-      border-radius: 999px;
-    }
-
-    /* 商業模組 1：今日幸運色抽籤 + 開運好物導購 */
+    /* 今日星座幸運色抽籤 + 開運好物推薦 */
     .lucky-banner {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(49, 46, 129, 0.65));
       border: 1px solid rgba(245, 158, 11, 0.45);
@@ -186,7 +169,7 @@
       font-size: 0.95rem;
     }
 
-    /* 導購選物小卡 */
+    /* 開運選物推薦小卡 */
     .shop-recommend-card {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(245, 158, 11, 0.4);
@@ -354,7 +337,7 @@
       font-weight: bold;
     }
 
-    /* 7大免費分類 + 第8項 VIP 付費鎖定按鈕 */
+    /* 7大免費分類 + 第8項 VIP 進階星盤按鈕 */
     .category-tabs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
@@ -421,103 +404,7 @@
       white-space: pre-line;
     }
 
-    /* 商業模組 3：營運商業模式與營收試算面板（預設展開） */
-    .bm-section {
-      margin-top: 3rem;
-      background: var(--bg-card);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
-      padding: 1.5rem;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-    }
-
-    .bm-toggle-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .bm-toggle-header h3 {
-      color: #38bdf8;
-      font-size: 1.2rem;
-    }
-
-    .bm-content {
-      display: block;
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .bm-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .bm-card {
-      background: var(--bg-dark);
-      padding: 1.1rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .bm-card h4 {
-      color: var(--accent);
-      margin-bottom: 0.4rem;
-      font-size: 1rem;
-    }
-
-    .bm-card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .simulator-box {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-
-    .slider-row {
-      margin: 0.9rem 0;
-    }
-
-    .slider-row label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .slider-row input[type="range"] {
-      width: 100%;
-      accent-color: #38bdf8;
-    }
-
-    .revenue-result {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px dashed rgba(56, 189, 248, 0.3);
-      display: flex;
-      justify-content: space-around;
-      flex-wrap: wrap;
-      gap: 1rem;
-      text-align: center;
-    }
-
-    .rev-num {
-      font-size: 1.45rem;
-      font-weight: bold;
-      color: #38bdf8;
-    }
-
-    /* 商業模組 2：VIP 訂閱彈出視窗 */
+    /* VIP 會員升級彈出視窗 */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -578,6 +465,13 @@
       gap: 0.75rem;
     }
 
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -587,21 +481,16 @@
 <body>
   <div class="container">
     <header>
-      <h1>✨ 十二星座深度探索與個人化開運平台</h1>
-      <p id="headerSubtitle">免費探索 12 星座 7 大心理維度，結合每日開運選物與進階星盤諮詢</p>
-      <div class="bm-pills">
-        <span class="bm-pill">商業模組 ① 開運選物導購分潤</span>
-        <span class="bm-pill">商業模組 ② Freemium VIP 訂閱制</span>
-        <span class="bm-pill">商業模組 ③ 互動營收試算器</span>
-      </div>
+      <h1>✨ 十二星座深度探索與每日開運指南</h1>
+      <p id="headerSubtitle">探索 12 星座 7 大心理維度，抽取你的今日專屬能量色彩</p>
     </header>
 
-    <!-- 商業模組 1：今日星座幸運色抽籤 + 情境導購變現 -->
+    <!-- 今日星座幸運色抽籤 + 開運好物推薦 -->
     <section class="lucky-banner">
       <div class="lucky-header">
         <div class="lucky-title-group">
           <h2>🎨 今日星座幸運色抽籤</h2>
-          <p>每日高頻互動留存機制（Retention）＋ 個人化開運好物推薦</p>
+          <p>選擇你的星座，抽取今日專屬幸運色與開運靈感小物</p>
         </div>
         <div class="draw-controls">
           <select id="luckyZodiacSelect" class="zodiac-select"></select>
@@ -619,15 +508,15 @@
           </div>
         </div>
 
-        <!-- 情境電商導購區塊 -->
+        <!-- 開運選物推薦 -->
         <div class="shop-recommend-card">
           <div class="shop-info">
-            <span class="shop-tag">開運選物推薦</span>
+            <span class="shop-tag">今日開運選物</span>
             <span id="shopProductText">琥珀甜橙木質調擴香瓶（提升職場行動力與正能量）</span>
           </div>
           <div class="shop-actions">
             <button class="shop-btn" onclick="openAffiliateLink('pinkoi')">Pinkoi 找設計款 →</button>
-            <button class="shop-btn secondary" onclick="openAffiliateLink('shopee')">蝦皮比價導購 →</button>
+            <button class="shop-btn secondary" onclick="openAffiliateLink('shopee')">蝦皮找同款好物 →</button>
           </div>
         </div>
       </div>
@@ -636,7 +525,7 @@
     <!-- 畫面一：選擇星座 -->
     <main id="zodiacGrid" class="zodiac-grid"></main>
 
-    <!-- 畫面二：7大免費分類 + VIP 付費解鎖 -->
+    <!-- 畫面二：7大免費分類 + VIP 進階星盤 -->
     <section id="detailView" class="detail-view">
       <div class="top-bar">
         <div class="selected-info">
@@ -657,64 +546,17 @@
       </div>
     </section>
 
-    <!-- 商業模組 3：商業模式架構與營收試算（預設直接展開） -->
-    <section class="bm-section">
-      <div class="bm-toggle-header" onclick="toggleBM()">
-        <h3>📊 商業模式解析與營收試算模型</h3>
-        <span style="color: #7dd3fc; font-size: 0.9rem;">Freemium 訂閱制 ＋ 導購分潤雙引擎（點擊可收合／展開）</span>
-      </div>
-
-      <div id="bmContent" class="bm-content">
-        <div class="bm-grid">
-          <div class="bm-card">
-            <h4>1. 流量獲取（免費引流層）</h4>
-            <p>提供 12 星座 7 大核心解析與每日幸運色抽籤，零門檻吸引年輕族群分享與每日回訪。</p>
-          </div>
-          <div class="bm-card">
-            <h4>2. 導購變現（Affiliate 分潤）</h4>
-            <p>依據每日抽出的幸運色，精準推薦香氛、水晶飾品與療癒小物，賺取電商平台 8%～15% 導購佣金。</p>
-          </div>
-          <div class="bm-card">
-            <h4>3. 訂閱制變現（Freemium VIP）</h4>
-            <p>進階「雙人星盤深度合盤」與「年度流年運勢報告」採單次解鎖或月費訂閱，創造高毛利數位營收。</p>
-          </div>
-        </div>
-
-        <div class="simulator-box">
-          <strong style="color: #38bdf8;">💰 互動月營收試算模擬器（拖動滑桿即時計算）</strong>
-          <div class="slider-row">
-            <label><span>每月活躍訪客數（MAU）</span><span id="mauVal">10,000 人</span></label>
-            <input type="range" id="mauSlider" min="1000" max="50000" step="1000" value="10000" oninput="calcRevenue()">
-          </div>
-          <div class="slider-row">
-            <label><span>VIP 付費轉換率（目標 2%～8%）</span><span id="convVal">3%</span></label>
-            <input type="range" id="convSlider" min="1" max="15" step="1" value="3" oninput="calcRevenue()">
-          </div>
-          <div class="revenue-result">
-            <div>
-              <div style="font-size: 0.85rem; color: #94a3b8;">VIP 訂閱月營收（客單價 $199）</div>
-              <div class="rev-num" id="subRev">NT$ 59,700</div>
-            </div>
-            <div>
-              <div style="font-size: 0.85rem; color: #94a3b8;">開運選物導購預估佣金</div>
-              <div class="rev-num" id="affRev">NT$ 18,000</div>
-            </div>
-            <div>
-              <div style="font-size: 0.85rem; color: #94a3b8;">預估總月營收</div>
-              <div class="rev-num" style="color: #f59e0b;" id="totalRev">NT$ 77,700</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <footer>
+      ✨ 星空探索 Zodiac Guide ｜ 每日星座運勢與生活美學選物平台
+    </footer>
   </div>
 
-  <!-- 商業模組 2：VIP 付費解鎖彈窗 -->
+  <!-- VIP 會員升級彈窗 -->
   <div id="vipModal" class="modal-overlay" onclick="closeVipModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <h3>🔮 解鎖專屬「雙人星盤合盤 × 流年深度報告」</h3>
       <p style="color: #cbd5e1; font-size: 0.92rem;">
-        此為 <strong>Freemium 商業模式展示</strong>：基礎 7 大解析永久免費，進階個人化占星報告採會員訂閱制。
+        升級星象會員，立即查看完整感情契合度分析與年度個人流年運勢指引：
       </p>
       <div class="plan-cards">
         <div class="plan-item">
@@ -730,7 +572,7 @@
       </div>
       <div class="modal-actions">
         <button class="back-btn" onclick="document.getElementById('vipModal').style.display='none'">先看免費內容</button>
-        <button class="draw-btn" onclick="demoVipUnlock()">體驗模擬解鎖</button>
+        <button class="draw-btn" onclick="demoVipUnlock()">立即體驗解鎖</button>
       </div>
     </div>
   </div>
@@ -949,28 +791,14 @@
       }, 75);
     }
 
+    // 直接連往合作電商搜尋頁並帶入聯盟追蹤參數（無工程彈窗干擾）
     function openAffiliateLink(platform) {
-      const productText = document.getElementById("shopProductText").textContent;
       const encodedKw = encodeURIComponent(currentSearchKeyword);
-
       const targetUrl = platform === "pinkoi"
-        ? `https://www.pinkoi.com/search?q=${encodedKw}`
-        : `https://shopee.tw/search?keyword=${encodedKw}`;
+        ? `https://www.pinkoi.com/search?q=${encodedKw}&utm_source=zodiac_guide&aff_id=2026`
+        : `https://shopee.tw/search?keyword=${encodedKw}&utm_source=zodiac_guide&aff_id=2026`;
 
-      const platformName = platform === "pinkoi" ? "Pinkoi 設計館" : "蝦皮購物";
-
-      const confirmGo = confirm(
-        `【聯盟行銷 Affiliate 導購模組展示】\n\n` +
-        `📦 推薦選品：${productText}\n` +
-        `🔍 電商搜尋關鍵字：「${currentSearchKeyword}」（確保精準命中商品）\n` +
-        `💰 合作平台（${platformName}）預估分潤率：12%\n` +
-        `🔗 追蹤參數：?utm_source=zodiac_guide&aff_id=demo2026\n\n` +
-        `按「確定」立即前往 ${platformName} 查看搜尋結果！`
-      );
-
-      if (confirmGo) {
-        window.open(targetUrl, "_blank");
-      }
+      window.open(targetUrl, "_blank");
     }
 
     function selectZodiac(index) {
@@ -985,7 +813,7 @@
 
       zodiacGrid.style.display = "none";
       detailView.style.display = "block";
-      headerSubtitle.textContent = `正在查看【${z.name}】的七大維度解析（含第 8 項 VIP 付費解鎖）`;
+      headerSubtitle.textContent = `正在查看【${z.name}】的七大維度解析`;
 
       renderTabs();
       renderContent();
@@ -1056,28 +884,7 @@
     function goBack() {
       detailView.style.display = "none";
       zodiacGrid.style.display = "grid";
-      headerSubtitle.textContent = "免費探索 12 星座 7 大心理維度，結合每日開運選物與進階星盤諮詢";
-    }
-
-    function toggleBM() {
-      const content = document.getElementById("bmContent");
-      content.style.display = content.style.display === "none" ? "block" : "none";
-    }
-
-    function calcRevenue() {
-      const mau = parseInt(document.getElementById("mauSlider").value, 10);
-      const conv = parseInt(document.getElementById("convSlider").value, 10);
-
-      document.getElementById("mauVal").textContent = `${mau.toLocaleString()} 人`;
-      document.getElementById("convVal").textContent = `${conv}%`;
-
-      const subRevenue = Math.round(mau * (conv / 100) * 199);
-      const affRevenue = Math.round(mau * 0.15 * 12);
-      const total = subRevenue + affRevenue;
-
-      document.getElementById("subRev").textContent = `NT$ ${subRevenue.toLocaleString()}`;
-      document.getElementById("affRev").textContent = `NT$ ${affRevenue.toLocaleString()}`;
-      document.getElementById("totalRev").textContent = `NT$ ${total.toLocaleString()}`;
+      headerSubtitle.textContent = "探索 12 星座 7 大心理維度，抽取你的今日專屬能量色彩";
     }
 
     initGrid();
