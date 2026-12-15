@@ -38,7 +38,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.8rem;
     }
 
     header h1 {
@@ -51,6 +51,121 @@
     header p {
       color: var(--text-muted);
       font-size: 1rem;
+    }
+
+    /* 今日星座幸運色抽籤區塊 */
+    .lucky-banner {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(49, 46, 129, 0.65));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .lucky-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .lucky-title-group h2 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .lucky-title-group p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .draw-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .zodiac-select {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .draw-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      border: none;
+      padding: 0.65rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .draw-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+    }
+
+    .draw-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .lucky-result {
+      display: none;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.3);
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .color-swatch {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+      transition: background-color 0.2s;
+    }
+
+    .lucky-details {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .lucky-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .lucky-details h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .lucky-details p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
     }
 
     /* 第一階段：十二星座網格 */
@@ -230,6 +345,29 @@
       <p id="headerSubtitle">請先點選一個你想了解的星座，進入專屬解析頁面</p>
     </header>
 
+    <!-- 今日星座幸運色抽籤功能 -->
+    <section class="lucky-banner">
+      <div class="lucky-header">
+        <div class="lucky-title-group">
+          <h2>🎨 今日星座幸運色抽籤</h2>
+          <p>選擇你的星座，抽取專屬今日開運色彩與能量指引</p>
+        </div>
+        <div class="draw-controls">
+          <select id="luckyZodiacSelect" class="zodiac-select"></select>
+          <button id="drawBtn" class="draw-btn" onclick="drawLuckyColor()">✨ 抽取今日幸運色</button>
+        </div>
+      </div>
+
+      <div id="luckyResult" class="lucky-result">
+        <div id="colorSwatch" class="color-swatch"></div>
+        <div class="lucky-details">
+          <span id="luckyBadge" class="lucky-badge">今日專屬色票</span>
+          <h3 id="luckyColorName">琥珀暖陽橘 ｜ 幸運數字：7</h3>
+          <p id="luckyAdvice">開運小語：今天適合主動出擊，溫暖明亮的色調能為你帶來好人緣與靈感。</p>
+        </div>
+      </div>
+    </section>
+
     <!-- 畫面一：選擇星座 -->
     <main id="zodiacGrid" class="zodiac-grid"></main>
 
@@ -264,6 +402,19 @@
       { key: "match", label: "5. 最速配星座" },
       { key: "taboos", label: "6. 最忌諱的事" },
       { key: "blindspots", label: "7. 星座盲點" }
+    ];
+
+    const luckyColorsPool = [
+      { name: "琥珀暖陽橘", hex: "#f59e0b", advice: "注入行動力與熱情，今天適合大膽表達想法、主動開啟新計畫。" },
+      { name: "靜謐星空藍", hex: "#3b82f6", advice: "幫助思緒沉澱與冷靜判斷，適合處理需要專注與邏輯的任務。" },
+      { name: "薰衣草淡紫", hex: "#a78bfa", advice: "提升直覺力與靈感，隨身搭配一點紫色小物能帶來意想不到的貴人運。" },
+      { name: "森林鼠尾草綠", hex: "#10b981", advice: "帶來療癒與平衡能量，遇到壓力時深呼吸，保持自己的步調最順利。" },
+      { name: "珊瑚蜜桃粉", hex: "#fb7185", advice: "軟化溝通時的銳氣，今天在人際互動與感情交流上會特別順心。" },
+      { name: "奶油珍珠白", hex: "#f8fafc", advice: "象徵歸零與純粹，適合整理環境與心情，為自己騰出迎接好運的空間。" },
+      { name: "焦糖奶茶棕", hex: "#b45309", advice: "穩定踏實的大地能量，能讓你做決定更果斷，財運與工作運同步加分。" },
+      { name: "薄荷蘇打青", hex: "#2dd4bf", advice: "帶來清新與好心情，遇到突發狀況也能幽默化解、輕鬆過關。" },
+      { name: "皇家酒釀紅", hex: "#e11d48", advice: "增強自信與氣場，適合在重要場合展現專業實力，吸引目光與肯定。" },
+      { name: "檸檬晨光黃", hex: "#facc15", advice: "點亮創意思維與樂觀心態，今天多微笑會替你招來許多小確幸。" }
     ];
 
     const zodiacData = [
@@ -395,8 +546,9 @@
     const zodiacGrid = document.getElementById("zodiacGrid");
     const detailView = document.getElementById("detailView");
     const headerSubtitle = document.getElementById("headerSubtitle");
+    const luckyZodiacSelect = document.getElementById("luckyZodiacSelect");
 
-    // 初始化首頁十二星座卡片
+    // 初始化首頁十二星座卡片與抽籤下拉選單
     function initGrid() {
       zodiacGrid.innerHTML = zodiacData.map((z, index) => `
         <div class="zodiac-card" onclick="selectZodiac(${index})">
@@ -406,12 +558,56 @@
           <span class="zodiac-element">${z.element}</span>
         </div>
       `).join("");
+
+      luckyZodiacSelect.innerHTML = zodiacData.map((z, index) => `
+        <option value="${index}">${z.symbol} ${z.name}</option>
+      `).join("");
+    }
+
+    // 今日星座幸運色抽籤功能
+    function drawLuckyColor() {
+      const btn = document.getElementById("drawBtn");
+      const resultBox = document.getElementById("luckyResult");
+      const swatch = document.getElementById("colorSwatch");
+      const badge = document.getElementById("luckyBadge");
+      const colorNameEl = document.getElementById("luckyColorName");
+      const adviceEl = document.getElementById("luckyAdvice");
+
+      const selectedIndex = parseInt(luckyZodiacSelect.value, 10);
+      const selectedZodiac = zodiacData[selectedIndex];
+
+      btn.disabled = true;
+      btn.textContent = "🔮 星象感應中...";
+      resultBox.style.display = "flex";
+
+      let ticks = 0;
+      const timer = setInterval(() => {
+        const tempColor = luckyColorsPool[Math.floor(Math.random() * luckyColorsPool.length)];
+        swatch.style.backgroundColor = tempColor.hex;
+        colorNameEl.textContent = `${tempColor.name} ｜ 感應中...`;
+        ticks++;
+
+        if (ticks >= 8) {
+          clearInterval(timer);
+          const finalColor = luckyColorsPool[Math.floor(Math.random() * luckyColorsPool.length)];
+          const luckyNum = Math.floor(Math.random() * 9) + 1;
+
+          swatch.style.backgroundColor = finalColor.hex;
+          badge.textContent = `${selectedZodiac.symbol} ${selectedZodiac.name}・今日專屬能量色`;
+          colorNameEl.textContent = `${finalColor.name} ｜ 幸運數字：${luckyNum}`;
+          adviceEl.textContent = `開運小語：${finalColor.advice}`;
+
+          btn.disabled = false;
+          btn.textContent = "✨ 再抽一次";
+        }
+      }, 75);
     }
 
     // 選擇某個星座後切換畫面
     function selectZodiac(index) {
       currentZodiacIndex = index;
-      currentCategoryKey = "personality"; // 預設顯示第1項：個性
+      currentCategoryKey = "personality";
+      luckyZodiacSelect.value = index; // 同步更新上方幸運色抽籤選單
 
       const z = zodiacData[index];
       document.getElementById("detailSymbol").textContent = z.symbol;
