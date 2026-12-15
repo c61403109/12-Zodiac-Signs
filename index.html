@@ -134,7 +134,6 @@
       box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
     }
 
-    /* 預設直接顯示，讓一進網站就能看到導購卡片 */
     .lucky-result {
       display: flex;
       margin-top: 1.25rem;
@@ -929,7 +928,22 @@
     }
 
     function simulateAffiliateClick() {
-      alert("【商業模式展示：導購分潤機制】\n\n使用者點擊後將導向合作電商品牌頁面，若完成結帳，本平台可獲得 8%～15% 的導購分潤佣金（Affiliate Commission）。");
+      const productText = document.getElementById("shopProductText").textContent;
+      const keyword = encodeURIComponent(productText.split("（")[0]);
+      const pinkoiUrl = `https://www.pinkoi.com/search?q=${keyword}`;
+
+      const confirmGo = confirm(
+        `【聯盟行銷 Affiliate 導購模組展示】\n\n` +
+        `📦 推薦選品：${productText}\n` +
+        `💰 合作電商分潤率：12%（成交一筆預估分潤 NT$ 70）\n` +
+        `🔗 追蹤參數：?utm_source=zodiac_guide&aff_id=demo2026\n\n` +
+        `按「確定」可實際開啟 Pinkoi 設計館搜尋結果頁，\n` +
+        `按「取消」則留在目前簡報畫面。`
+      );
+
+      if (confirmGo) {
+        window.open(pinkoiUrl, "_blank");
+      }
     }
 
     function selectZodiac(index) {
