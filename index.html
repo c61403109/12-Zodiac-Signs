@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星空探索｜十二星座全解析互動指南</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* 第一階段：十二星座網格 */
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .zodiac-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .zodiac-card:hover {
+      transform: translateY(-5px);
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+    }
+
+    .zodiac-symbol {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .zodiac-name {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 0.25rem;
+    }
+
+    .zodiac-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .zodiac-element {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.15rem 0.65rem;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* 第二階段：單一星座詳情頁 */
+    .detail-view {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: var(--bg-card);
+      padding: 1.25rem 1.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .selected-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .selected-info .symbol {
+      font-size: 2.8rem;
+    }
+
+    .selected-info h2 {
+      font-size: 1.6rem;
+      color: var(--accent);
+    }
+
+    .selected-info span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .back-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: bold;
+    }
+
+    /* 7大分類按鈕列 */
+    .category-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.85rem 0.6rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    /* 內容顯示卡片 */
+    .content-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      min-height: 220px;
+    }
+
+    .content-title {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .content-text {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✨ 十二星座深度探索指南</h1>
+      <p id="headerSubtitle">請先點選一個你想了解的星座，進入專屬解析頁面</p>
+    </header>
+
+    <!-- 畫面一：選擇星座 -->
+    <main id="zodiacGrid" class="zodiac-grid"></main>
+
+    <!-- 畫面二：7大分類解析 -->
+    <section id="detailView" class="detail-view">
+      <div class="top-bar">
+        <div class="selected-info">
+          <div class="symbol" id="detailSymbol">♈</div>
+          <div>
+            <h2 id="detailName">牡羊座</h2>
+            <span id="detailMeta">03/21 - 04/19 ｜ 火象星座</span>
+          </div>
+        </div>
+        <button class="back-btn" onclick="goBack()">← 重新選擇星座</button>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs"></div>
+
+      <div class="content-box">
+        <h3 class="content-title" id="contentTitle">1. 個性特質</h3>
+        <p class="content-text" id="contentText"></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const categories = [
+      { key: "personality", label: "1. 個性" },
+      { key: "strengths", label: "2. 優點" },
+      { key: "weaknesses", label: "3. 缺點" },
+      { key: "careers", label: "4. 適合的職業" },
+      { key: "match", label: "5. 最速配星座" },
+      { key: "taboos", label: "6. 最忌諱的事" },
+      { key: "blindspots", label: "7. 星座盲點" }
+    ];
+
+    const zodiacData = [
+      {
+        name: "牡羊座", symbol: "♈", date: "03/21 - 04/19", element: "火象星座",
+        personality: "熱情直率、充滿行動力，想到什麼就會立刻去做。喜歡新鮮感與挑戰，不喜歡拖泥帶水，在團體中常是帶頭衝鋒的靈魂人物。",
+        strengths: "坦率真誠不耍心機、勇於開創新局、樂觀積極、講義氣且保護弱小。",
+        weaknesses: "脾氣來得快去得也快、容易三分鐘熱度、說話太直容易無意間傷人、缺乏耐心。",
+        careers: "創業家、業務開發、運動員、行銷企劃、急診醫護、活動執行長。",
+        match: "🔥 最速配：獅子座、射手座（同為火象星座，節奏合拍、一起冒險超快樂）\n🌬️ 互補佳：水瓶座（思想前衛，能激發彼此靈感）",
+        taboos: "最忌諱被潑冷水、被過度控制行蹤，或被迫處理冗長瑣碎的官僚流程。",
+        blindspots: "常以為「我是為你好才直說」，卻忽略對方的感受；衝太快時容易忘記評估風險與後續收尾。"
+      },
+      {
+        name: "金牛座", symbol: "♉", date: "04/20 - 05/20", element: "土象星座",
+        personality: "沉穩務實、重視安全感與生活品質。做事按部就班，不喜歡突如其來的變動，對美食、美感與金錢規劃有獨到的敏銳度。",
+        strengths: "可靠值得信賴、毅力驚人、理財觀念佳、對認定的感情與朋友極度專一長情。",
+        weaknesses: "固執己見、改變步調慢、有時過度在意物質保障、生氣時會冷戰悶不吭聲。",
+        careers: "金融理財師、會計師、餐飲主廚、室內設計師、精品買手、不動產規劃。",
+        match: "🌍 最速配：處女座、摩羯座（價值觀契合，能一起踏實累積幸福）\n💧 互補佳：巨蟹座（同樣重視家庭與溫暖陪伴）",
+        taboos: "最忌諱被臨時更改計畫、被催促做決定，或有人隨意動用他的私人物品與金錢。",
+        blindspots: "為了維持表面的穩定與舒適圈，容易抗拒必要的改變，錯過轉型或突破的良機。"
+      },
+      {
+        name: "雙子座", symbol: "♊", date: "05/21 - 06/21", element: "風象星座",
+        personality: "機智靈活、好奇心旺盛，腦袋裡永遠有新點子。擅長社交與表達，能快速適應不同場合，喜歡吸收各種新資訊。",
+        strengths: "反應快、幽默風趣、學習能力強、善於溝通協調與化解尷尬。",
+        weaknesses: "容易分心、耐心有限、情緒與想法變化快，有時會給人不夠定性的印象。",
+        careers: "媒體公關、主持人、自媒體創作者、廣告文案、旅遊規劃師、業務講師。",
+        match: "🌬️ 最速配：天秤座、水瓶座（聊天永遠不會冷場，精神層面高度契合）\n🔥 互補佳：牡羊座（行動派加點子王，火花十足）",
+        taboos: "最忌諱一成不變的枯燥生活、被限制言論與交友自由，或遇到完全無法溝通的人。",
+        blindspots: "什麼都懂一點，但容易停留在表面；遇到真正沉重的內心問題時，習慣用開玩笑帶過而逃避深談。"
+      },
+      {
+        name: "巨蟹座", symbol: "♋", date: "06/22 - 07/22", element: "水象星座",
+        personality: "溫柔體貼、情感細膩，具有強烈的家庭觀念與保護欲。外表有一層保護殼，熟識之後會展現極度溫暖照顧人的一面。",
+        strengths: "共情能力強、善解人意、念舊重情義、記憶力好、非常懂得照顧身邊的人。",
+        weaknesses: "容易胡思亂想、情緒受環境影響大、安全感不足時容易退縮或過度防衛。",
+        careers: "心理諮商師、教育工作者、護理人員、人力資源、居家生活品牌經營、社工。",
+        match: "💧 最速配：天蠍座、雙魚座（不用多說就能懂彼此的情緒需求）\n🌍 互補佳：金牛座（能給予巨蟹最渴望的穩定安全感）",
+        taboos: "最忌諱家人或摯友被批評、真心付出被當成理所當然，或在公開場合被大聲指責。",
+        blindspots: "常把別人的情緒責任往自己身上扛，委屈自己成全別人，最後卻因為沒被理解而暗自受傷。"
+      },
+      {
+        name: "獅子座", symbol: "♌", date: "07/23 - 08/22", element: "火象星座",
+        personality: "自信大方、自帶舞台光芒，天生具有領導魅力與責任感。喜歡被肯定與讚美，對朋友慷慨豪爽，做事很有氣魄。",
+        strengths: "慷慨大方、有擔當、熱心助人、抗壓性強、能激勵團隊士氣。",
+        weaknesses: "愛面子、有時過於強勢主觀、聽不進逆耳忠言、容易把責任全攬在身上。",
+        careers: "企業主管、演藝人員、品牌主理人、活動策展人、政治與公共事務、創意總監。",
+        match: "🔥 最速配：牡羊座、射手座（彼此欣賞、互相捧場的最佳拍檔）\n🌬️ 互補佳：天秤座（懂社交禮儀，能完美襯托獅子的風采）",
+        taboos: "最忌諱在眾人面前被拆台丟臉、被忽視冷落，或被質疑能力與誠信。",
+        blindspots: "太想維持「我很好、我很強」的形象，導致脆弱時不敢求助，錯過真正能幫到自己的貴人。"
+      },
+      {
+        name: "處女座", symbol: "♍", date: "08/23 - 09/22", element: "土象星座",
+        personality: "細心謹慎、邏輯清晰，對自我與細節有高度要求。習慣先規劃再行動，表面冷靜理性，其實內心非常熱心助人。",
+        strengths: "觀察力敏銳、執行力與規劃力極強、負責任、善於分析問題並找出解決方案。",
+        weaknesses: "容易過度焦慮、對細節吹毛求疵、標準太高讓自己與身邊的人感到壓力。",
+        careers: "數據分析師、編輯校對、醫師藥師、專案經理、品管工程師、財務稽核。",
+        match: "🌍 最速配：金牛座、摩羯座（同樣務實可靠，相處起來安心又有效率）\n💧 互補佳：巨蟹座（能安撫處女座緊繃的神經）",
+        taboos: "最忌諱計畫被隨意打亂、環境髒亂失序，或面對敷衍了事、不負責任的態度。",
+        blindspots: "太專注於「哪裡還不夠完美」，常忘記肯定自己已經做得很好，也容易用自己的標準去要求別人。"
+      },
+      {
+        name: "天秤座", symbol: "♎", date: "09/23 - 10/23", element: "風象星座",
+        personality: "優雅隨和、重視和諧與公平，擁有良好的審美品味與社交手腕。習慣從多角度思考問題，不喜歡正面衝突。",
+        strengths: "氣質佳、善於傾聽與協調、人緣好、審美能力出眾、處事客觀公正。",
+        weaknesses: "有選擇困難症、容易為了維持表面和平而委屈自己、有時顯得猶豫不決。",
+        careers: "外交公關、法律顧問、時尚美學產業、藝術策展、婚禮顧問、談判專家。",
+        match: "🌬️ 最速配：雙子座、水瓶座（優雅又自在的靈魂伴侶，溝通零壓力）\n🔥 互補佳：獅子座（獅子的果斷剛好能幫天秤做決定）",
+        taboos: "最忌諱被逼著在短時間內選邊站、面對粗魯無禮的爭吵，或處於失衡不公的關係中。",
+        blindspots: "太在意「大家是否都滿意」，反而常忽略自己內心真正想要的是什麼。"
+      },
+      {
+        name: "天蠍座", symbol: "♏", date: "10/24 - 11/22", element: "水象星座",
+        personality: "神秘深沉、洞察力極強，愛恨分明且意志堅定。不喜歡膚淺的社交，一旦認定目標或伴侶，就會全心全意投入。",
+        strengths: "直覺準確、專注力與抗壓性極高、重承諾、危機處理能力強、對感情極度忠誠。",
+        weaknesses: "防備心重、佔有慾較強、容易記仇、不輕易展現真實想法讓人覺得難以親近。",
+        careers: "心理學家、調查研究員、外科醫師、投資操盤手、策略顧問、偵探與法務。",
+        match: "💧 最速配：巨蟹座、雙魚座（深層靈魂共鳴，給予彼此極致的安全感）\n🌍 互補佳：摩羯座（強強聯手，在事業與人生目標上高度一致）",
+        taboos: "最忌諱欺騙與背叛、隱私被窺探，或秘密被隨意洩漏給外人。",
+        blindspots: "容易用「考驗」來測試別人的忠誠度，反而把真正對自己好的人推遠。"
+      },
+      {
+        name: "射手座", symbol: "♐", date: "11/23 - 12/21", element: "火象星座",
+        personality: "樂觀豁達、熱愛自由與探索，對世界充滿好奇。喜歡旅行、哲學思考與新體驗，不喜歡被傳統框架束縛。",
+        strengths: "心胸寬大不記仇、幽默樂觀、適應力強、勇於嘗試新事物、能帶給大家正能量。",
+        weaknesses: "有時太過粗心大意、不喜歡受約束、承諾前容易高估自己的時間與精力。",
+        careers: "旅遊作家、外商貿易、高等教育講師、攝影師、航空業、跨國專案開發。",
+        match: "🔥 最速配：牡羊座、獅子座（一起玩樂、一起成長的最佳旅伴）\n🌬️ 互補佳：水瓶座（同樣熱愛自由，尊重彼此的獨立空間）",
+        taboos: "最忌諱被情緒勒索、被限制人身與思想自由，或整天抱怨負能量的人。",
+        blindspots: "習慣用「船到橋頭自然直」逃避細節規劃，等到期限逼近才發現事情做不完。"
+      },
+      {
+        name: "摩羯座", symbol: "♑", date: "12/22 - 01/19", element: "土象星座",
+        personality: "冷靜自律、目標導向，具有強烈的責任感與長遠眼光。外表看似嚴肅慢熱，其實內心很有幽默感且非常重感情。",
+        strengths: "踏實可靠、抗壓性與執行力頂尖、有遠見、越挫越勇、屬於大器晚成類型。",
+        weaknesses: "容易工作狂傾向、不擅長表達柔軟情感、對自己太嚴苛、有時顯得過於現實。",
+        careers: "企業管理者、建築師、公務體系主管、工程研發、財務長、教育行政。",
+        match: "🌍 最速配：金牛座、處女座（步調一致，共同打造穩固未來的神隊友）\n💧 互補佳：天蠍座（同樣有野心與深度，彼此惺惺相惜）",
+        taboos: "最忌諱被質疑專業能力、遇到不守信用或愛畫大餅卻不執行的人。",
+        blindspots: "常把「成就與責任」擺在第一位，忽略了陪伴家人與放鬆享受當下的重要性。"
+      },
+      {
+        name: "水瓶座", symbol: "♒", date: "01/20 - 02/18", element: "風象星座",
+        personality: "獨立思考、創意十足，不愛走尋常路。重視精神交流與個人空間，對人友善卻保有獨特的觀察距離。",
+        strengths: "思維前衛、客觀理性、富有人道精神、包容度高、總能提出意想不到的好點子。",
+        weaknesses: "有時顯得疏離冷淡、固執於自己的邏輯、讓人捉摸不定、不喜歡按牌理出牌。",
+        careers: "AI 與軟體工程師、科學研究員、創新顧問、獨立設計師、社會企業家、占星與心理探索。",
+        match: "🌬️ 最速配：雙子座、天秤座（尊重彼此怪點子，像朋友又像戀人的理想關係）\n🔥 互補佳：射手座（理念相近，都能給對方足夠的自由呼吸空間）",
+        taboos: "最忌諱被道德綁架、被強迫盲從主流意見，或失去獨立思考與獨處的空間。",
+        blindspots: "習慣用「理性分析」處理感情問題，有時會讓另一半覺得缺乏溫度與情緒回應。"
+      },
+      {
+        name: "雙魚座", symbol: "♓", date: "02/19 - 03/20", element: "水象星座",
+        personality: "浪漫感性、富有想像力與同情心。直覺敏銳，能感受到他人細微的情緒變化，內心住著一個充滿藝術氣息的夢幻世界。",
+        strengths: "溫柔包容、創造力與藝術天分高、善解人意、願意為愛付出、具有療癒他人的力量。",
+        weaknesses: "容易心軟、界線感較弱、遇到現實壓力時容易逃避或陷入多愁善感。",
+        careers: "插畫與視覺設計、音樂影像創作、心理療癒師、花藝與香氛設計、文學創作、公益服務。",
+        match: "💧 最速配：巨蟹座、天蠍座（溫柔被接住，情感流動最自然的組合）\n🌍 互補佳：處女座（理性與感性互補，能幫雙魚把夢想落地實現）",
+        taboos: "最忌諱冷酷無情的現實打擊、真心被欺騙利用，或處於充滿敵意與批判的環境。",
+        blindspots: "容易對人過度美化濾鏡，直到失望後才發現對方並不是自己想像的樣子。"
+      }
+    ];
+
+    let currentZodiacIndex = 0;
+    let currentCategoryKey = "personality";
+
+    const zodiacGrid = document.getElementById("zodiacGrid");
+    const detailView = document.getElementById("detailView");
+    const headerSubtitle = document.getElementById("headerSubtitle");
+
+    // 初始化首頁十二星座卡片
+    function initGrid() {
+      zodiacGrid.innerHTML = zodiacData.map((z, index) => `
+        <div class="zodiac-card" onclick="selectZodiac(${index})">
+          <span class="zodiac-symbol">${z.symbol}</span>
+          <div class="zodiac-name">${z.name}</div>
+          <div class="zodiac-date">${z.date}</div>
+          <span class="zodiac-element">${z.element}</span>
+        </div>
+      `).join("");
+    }
+
+    // 選擇某個星座後切換畫面
+    function selectZodiac(index) {
+      currentZodiacIndex = index;
+      currentCategoryKey = "personality"; // 預設顯示第1項：個性
+
+      const z = zodiacData[index];
+      document.getElementById("detailSymbol").textContent = z.symbol;
+      document.getElementById("detailName").textContent = z.name;
+      document.getElementById("detailMeta").textContent = `${z.date} ｜ ${z.element}`;
+
+      zodiacGrid.style.display = "none";
+      detailView.style.display = "block";
+      headerSubtitle.textContent = `正在查看【${z.name}】的七大維度解析`;
+
+      renderTabs();
+      renderContent();
+    }
+
+    // 渲染 7 個分類按鈕
+    function renderTabs() {
+      const tabsContainer = document.getElementById("categoryTabs");
+      tabsContainer.innerHTML = categories.map(cat => `
+        <button 
+          class="tab-btn ${cat.key === currentCategoryKey ? 'active' : ''}" 
+          onclick="selectCategory('${cat.key}')"
+        >
+          ${cat.label}
+        </button>
+      `).join("");
+    }
+
+    // 切換分類
+    function selectCategory(key) {
+      currentCategoryKey = key;
+      renderTabs();
+      renderContent();
+    }
+
+    // 更新內容卡片文字
+    function renderContent() {
+      const z = zodiacData[currentZodiacIndex];
+      const cat = categories.find(c => c.key === currentCategoryKey);
+      document.getElementById("contentTitle").textContent = `${z.symbol} ${z.name} — ${cat.label}`;
+      document.getElementById("contentText").textContent = z[currentCategoryKey];
+    }
+
+    // 返回十二星座選擇畫面
+    function goBack() {
+      detailView.style.display = "none";
+      zodiacGrid.style.display = "grid";
+      headerSubtitle.textContent = "請先點選一個你想了解的星座，進入專屬解析頁面";
+    }
+
+    initGrid();
+  </script>
+</body>
+</html>
