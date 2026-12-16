@@ -32,7 +32,7 @@
       background: radial-gradient(ellipse at top, #17153b 0%, #090d1e 55%, #04060e 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 2.5rem 1rem 4.5rem;
+      padding: 2.8rem 1rem 4.5rem;
       line-height: 1.75;
       overflow-x: hidden;
       position: relative;
@@ -48,34 +48,66 @@
       pointer-events: none;
     }
 
-    /* 懸浮 Suno 音樂播放器 */
+    /* 懸浮多首輪播 Suno 音樂播放器 */
     .music-widget {
       position: fixed;
-      top: 1.1rem;
-      right: 1.1rem;
+      top: 1rem;
+      right: 1rem;
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      gap: 0.55rem;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      padding: 0.45rem 0.95rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 999px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+      max-width: calc(100vw - 2rem);
     }
 
-    .music-toggle-btn {
-      background: transparent;
-      border: none;
-      color: var(--accent);
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
+    .track-info-box {
       display: flex;
       align-items: center;
       gap: 0.4rem;
+      max-width: 155px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .song-title-text {
+      color: #fde68a;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .track-counter {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    .player-ctrl-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.2rem 0.32rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .player-ctrl-btn:hover {
+      background: rgba(251, 191, 36, 0.2);
+      transform: scale(1.1);
     }
 
     .music-bars {
@@ -83,6 +115,7 @@
       align-items: flex-end;
       gap: 2px;
       height: 13px;
+      flex-shrink: 0;
     }
 
     .music-bars span {
@@ -103,7 +136,7 @@
     }
 
     .volume-slider {
-      width: 55px;
+      width: 48px;
       accent-color: var(--accent);
       cursor: pointer;
     }
@@ -112,11 +145,12 @@
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #e2e8f0;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
+      flex-shrink: 0;
     }
 
     .upload-song-btn:hover {
@@ -135,7 +169,7 @@
     header {
       text-align: center;
       margin-bottom: 2.2rem;
-      padding-top: 1.4rem;
+      padding-top: 1.6rem;
     }
 
     .cosmic-badge {
@@ -779,10 +813,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       header h1 { font-size: 1.85rem; }
-      .music-widget { top: 0.6rem; right: 0.6rem; padding: 0.35rem 0.7rem; }
-      .volume-slider { width: 42px; }
+      .music-widget { top: 0.6rem; right: 0.6rem; padding: 0.35rem 0.65rem; gap: 0.35rem; }
+      .track-info-box { max-width: 105px; }
+      .volume-slider { display: none; }
     }
   </style>
 </head>
@@ -790,18 +825,22 @@
   <!-- 動態星空與流星背景 -->
   <canvas id="starfieldCanvas"></canvas>
 
-  <!-- 隱藏的 Suno 音樂播放器（預設讀取同資料夾的 bgm.mp3） -->
-  <audio id="sunoAudio" src="bgm.mp3" loop preload="auto"></audio>
-  <input type="file" id="localAudioPicker" accept="audio/*" style="display: none;" onchange="loadCustomSong(event)">
+  <!-- 隱藏的 Suno 音樂播放器（支援多首自動輪播） -->
+  <audio id="sunoAudio" preload="auto"></audio>
+  <input type="file" id="localAudioPicker" accept="audio/*" multiple style="display: none;" onchange="addCustomSongs(event)">
 
-  <!-- 懸浮 Suno 音樂控制器 -->
+  <!-- 懸浮多首輪播 Suno 音樂控制器 -->
   <div class="music-widget" id="musicWidget">
-    <button class="music-toggle-btn" id="musicToggleBtn" onclick="toggleSunoMusic()">
-      <span class="music-bars"><span></span><span></span><span></span></span>
-      <span id="musicStatusText">🎵 播放主題曲</span>
-    </button>
-    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="65" title="調整背景音樂音量" oninput="updateMusicVolume()">
-    <button class="upload-song-btn" onclick="document.getElementById('localAudioPicker').click()" title="選擇電腦裡的其他 Suno 歌曲">📂 選歌</button>
+    <span class="music-bars"><span></span><span></span><span></span></span>
+    <div class="track-info-box" id="trackTitleTooltip" title="目前播放歌曲">
+      <span class="song-title-text" id="songTitleText">星夜漫步</span>
+      <span class="track-counter" id="trackCounter">(1/1)</span>
+    </div>
+    <button class="player-ctrl-btn" onclick="prevTrack()" title="上一首">⏮</button>
+    <button class="player-ctrl-btn" id="playPauseBtn" onclick="toggleSunoMusic()" title="播放 / 暫停">▶</button>
+    <button class="player-ctrl-btn" onclick="nextTrack()" title="下一首">⏭</button>
+    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="65" title="調整音量" oninput="updateMusicVolume()">
+    <button class="upload-song-btn" onclick="document.getElementById('localAudioPicker').click()" title="可一次多選電腦裡的 Suno 歌曲加入輪播">📂 加歌</button>
   </div>
 
   <div class="container">
@@ -1046,43 +1085,96 @@
     animateStarfield();
 
     /* ==========================================
-       2. Suno 原創歌曲播放器控制
+       2. Suno 多首原創歌曲輪播播放器
+       （在這裡設定你的 Suno 歌名與對應檔案名稱）
     ========================================== */
+    const playlist = [
+      { title: "Suno 主題曲 ①", src: "bgm.mp3" }
+      // 若你之後上傳第二首、第三首到 GitHub，取消下方兩行註解並改為你的歌名與檔名即可：
+      // , { title: "Suno 主題曲 ②", src: "bgm2.mp3" }
+      // , { title: "Suno 主題曲 ③", src: "bgm3.mp3" }
+    ];
+
+    let currentTrackIndex = 0;
     const sunoAudio = document.getElementById("sunoAudio");
     const musicWidget = document.getElementById("musicWidget");
-    const musicStatusText = document.getElementById("musicStatusText");
+    const songTitleText = document.getElementById("songTitleText");
+    const trackCounter = document.getElementById("trackCounter");
+    const trackTitleTooltip = document.getElementById("trackTitleTooltip");
+    const playPauseBtn = document.getElementById("playPauseBtn");
     sunoAudio.volume = 0.65;
+
+    function loadTrack(index, autoPlay = false) {
+      if (playlist.length === 0) return;
+      currentTrackIndex = (index + playlist.length) % playlist.length;
+      const track = playlist[currentTrackIndex];
+      sunoAudio.src = track.src;
+      songTitleText.textContent = track.title;
+      trackCounter.textContent = `(${currentTrackIndex + 1}/${playlist.length})`;
+      trackTitleTooltip.title = `目前曲目：${track.title}`;
+
+      if (autoPlay) {
+        sunoAudio.play().then(() => {
+          musicWidget.classList.add("playing");
+          playPauseBtn.textContent = "⏸";
+        }).catch(() => {
+          musicWidget.classList.remove("playing");
+          playPauseBtn.textContent = "▶";
+        });
+      }
+    }
 
     function toggleSunoMusic() {
       if (sunoAudio.paused) {
         sunoAudio.play().then(() => {
           musicWidget.classList.add("playing");
-          musicStatusText.textContent = "🎶 音樂播放中";
+          playPauseBtn.textContent = "⏸";
         }).catch(() => {
-          alert("尚未偵測到 bgm.mp3 檔案！\n\n請確認你已將 Suno 歌曲改名為 bgm.mp3 並放在與 index.html 同一個資料夾，或直接點右側「📂 選歌」挑選電腦裡的歌曲檔案。");
+          alert(`找不到「${playlist[currentTrackIndex].src}」！\n\n請確認該音樂檔已上傳至 GitHub 專案最外層，或點右側「📂 加歌」選擇電腦裡的歌曲。`);
         });
       } else {
         sunoAudio.pause();
         musicWidget.classList.remove("playing");
-        musicStatusText.textContent = "🎵 播放主題曲";
+        playPauseBtn.textContent = "▶";
       }
     }
+
+    function prevTrack() {
+      loadTrack(currentTrackIndex - 1, true);
+    }
+
+    function nextTrack() {
+      loadTrack(currentTrackIndex + 1, true);
+    }
+
+    // 播完目前這首時，自動切換到下一首輪播
+    sunoAudio.addEventListener("ended", () => {
+      nextTrack();
+    });
 
     function updateMusicVolume() {
       sunoAudio.volume = document.getElementById("volumeSlider").value / 100;
     }
 
-    function loadCustomSong(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const objectUrl = URL.createObjectURL(file);
-      sunoAudio.src = objectUrl;
-      sunoAudio.play().then(() => {
-        musicWidget.classList.add("playing");
-        const shortName = file.name.replace(/\.[^/.]+$/, "").slice(0, 8);
-        musicStatusText.textContent = `🎶 ${shortName}`;
+    // 支援一次多選電腦裡的 Suno 歌曲加入播放清單並立即播放
+    function addCustomSongs(event) {
+      const files = Array.from(event.target.files);
+      if (files.length === 0) return;
+
+      const startIndex = playlist.length;
+      files.forEach(file => {
+        const cleanTitle = file.name.replace(/\.[^/.]+$/, "");
+        playlist.push({
+          title: cleanTitle,
+          src: URL.createObjectURL(file)
+        });
       });
+
+      loadTrack(startIndex, true);
     }
+
+    // 初始化第一首歌曲資訊
+    loadTrack(0, false);
 
     /* ==========================================
        3. 十二星座資料與命盤/幸運色核心邏輯
