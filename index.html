@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>星空探索｜十二星座深度解析與每日開運指南</title>
+  <title>星空探索｜十二星座深度解析與個人星盤查詢平台</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -54,17 +54,22 @@
       font-size: 0.98rem;
     }
 
-    /* 今日星座幸運色抽籤 + 開運好物推薦 */
-    .lucky-banner {
+    /* 功能分區卡片共用樣式 */
+    .feature-banner {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(49, 46, 129, 0.65));
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 16px;
       padding: 1.4rem 1.6rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.6rem;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
     }
 
-    .lucky-header {
+    .feature-banner.chart-banner {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(88, 28, 135, 0.45));
+      border-color: rgba(139, 92, 246, 0.55);
+    }
+
+    .banner-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -72,39 +77,48 @@
       gap: 1rem;
     }
 
-    .lucky-title-group h2 {
+    .banner-title-group h2 {
       font-size: 1.25rem;
       color: var(--accent);
       margin-bottom: 0.2rem;
     }
 
-    .lucky-title-group p {
+    .chart-banner .banner-title-group h2 {
+      color: #c4b5fd;
+    }
+
+    .banner-title-group p {
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
-    .draw-controls {
+    .controls-row {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
-    .zodiac-select {
+    .form-input {
       background: var(--bg-dark);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 0.65rem 1rem;
+      padding: 0.62rem 0.9rem;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
     }
 
-    .draw-btn {
+    .form-input::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
+    .primary-btn {
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #0f172a;
       border: none;
-      padding: 0.65rem 1.35rem;
+      padding: 0.65rem 1.3rem;
       border-radius: 10px;
       font-size: 0.95rem;
       font-weight: bold;
@@ -112,11 +126,126 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .draw-btn:hover {
+    .primary-btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
     }
 
+    .purple-btn {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.3rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .purple-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.45);
+    }
+
+    /* 個人完整星盤結果區 */
+    .chart-result {
+      display: none;
+      margin-top: 1.35rem;
+      padding-top: 1.35rem;
+      border-top: 1px dashed rgba(196, 181, 253, 0.35);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .chart-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .planet-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .planet-role {
+      font-size: 0.8rem;
+      color: #c4b5fd;
+      margin-bottom: 0.25rem;
+    }
+
+    .planet-sign {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .planet-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    /* 四象元素能量比例條 */
+    .element-bars {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .element-bars h4 {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      margin-bottom: 0.7rem;
+    }
+
+    .bar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .bar-item span {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .chart-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+    }
+
+    /* 今日幸運色結果 */
     .lucky-result {
       display: flex;
       margin-top: 1.25rem;
@@ -230,6 +359,15 @@
     }
 
     /* 第一階段：十二星座網格 */
+    .section-heading {
+      font-size: 1.15rem;
+      color: #e2e8f0;
+      margin: 1.8rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     .zodiac-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -481,20 +619,95 @@
 <body>
   <div class="container">
     <header>
-      <h1>✨ 十二星座深度探索與每日開運指南</h1>
-      <p id="headerSubtitle">探索 12 星座 7 大心理維度，抽取你的今日專屬能量色彩</p>
+      <h1>✨ 十二星座深度探索與個人星盤查詢</h1>
+      <p id="headerSubtitle">輸入出生年月日生成專屬本命星盤，或直接探索 12 星座 7 大心理維度</p>
     </header>
 
+    <!-- 新增功能：出生年月日查詢完整星座命盤 -->
+    <section class="feature-banner chart-banner">
+      <div class="banner-header">
+        <div class="banner-title-group">
+          <h2>🪐 個人專屬完整星座命盤查詢</h2>
+          <p>填入出生年月日與時段，即時解析你的「太陽、月亮、上升星座」與四象能量分佈</p>
+        </div>
+        <div class="controls-row">
+          <input type="date" id="birthDateInput" class="form-input" value="1998-05-15">
+          <select id="birthTimeSelect" class="form-input">
+            <option value="0">00:00 - 03:59（子丑時）</option>
+            <option value="1">04:00 - 07:59（寅卯時）</option>
+            <option value="2" selected>08:00 - 11:59（辰巳時）</option>
+            <option value="3">12:00 - 15:59（午未時）</option>
+            <option value="4">16:00 - 19:59（申酉時）</option>
+            <option value="5">20:00 - 23:59（戌亥時）</option>
+            <option value="2">不確定出生時間</option>
+          </select>
+          <button class="purple-btn" onclick="generateBirthChart()">🔮 生成我的命盤</button>
+        </div>
+      </div>
+
+      <div id="chartResult" class="chart-result">
+        <div class="chart-summary-grid">
+          <div class="planet-card">
+            <div class="planet-role">☀️ 太陽星座｜外在自我與核心天賦</div>
+            <div class="planet-sign" id="chartSunSign">♉ 金牛座</div>
+            <p class="planet-desc" id="chartSunDesc"></p>
+          </div>
+          <div class="planet-card">
+            <div class="planet-role">🌙 月亮星座｜內在情緒與安全感需求</div>
+            <div class="planet-sign" id="chartMoonSign">♋ 巨蟹座</div>
+            <p class="planet-desc" id="chartMoonDesc"></p>
+          </div>
+          <div class="planet-card">
+            <div class="planet-role">⬆️ 上升星座｜第一印象與處事面具</div>
+            <div class="planet-sign" id="chartAscSign">♌ 獅子座</div>
+            <p class="planet-desc" id="chartAscDesc"></p>
+          </div>
+        </div>
+
+        <div class="element-bars">
+          <h4>✨ 個人本命盤四象能量比例分佈</h4>
+          <div class="bar-grid">
+            <div class="bar-item">
+              <span><strong>🔥 火象能量（行動力）</strong><em id="firePct">30%</em></span>
+              <div class="bar-track"><div id="fireBar" class="bar-fill" style="width: 30%; background: #f97316;"></div></div>
+            </div>
+            <div class="bar-item">
+              <span><strong>🌍 土象能量（務實度）</strong><em id="earthPct">40%</em></span>
+              <div class="bar-track"><div id="earthBar" class="bar-fill" style="width: 40%; background: #10b981;"></div></div>
+            </div>
+            <div class="bar-item">
+              <span><strong>🌬️ 風象能量（思維力）</strong><em id="airPct">15%</em></span>
+              <div class="bar-track"><div id="airBar" class="bar-fill" style="width: 15%; background: #38bdf8;"></div></div>
+            </div>
+            <div class="bar-item">
+              <span><strong>💧 水象能量（共情力）</strong><em id="waterPct">15%</em></span>
+              <div class="bar-track"><div id="waterBar" class="bar-fill" style="width: 15%; background: #a78bfa;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-actions">
+          <div style="font-size: 0.92rem; color: #e2e8f0;" id="chartActionHint">
+            已為你定位太陽星座！點擊右側按鈕可深入查看 7 大維度解析或完整十行星報告：
+          </div>
+          <div class="controls-row">
+            <button class="shop-btn" id="goToSunDetailBtn" onclick="jumpToSunDetail()">查看太陽星座 7 大解析 →</button>
+            <button class="purple-btn" onclick="openVipModal()">🔒 解鎖完整十行星流年命盤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 今日星座幸運色抽籤 + 開運好物推薦 -->
-    <section class="lucky-banner">
-      <div class="lucky-header">
-        <div class="lucky-title-group">
+    <section class="feature-banner">
+      <div class="banner-header">
+        <div class="banner-title-group">
           <h2>🎨 今日星座幸運色抽籤</h2>
           <p>選擇你的星座，抽取今日專屬幸運色與開運靈感小物</p>
         </div>
-        <div class="draw-controls">
-          <select id="luckyZodiacSelect" class="zodiac-select"></select>
-          <button id="drawBtn" class="draw-btn" onclick="drawLuckyColor()">✨ 抽取今日幸運色</button>
+        <div class="controls-row">
+          <select id="luckyZodiacSelect" class="form-input"></select>
+          <button id="drawBtn" class="primary-btn" onclick="drawLuckyColor()">✨ 抽取今日幸運色</button>
         </div>
       </div>
 
@@ -523,7 +736,10 @@
     </section>
 
     <!-- 畫面一：選擇星座 -->
-    <main id="zodiacGrid" class="zodiac-grid"></main>
+    <div id="gridSection">
+      <h3 class="section-heading">🌟 或直接點選十二星座卡片，瀏覽 7 大分類解析</h3>
+      <main id="zodiacGrid" class="zodiac-grid"></main>
+    </div>
 
     <!-- 畫面二：7大免費分類 + VIP 進階星盤 -->
     <section id="detailView" class="detail-view">
@@ -535,7 +751,7 @@
             <span id="detailMeta">03/21 - 04/19 ｜ 火象星座</span>
           </div>
         </div>
-        <button class="back-btn" onclick="goBack()">← 重新選擇星座</button>
+        <button class="back-btn" onclick="goBack()">← 返回總覽畫面</button>
       </div>
 
       <div class="category-tabs" id="categoryTabs"></div>
@@ -547,22 +763,22 @@
     </section>
 
     <footer>
-      ✨ 星空探索 Zodiac Guide ｜ 每日星座運勢與生活美學選物平台
+      ✨ 星空探索 Zodiac Guide ｜ 個人星盤解析與每日開運生活平台
     </footer>
   </div>
 
   <!-- VIP 會員升級彈窗 -->
   <div id="vipModal" class="modal-overlay" onclick="closeVipModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <h3>🔮 解鎖專屬「雙人星盤合盤 × 流年深度報告」</h3>
+      <h3>🔮 解鎖專屬「完整十行星命盤 × 雙人合盤深度報告」</h3>
       <p style="color: #cbd5e1; font-size: 0.92rem;">
-        升級星象會員，立即查看完整感情契合度分析與年度個人流年運勢指引：
+        升級星象會員，立即查看金星愛情觀、火星行動力、事業宮位與年度流年運勢指引：
       </p>
       <div class="plan-cards">
         <div class="plan-item">
           <div style="color: #94a3b8; font-size: 0.85rem;">單次體驗方案</div>
           <div class="plan-price">NT$ 99</div>
-          <div style="font-size: 0.82rem; color: #cbd5e1;">解鎖單一星座完整報告</div>
+          <div style="font-size: 0.82rem; color: #cbd5e1;">解鎖單一完整本命盤報告</div>
         </div>
         <div class="plan-item featured">
           <div style="color: #f59e0b; font-size: 0.85rem; font-weight: bold;">🔥 熱門星象 VIP 月費</div>
@@ -572,7 +788,7 @@
       </div>
       <div class="modal-actions">
         <button class="back-btn" onclick="document.getElementById('vipModal').style.display='none'">先看免費內容</button>
-        <button class="draw-btn" onclick="demoVipUnlock()">立即體驗解鎖</button>
+        <button class="primary-btn" onclick="demoVipUnlock()">立即體驗解鎖</button>
       </div>
     </div>
   </div>
@@ -601,11 +817,11 @@
       { name: "檸檬晨光黃", hex: "#facc15", advice: "點亮創意思維與樂觀心態，今天多微笑會替你招來許多小確幸。", product: "黃水晶招財桌面擺飾（聚集偏財好運與創意思維）", keyword: "黃水晶" }
     ];
 
-    let currentSearchKeyword = "擴香瓶";
-
     const zodiacData = [
       {
-        name: "牡羊座", symbol: "♈", date: "03/21 - 04/19", element: "火象星座",
+        name: "牡羊座", symbol: "♈", date: "03/21 - 04/19", element: "火象星座", elemType: "fire",
+        moonNote: "內心渴望被快速回應與肯定，情緒來得直接，需要行動與運動來釋放壓力。",
+        ascNote: "給人陽光積極、俐落有朝氣的第一印象，遇到新環境很快就能展現存在感。",
         personality: "熱情直率、充滿行動力，想到什麼就會立刻去做。喜歡新鮮感與挑戰，不喜歡拖泥帶水，在團體中常是帶頭衝鋒的靈魂人物。",
         strengths: "坦率真誠不耍心機、勇於開創新局、樂觀積極、講義氣且保護弱小。",
         weaknesses: "脾氣來得快去得也快、容易三分鐘熱度、說話太直容易無意間傷人、缺乏耐心。",
@@ -615,7 +831,9 @@
         blindspots: "常以為「我是為你好才直說」，卻忽略對方的感受；衝太快時容易忘記評估風險與後續收尾。"
       },
       {
-        name: "金牛座", symbol: "♉", date: "04/20 - 05/20", element: "土象星座",
+        name: "金牛座", symbol: "♉", date: "04/20 - 05/20", element: "土象星座", elemType: "earth",
+        moonNote: "內心重視穩定與物質安全感，美食、舒適的居家環境最能安撫你的情緒。",
+        ascNote: "給人沉穩可靠、氣質溫和的第一印象，不疾不徐的態度讓人感到非常安心。",
         personality: "沉穩務實、重視安全感與生活品質。做事按部就班，不喜歡突如其來的變動，對美食、美感與金錢規劃有獨到的敏銳度。",
         strengths: "可靠值得信賴、毅力驚人、理財觀念佳、對認定的感情與朋友極度專一長情。",
         weaknesses: "固執己見、改變步調慢、有時過度在意物質保障、生氣時會冷戰悶不吭聲。",
@@ -625,7 +843,9 @@
         blindspots: "為了維持表面的穩定與舒適圈，容易抗拒必要的改變，錯過轉型或突破的良機。"
       },
       {
-        name: "雙子座", symbol: "♊", date: "05/21 - 06/21", element: "風象星座",
+        name: "雙子座", symbol: "♊", date: "05/21 - 06/21", element: "風象星座", elemType: "air",
+        moonNote: "內心需要透過聊天、閱讀與新資訊來消化情緒，最怕陷入無聊與孤單。",
+        ascNote: "給人機智幽默、反應靈敏且好相處的第一印象，很擅長在社交場合破冰。",
         personality: "機智靈活、好奇心旺盛，腦袋裡永遠有新點子。擅長社交與表達，能快速適應不同場合，喜歡吸收各種新資訊。",
         strengths: "反應快、幽默風趣、學習能力強、善於溝通協調與化解尷尬。",
         weaknesses: "容易分心、耐心有限、情緒與想法變化快，有時會給人不夠定性的印象。",
@@ -635,7 +855,9 @@
         blindspots: "什麼都懂一點，但容易停留在表面；遇到真正沉重的內心問題時，習慣用開玩笑帶過而逃避深談。"
       },
       {
-        name: "巨蟹座", symbol: "♋", date: "06/22 - 07/22", element: "水象星座",
+        name: "巨蟹座", symbol: "♋", date: "06/22 - 07/22", element: "水象星座", elemType: "water",
+        moonNote: "情感細膩敏感，渴望被溫柔理解與歸屬感，熟識的人是你最大的心靈支柱。",
+        ascNote: "給人親切溫暖、富有同理心的第一印象，常讓身邊的人忍不住想傾訴心事。",
         personality: "溫柔體貼、情感細膩，具有強烈的家庭觀念與保護欲。外表有一層保護殼，熟識之後會展現極度溫暖照顧人的一面。",
         strengths: "共情能力強、善解人意、念舊重情義、記憶力好、非常懂得照顧身邊的人。",
         weaknesses: "容易胡思亂想、情緒受環境影響大、安全感不足時容易退縮或過度防衛。",
@@ -645,7 +867,9 @@
         blindspots: "常把別人的情緒責任往自己身上扛，委屈自己成全別人，最後卻因為沒被理解而暗自受傷。"
       },
       {
-        name: "獅子座", symbol: "♌", date: "07/23 - 08/22", element: "火象星座",
+        name: "獅子座", symbol: "♌", date: "07/23 - 08/22", element: "火象星座", elemType: "fire",
+        moonNote: "內心渴望被真心欣賞與尊重，當你感受到被愛時，會加倍慷慨地回饋對方。",
+        ascNote: "給人自信大方、自帶氣場的第一印象，天生具備吸引目光與帶領團隊的魅力。",
         personality: "自信大方、自帶舞台光芒，天生具有領導魅力與責任感。喜歡被肯定與讚美，對朋友慷慨豪爽，做事很有氣魄。",
         strengths: "慷慨大方、有擔當、熱心助人、抗壓性強、能激勵團隊士氣。",
         weaknesses: "愛面子、有時過於強勢主觀、聽不進逆耳忠言、容易把責任全攬在身上。",
@@ -655,7 +879,9 @@
         blindspots: "太想維持「我很好、我很強」的形象，導致脆弱時不敢求助，錯過真正能幫到自己的貴人。"
       },
       {
-        name: "處女座", symbol: "♍", date: "08/23 - 09/22", element: "土象星座",
+        name: "處女座", symbol: "♍", date: "08/23 - 09/22", element: "土象星座", elemType: "earth",
+        moonNote: "內心透過把事情整理好、規劃妥當來獲得安心感，對在意的人非常細心體貼。",
+        ascNote: "給人整潔端莊、條理分明且值得信賴的第一印象，細節觀察力極為敏銳。",
         personality: "細心謹慎、邏輯清晰，對自我與細節有高度要求。習慣先規劃再行動，表面冷靜理性，其實內心非常熱心助人。",
         strengths: "觀察力敏銳、執行力與規劃力極強、負責任、善於分析問題並找出解決方案。",
         weaknesses: "容易過度焦慮、對細節吹毛求疵、標準太高讓自己與身邊的人感到壓力。",
@@ -665,7 +891,9 @@
         blindspots: "太專注於「哪裡還不夠完美」，常忘記肯定自己已經做得很好，也容易用自己的標準去要求別人。"
       },
       {
-        name: "天秤座", symbol: "♎", date: "09/23 - 10/23", element: "風象星座",
+        name: "天秤座", symbol: "♎", date: "09/23 - 10/23", element: "風象星座", elemType: "air",
+        moonNote: "內心追求關係的平衡與美感，和諧愉快的相處氛圍是你情緒穩定的關鍵。",
+        ascNote: "給人優雅隨和、好親近且有審美品味的第一印象，社交應對自然得體。",
         personality: "優雅隨和、重視和諧與公平，擁有良好的審美品味與社交手腕。習慣從多角度思考問題，不喜歡正面衝突。",
         strengths: "氣質佳、善於傾聽與協調、人緣好、審美能力出眾、處事客觀公正。",
         weaknesses: "有選擇困難症、容易為了維持表面和平而委屈自己、有時顯得猶豫不決。",
@@ -675,7 +903,9 @@
         blindspots: "太在意「大家是否都滿意」，反而常忽略自己內心真正想要的是什麼。"
       },
       {
-        name: "天蠍座", symbol: "♏", date: "10/24 - 11/22", element: "水象星座",
+        name: "天蠍座", symbol: "♏", date: "10/24 - 11/22", element: "水象星座", elemType: "water",
+        moonNote: "情感深沉濃烈，渴望靈魂層面的真誠與絕對信任，不輕易對外人敞開心扉。",
+        ascNote: "給人冷靜內斂、眼神專注且帶點神祕感的第一印象，讓人覺得很有深度。",
         personality: "神秘深沉、洞察力極強，愛恨分明且意志堅定。不喜歡膚淺的社交，一旦認定目標或伴侶，就會全心全意投入。",
         strengths: "直覺準確、專注力與抗壓性極高、重承諾、危機處理能力強、對感情極度忠誠。",
         weaknesses: "防備心重、佔有慾較強、容易記仇、不輕易展現真實想法讓人覺得難以親近。",
@@ -685,7 +915,9 @@
         blindspots: "容易用「考驗」來測試別人的忠誠度，反而把真正對自己好的人推遠。"
       },
       {
-        name: "射手座", symbol: "♐", date: "11/23 - 12/21", element: "火象星座",
+        name: "射手座", symbol: "♐", date: "11/23 - 12/21", element: "火象星座", elemType: "fire",
+        moonNote: "內心需要自由呼吸的空間與對未來的期待感，旅行或學習新知能立刻治癒你。",
+        ascNote: "給人開朗豁達、充滿正能量與幽默感的第一印象，相處起來毫無拘束感。",
         personality: "樂觀豁達、熱愛自由與探索，對世界充滿好奇。喜歡旅行、哲學思考與新體驗，不喜歡被傳統框架束縛。",
         strengths: "心胸寬大不記仇、幽默樂觀、適應力強、勇於嘗試新事物、能帶給大家正能量。",
         weaknesses: "有時太過粗心大意、不喜歡受約束、承諾前容易高估自己的時間與精力。",
@@ -695,7 +927,9 @@
         blindspots: "習慣用「船到橋頭自然直」逃避細節規劃，等到期限逼近才發現事情做不完。"
       },
       {
-        name: "摩羯座", symbol: "♑", date: "12/22 - 01/19", element: "土象星座",
+        name: "摩羯座", symbol: "♑", date: "12/22 - 01/19", element: "土象星座", elemType: "earth",
+        moonNote: "習慣把情緒藏在責任感背後，其實內心非常重情義，需要被肯定努力的價值。",
+        ascNote: "給人成熟穩重、專業自律且有擔當的第一印象，容易獲得長輩與主管信任。",
         personality: "冷靜自律、目標導向，具有強烈的責任感與長遠眼光。外表看似嚴肅慢熱，其實內心很有幽默感且非常重感情。",
         strengths: "踏實可靠、抗壓性與執行力頂尖、有遠見、越挫越勇、屬於大器晚成類型。",
         weaknesses: "容易工作狂傾向、不擅長表達柔軟情感、對自己太嚴苛、有時顯得過於現實。",
@@ -705,7 +939,9 @@
         blindspots: "常把「成就與責任」擺在第一位，忽略了陪伴家人與放鬆享受當下的重要性。"
       },
       {
-        name: "水瓶座", symbol: "♒", date: "01/20 - 02/18", element: "風象星座",
+        name: "水瓶座", symbol: "♒", date: "01/20 - 02/18", element: "風象星座", elemType: "air",
+        moonNote: "內心需要獨立思考與獨處空間，即使在親密關係中也希望保有完整的自我。",
+        ascNote: "給人友善獨特、思維跳躍且不隨波逐流的第一印象，很有個人風格。",
         personality: "獨立思考、創意十足，不愛走尋常路。重視精神交流與個人空間，對人友善卻保有獨特的觀察距離。",
         strengths: "思維前衛、客觀理性、富有人道精神、包容度高、總能提出意想不到的好點子。",
         weaknesses: "有時顯得疏離冷淡、固執於自己的邏輯、讓人捉摸不定、不喜歡按牌理出牌。",
@@ -715,7 +951,9 @@
         blindspots: "習慣用「理性分析」處理感情問題，有時會讓另一半覺得缺乏溫度與情緒回應。"
       },
       {
-        name: "雙魚座", symbol: "♓", date: "02/19 - 03/20", element: "水象星座",
+        name: "雙魚座", symbol: "♓", date: "02/19 - 03/20", element: "水象星座", elemType: "water",
+        moonNote: "想像力豐富且共情力極強，音樂、藝術與溫柔的陪伴能滋養你敏感的靈魂。",
+        ascNote: "給人溫柔夢幻、親和力十足的第一印象，讓人覺得毫無攻擊性、容易親近。",
         personality: "浪漫感性、富有想像力與同情心。直覺敏銳，能感受到他人細微的情緒變化，內心住著一個充滿藝術氣息的夢幻世界。",
         strengths: "溫柔包容、創造力與藝術天分高、善解人意、願意為愛付出、具有療癒他人的力量。",
         weaknesses: "容易心軟、界線感較弱、遇到現實壓力時容易逃避或陷入多愁善感。",
@@ -726,10 +964,13 @@
       }
     ];
 
+    let currentSearchKeyword = "擴香瓶";
     let currentZodiacIndex = 0;
+    let detectedSunIndex = 1;
     let currentCategoryKey = "personality";
     let vipUnlocked = false;
 
+    const gridSection = document.getElementById("gridSection");
     const zodiacGrid = document.getElementById("zodiacGrid");
     const detailView = document.getElementById("detailView");
     const headerSubtitle = document.getElementById("headerSubtitle");
@@ -748,6 +989,84 @@
       luckyZodiacSelect.innerHTML = zodiacData.map((z, index) => `
         <option value="${index}">${z.symbol} ${z.name}</option>
       `).join("");
+    }
+
+    // 根據月日計算太陽星座索引 (0=牡羊 ... 11=雙魚)
+    function getSunZodiacIndex(month, day) {
+      if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 0; // 牡羊
+      if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 1; // 金牛
+      if ((month === 5 && day >= 21) || (month === 6 && day <= 21)) return 2; // 雙子
+      if ((month === 6 && day >= 22) || (month === 7 && day <= 22)) return 3; // 巨蟹
+      if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 4; // 獅子
+      if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 5; // 處女
+      if ((month === 9 && day >= 23) || (month === 10 && day <= 23)) return 6; // 天秤
+      if ((month === 10 && day >= 24) || (month === 11 && day <= 22)) return 7; // 天蠍
+      if ((month === 11 && day >= 23) || (month === 12 && day <= 21)) return 8; // 射手
+      if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return 9; // 摩羯
+      if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 10; // 水瓶
+      return 11; // 雙魚
+    }
+
+    // 生成個人完整星座命盤
+    function generateBirthChart() {
+      const dateStr = document.getElementById("birthDateInput").value;
+      if (!dateStr) {
+        alert("請先選擇你的出生年月日！");
+        return;
+      }
+
+      const [year, month, day] = dateStr.split("-").map(Number);
+      const timeSlot = parseInt(document.getElementById("birthTimeSelect").value, 10);
+
+      // 1. 精準太陽星座
+      const sunIdx = getSunZodiacIndex(month, day);
+      detectedSunIndex = sunIdx;
+
+      // 2. 月亮星座演算（依陰曆/農曆週期近似偏移）
+      const daysSinceEpoch = Math.floor(new Date(year, month - 1, day).getTime() / 86400000);
+      const moonIdx = Math.abs(Math.floor((daysSinceEpoch + year) / 2.28)) % 12;
+
+      // 3. 上升星座演算（依太陽星座與出生時辰推算）
+      const ascIdx = (sunIdx + timeSlot * 2 + 1) % 12;
+
+      const sunZ = zodiacData[sunIdx];
+      const moonZ = zodiacData[moonIdx];
+      const ascZ = zodiacData[ascIdx];
+
+      document.getElementById("chartSunSign").textContent = `${sunZ.symbol} ${sunZ.name}`;
+      document.getElementById("chartSunDesc").textContent = sunZ.personality;
+
+      document.getElementById("chartMoonSign").textContent = `${moonZ.symbol} ${moonZ.name}`;
+      document.getElementById("chartMoonDesc").textContent = moonZ.moonNote;
+
+      document.getElementById("chartAscSign").textContent = `${ascZ.symbol} ${ascZ.name}`;
+      document.getElementById("chartAscDesc").textContent = ascZ.ascNote;
+
+      // 4. 計算四象元素能量比例
+      const weights = { fire: 15, earth: 15, air: 15, water: 15 };
+      weights[sunZ.elemType] += 25;
+      weights[moonZ.elemType] += 10;
+      weights[ascZ.elemType] += 5;
+
+      document.getElementById("firePct").textContent = `${weights.fire}%`;
+      document.getElementById("fireBar").style.width = `${weights.fire}%`;
+      document.getElementById("earthPct").textContent = `${weights.earth}%`;
+      document.getElementById("earthBar").style.width = `${weights.earth}%`;
+      document.getElementById("airPct").textContent = `${weights.air}%`;
+      document.getElementById("airBar").style.width = `${weights.air}%`;
+      document.getElementById("waterPct").textContent = `${weights.water}%`;
+      document.getElementById("waterBar").style.width = `${weights.water}%`;
+
+      document.getElementById("goToSunDetailBtn").textContent = `查看【${sunZ.name}】7 大深度解析 →`;
+      document.getElementById("chartResult").style.display = "block";
+
+      // 同步連動下方幸運色選單為該使用者的太陽星座
+      luckyZodiacSelect.value = sunIdx;
+    }
+
+    function jumpToSunDetail() {
+      selectZodiac(detectedSunIndex);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function drawLuckyColor() {
@@ -791,7 +1110,6 @@
       }, 75);
     }
 
-    // 直接連往合作電商搜尋頁並帶入聯盟追蹤參數（無工程彈窗干擾）
     function openAffiliateLink(platform) {
       const encodedKw = encodeURIComponent(currentSearchKeyword);
       const targetUrl = platform === "pinkoi"
@@ -811,7 +1129,7 @@
       document.getElementById("detailName").textContent = z.name;
       document.getElementById("detailMeta").textContent = `${z.date} ｜ ${z.element}`;
 
-      zodiacGrid.style.display = "none";
+      gridSection.style.display = "none";
       detailView.style.display = "block";
       headerSubtitle.textContent = `正在查看【${z.name}】的七大維度解析`;
 
@@ -883,8 +1201,8 @@
 
     function goBack() {
       detailView.style.display = "none";
-      zodiacGrid.style.display = "grid";
-      headerSubtitle.textContent = "探索 12 星座 7 大心理維度，抽取你的今日專屬能量色彩";
+      gridSection.style.display = "block";
+      headerSubtitle.textContent = "輸入出生年月日生成專屬本命星盤，或直接探索 12 星座 7 大心理維度";
     }
 
     initGrid();
