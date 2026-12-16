@@ -10,13 +10,14 @@
   <style>
     :root {
       --bg-void: #04060f;
-      --glass-surface: rgba(16, 23, 46, 0.68);
-      --glass-card: rgba(19, 28, 56, 0.78);
+      --glass-surface: rgba(16, 23, 46, 0.72);
+      --glass-card: rgba(19, 28, 56, 0.8);
       --gold-primary: #f5c451;
       --gold-light: #fef08a;
       --gold-border: rgba(245, 196, 81, 0.38);
       --mystic-violet: #9333ea;
       --rose-accent: #fb7185;
+      --cyan-accent: #38bdf8;
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
@@ -70,7 +71,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 2rem;
-      background: rgba(6, 10, 24, 0.85);
+      background: rgba(6, 10, 24, 0.86);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(245, 196, 81, 0.2);
@@ -79,13 +80,13 @@
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.3rem;
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       cursor: pointer;
     }
 
@@ -101,7 +102,7 @@
 
     .brand-zh {
       font-family: "Noto Serif TC", serif;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
       letter-spacing: 1px;
     }
@@ -109,19 +110,18 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.25rem;
     }
 
     .nav-link-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-secondary);
-      padding: 0.36rem 0.72rem;
+      padding: 0.35rem 0.65rem;
       border-radius: 8px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.2s;
-      text-decoration: none;
     }
 
     .nav-link-btn:hover {
@@ -134,10 +134,10 @@
     .music-widget {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       background: rgba(18, 26, 52, 0.9);
       border: 1px solid var(--gold-border);
-      padding: 0.32rem 0.85rem 0.32rem 0.42rem;
+      padding: 0.32rem 0.8rem 0.32rem 0.42rem;
       border-radius: 999px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
@@ -163,15 +163,15 @@
     .track-info-box {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
-      max-width: 140px;
+      gap: 0.3rem;
+      max-width: 132px;
       overflow: hidden;
       white-space: nowrap;
     }
 
     .song-title-text {
       color: #fef08a;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-overflow: ellipsis;
       overflow: hidden;
@@ -179,7 +179,7 @@
 
     .track-counter {
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       flex-shrink: 0;
     }
 
@@ -187,10 +187,10 @@
       background: transparent;
       border: none;
       color: var(--gold-primary);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      width: 25px;
-      height: 25px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -208,7 +208,7 @@
     }
 
     .volume-slider {
-      width: 46px;
+      width: 44px;
       accent-color: var(--gold-primary);
       cursor: pointer;
     }
@@ -217,8 +217,8 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: var(--text-secondary);
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
@@ -244,11 +244,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1.5rem;
-      background: linear-gradient(90deg, rgba(18, 25, 52, 0.75) 0%, rgba(44, 22, 74, 0.55) 100%);
+      background: linear-gradient(90deg, rgba(18, 25, 52, 0.78) 0%, rgba(44, 22, 74, 0.58) 100%);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(245, 196, 81, 0.25);
       border-radius: 20px;
-      padding: 1.3rem 2rem;
+      padding: 1.25rem 2rem;
       margin-bottom: 1.5rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
     }
@@ -260,8 +260,8 @@
     }
 
     .astrolabe-mini {
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       position: relative;
       display: flex;
       align-items: center;
@@ -288,7 +288,7 @@
 
     .hero-titles h1 {
       font-family: "Noto Serif TC", serif;
-      font-size: 1.62rem;
+      font-size: 1.58rem;
       font-weight: 700;
       background: linear-gradient(135deg, #ffffff 0%, #fef08a 50%, #f5c451 100%);
       -webkit-background-clip: text;
@@ -299,7 +299,7 @@
 
     .hero-titles p {
       color: var(--text-secondary);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
 
     .cosmic-status-box {
@@ -316,7 +316,7 @@
       gap: 0.45rem;
       background: rgba(6, 10, 24, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0.35rem 0.9rem;
+      padding: 0.34rem 0.9rem;
       border-radius: 999px;
       color: var(--text-secondary);
     }
@@ -371,12 +371,16 @@
       background: linear-gradient(90deg, transparent, #fb7185, transparent);
     }
 
+    .luxury-card.tarot-accent::before {
+      background: linear-gradient(90deg, transparent, #38bdf8, #f5c451, transparent);
+    }
+
     .card-header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
       margin-bottom: 1rem;
     }
 
@@ -391,10 +395,11 @@
 
     .violet-accent .card-kicker { color: #d8b4fe; }
     .rose-accent .card-kicker { color: #fda4af; }
+    .tarot-accent .card-kicker { color: #7dd3fc; }
 
     .luxury-card h2 {
       font-family: "Noto Serif TC", serif;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       color: #ffffff;
       letter-spacing: 0.8px;
     }
@@ -403,6 +408,35 @@
       font-size: 0.84rem;
       color: var(--text-muted);
       margin-top: 0.15rem;
+    }
+
+    /* localStorage 自動記憶狀態徽章 */
+    .memory-status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      color: #6ee7b7;
+    }
+
+    .reset-mem-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .reset-mem-btn:hover {
+      background: rgba(251, 113, 133, 0.3);
+      color: #ffffff;
     }
 
     .controls-row {
@@ -495,7 +529,6 @@
       box-shadow: 0 8px 22px rgba(251, 113, 133, 0.55);
     }
 
-    /* IG 限動漸層按鈕 */
     .btn-ig-story {
       background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #8b5cf6 100%);
       color: #ffffff;
@@ -715,6 +748,202 @@
       color: #090d1e;
     }
 
+    /* ==========================================
+       每日宇宙塔羅抽牌占卜專區 (3D 翻牌互動)
+    ========================================== */
+    .tarot-section {
+      margin-bottom: 1.6rem;
+      background: linear-gradient(135deg, rgba(16, 22, 52, 0.82) 0%, rgba(28, 18, 62, 0.72) 100%);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .tarot-workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .tarot-deck-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      background: rgba(6, 10, 24, 0.65);
+      border: 1px solid rgba(245, 196, 81, 0.22);
+      border-radius: 16px;
+      padding: 1.25rem 1rem;
+    }
+
+    .tarot-cards-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      perspective: 1100px;
+    }
+
+    .tarot-card-slot {
+      width: 122px;
+      height: 196px;
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-card-slot:hover:not(.flipped) {
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .tarot-card-slot.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    /* 塔羅牌背（燙金星象陣） */
+    .tarot-back {
+      background: radial-gradient(circle at center, #251a4c 0%, #0d1228 85%);
+      border: 2px solid rgba(245, 196, 81, 0.65);
+    }
+
+    .tarot-back::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(245, 196, 81, 0.42);
+      border-radius: 9px;
+    }
+
+    .tarot-back-sigil {
+      font-size: 2rem;
+      color: var(--gold-light);
+      text-shadow: 0 0 14px rgba(245, 196, 81, 0.75);
+      margin-bottom: 0.35rem;
+    }
+
+    .tarot-back-label {
+      font-family: "Cinzel", serif;
+      font-size: 0.64rem;
+      letter-spacing: 2px;
+      color: var(--gold-primary);
+    }
+
+    /* 塔羅牌面（抽中後顯示） */
+    .tarot-front {
+      background: linear-gradient(170deg, #1f193c 0%, #0b1024 100%);
+      border: 2px solid #f5c451;
+      transform: rotateY(180deg);
+      text-align: center;
+      justify-content: space-between;
+      padding: 0.8rem 0.5rem;
+    }
+
+    .tarot-num {
+      font-family: "Cinzel", serif;
+      font-size: 0.72rem;
+      color: var(--gold-primary);
+      letter-spacing: 1.5px;
+    }
+
+    .tarot-icon {
+      font-size: 2.35rem;
+      transition: transform 0.3s;
+    }
+
+    .tarot-icon.reversed {
+      transform: rotate(180deg);
+      filter: hue-rotate(35deg);
+    }
+
+    .tarot-card-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .tarot-orientation-pill {
+      font-size: 0.68rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+
+    .tarot-orientation-pill.rev {
+      background: rgba(168, 85, 247, 0.22);
+      color: #e9d5ff;
+      border-color: rgba(192, 132, 252, 0.45);
+    }
+
+    .tarot-reading-panel {
+      background: rgba(7, 11, 26, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .tarot-reading-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tarot-reading-header h3 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.24rem;
+      color: var(--gold-light);
+    }
+
+    .tarot-keywords {
+      font-size: 0.8rem;
+      color: #7dd3fc;
+      margin-top: 0.15rem;
+    }
+
+    .tarot-oracle-quote {
+      background: rgba(245, 196, 81, 0.08);
+      border-left: 3px solid var(--gold-primary);
+      padding: 0.65rem 0.9rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      color: #fef9c3;
+      font-weight: 500;
+    }
+
+    .tarot-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .tarot-footer-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
     /* 雙人星座愛情／友情合盤計算機 */
     .synastry-section {
       margin-bottom: 2.3rem;
@@ -735,9 +964,9 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 0.38rem 1rem;
+      padding: 0.38rem 0.95rem;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.22s;
@@ -753,6 +982,12 @@
       background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #ffffff;
       box-shadow: 0 3px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    .mode-btn.active.tarot {
+      background: linear-gradient(135deg, #a855f7, #6d28d9);
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(147, 51, 234, 0.4);
     }
 
     .synastry-workspace {
@@ -1256,28 +1491,28 @@
     .modal-box h3 {
       font-family: "Noto Serif TC", serif;
       color: #f3e8ff;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       margin-bottom: 0.45rem;
     }
 
-    /* IG 限動圖卡預覽視窗專屬樣式 */
     .story-modal-box {
-      max-width: 440px;
+      max-width: 480px;
       border-color: rgba(245, 196, 81, 0.5);
       text-align: center;
-      padding: 1.45rem 1.65rem;
+      padding: 1.4rem 1.55rem;
     }
 
     .story-type-tabs {
       display: flex;
       justify-content: center;
-      gap: 0.5rem;
-      margin: 0.75rem 0 1rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.7rem 0 0.95rem;
     }
 
     .story-preview-frame {
-      width: 245px;
-      height: 435px;
+      width: 240px;
+      height: 426px;
       margin: 0 auto 1rem;
       border-radius: 18px;
       overflow: hidden;
@@ -1350,7 +1585,7 @@
 
     @media (max-width: 1120px) {
       .zodiac-grid { grid-template-columns: repeat(4, 1fr); }
-      .tools-grid, .synastry-workspace { grid-template-columns: 1fr; }
+      .tools-grid, .synastry-workspace, .tarot-workspace { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
@@ -1361,8 +1596,9 @@
       .hero-banner { padding: 1.2rem; }
       .cosmic-status-box { align-items: flex-start; }
       .zodiac-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
-      .chart-summary-grid, .synastry-bars, .synastry-insights, .chart-actions, .pair-action-grid { grid-template-columns: 1fr; }
+      .chart-summary-grid, .synastry-bars, .synastry-insights, .chart-actions, .pair-action-grid, .tarot-detail-grid { grid-template-columns: 1fr; }
       .element-mini-row { grid-template-columns: repeat(2, 1fr); }
+      .tarot-card-slot { width: 96px; height: 156px; }
       .detail-workspace { grid-template-columns: 1fr; }
       .category-tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
     }
@@ -1384,13 +1620,14 @@
     <div class="nav-left">
       <div class="brand-logo" onclick="goBack()">
         <span class="brand-en">CELESTIA</span>
-        <span class="brand-zh">｜ 星空探索・十二星座命盤殿堂</span>
+        <span class="brand-zh">｜ 星空探索・命盤與塔羅殿堂</span>
       </div>
       <div class="nav-links">
         <button class="nav-link-btn" onclick="goBack(); document.getElementById('toolsAnchor').scrollIntoView();">🪐 本命盤 & 幸運色</button>
-        <button class="nav-link-btn" onclick="goBack(); document.getElementById('synastrySection').scrollIntoView();">💞 雙人合盤速配</button>
-        <button class="nav-link-btn" onclick="openStoryCardModal('natal')">📸 生成限動圖卡</button>
-        <button class="nav-link-btn" onclick="goBack(); document.getElementById('gridSection').scrollIntoView();">🌟 十二星座聖殿</button>
+        <button class="nav-link-btn" onclick="goBack(); document.getElementById('tarotSection').scrollIntoView();">🃏 宇宙塔羅抽牌</button>
+        <button class="nav-link-btn" onclick="goBack(); document.getElementById('synastrySection').scrollIntoView();">💞 雙人合盤</button>
+        <button class="nav-link-btn" onclick="openStoryCardModal('natal')">📸 限動圖卡</button>
+        <button class="nav-link-btn" onclick="goBack(); document.getElementById('gridSection').scrollIntoView();">🌟 十二星座</button>
       </div>
     </div>
 
@@ -1422,7 +1659,7 @@
         </div>
         <div class="hero-titles">
           <h1>十二星座深度解析與個人星盤</h1>
-          <p id="headerSubtitle">解讀星辰運行的隱密語言——推演個人本命盤、雙人愛情友情合盤，一鍵生成 IG 限動美圖</p>
+          <p id="headerSubtitle">解讀星辰運行的隱密語言——推演自動記憶本命盤、每日宇宙塔羅抽牌與雙人合盤</p>
         </div>
       </div>
 
@@ -1434,14 +1671,18 @@
 
     <!-- 雙欄等高互動儀表板 -->
     <div class="tools-grid" id="toolsAnchor">
-      <!-- 左欄：個人專屬完整星座命盤查詢 -->
+      <!-- 左欄：個人專屬完整星座命盤查詢（支援 localStorage 自動記憶） -->
       <section class="luxury-card violet-accent">
         <div>
           <div class="card-header-row">
             <div>
               <span class="card-kicker">NATAL CHART GENERATOR</span>
               <h2>🪐 個人專屬完整星座命盤查詢</h2>
-              <p class="card-desc">選擇出生年月日與時段，即時推演太陽、月亮、上升三巨頭與四象能量</p>
+              <p class="card-desc">選擇出生年月日與時段，自動記憶你的太陽、月亮、上升三巨頭與四象能量</p>
+            </div>
+            <div class="memory-status-group" id="memoryBadge">
+              <span>💾 已自動記憶</span>
+              <button class="reset-mem-btn" onclick="resetSavedChart()" title="清除本機記憶的命盤">↺ 重設</button>
             </div>
           </div>
 
@@ -1546,6 +1787,81 @@
         </div>
       </section>
     </div>
+
+    <!-- 新增專區：每日宇宙塔羅抽牌占卜（22 張大阿爾克那正逆位 + 3D 翻牌動畫） -->
+    <section class="luxury-card tarot-accent tarot-section" id="tarotSection">
+      <div class="card-header-row">
+        <div>
+          <span class="card-kicker">DAILY COSMIC TAROT ORACLE</span>
+          <h2>🃏 每日宇宙塔羅抽牌占卜（22 張大阿爾克那正逆位）</h2>
+          <p class="card-desc">靜下心默念你最在意的問題，點擊下方三張神祕牌背任一張，感應宇宙給你的今日神諭</p>
+        </div>
+        <button class="shop-btn secondary" style="flex: none; padding: 0.45rem 0.95rem;" onclick="resetTarotDeck()">🔄 重新洗牌感應</button>
+      </div>
+
+      <div class="tarot-workspace">
+        <!-- 左側三張 3D 塔羅牌陣 -->
+        <div class="tarot-deck-stage">
+          <div class="tarot-cards-row">
+            <div class="tarot-card-slot" id="tarotSlot0" onclick="pickTarotCard(0)">
+              <div class="tarot-face tarot-back">
+                <span class="tarot-back-sigil">☀️</span>
+                <span class="tarot-back-label">PAST・晨曦</span>
+              </div>
+              <div class="tarot-face tarot-front" id="tarotFront0"></div>
+            </div>
+
+            <div class="tarot-card-slot" id="tarotSlot1" onclick="pickTarotCard(1)">
+              <div class="tarot-face tarot-back">
+                <span class="tarot-back-sigil">✦</span>
+                <span class="tarot-back-label">DESTINY・星辰</span>
+              </div>
+              <div class="tarot-face tarot-front" id="tarotFront1"></div>
+            </div>
+
+            <div class="tarot-card-slot" id="tarotSlot2" onclick="pickTarotCard(2)">
+              <div class="tarot-face tarot-back">
+                <span class="tarot-back-sigil">🌙</span>
+                <span class="tarot-back-label">FUTURE・月影</span>
+              </div>
+              <div class="tarot-face tarot-front" id="tarotFront2"></div>
+            </div>
+          </div>
+          <span id="tarotPromptHint" style="font-size: 0.8rem; color: #7dd3fc;">✨ 請憑直覺點選一張塔羅牌翻開今日指引</span>
+        </div>
+
+        <!-- 右側塔羅深度解讀儀表板 -->
+        <div class="tarot-reading-panel">
+          <div class="tarot-reading-header">
+            <div>
+              <h3 id="tarotResultTitle">🔮 靜候抽牌：點擊左側任一張塔羅牌</h3>
+              <div class="tarot-keywords" id="tarotResultKeywords">宇宙能量指引：直覺覺醒・契機浮現・傾聽內在聲音</div>
+            </div>
+            <span class="lucky-badge" id="tarotStatusTag" style="margin-bottom: 0;">尚未翻牌</span>
+          </div>
+
+          <div class="tarot-oracle-quote" id="tarotOracleQuote">
+            「當你準備好接收答案時，宇宙早已透過星辰與塔羅為你安排了最溫柔的提示。」
+          </div>
+
+          <div class="tarot-detail-grid">
+            <div class="insight-pill-box">
+              <strong>💼 事業與財運能量</strong>
+              <span id="tarotCareerText">翻牌後將為你揭示今日工作決策方向、貴人機運與資源流動建議。</span>
+            </div>
+            <div class="insight-pill-box">
+              <strong>💕 感情與今日行動指引</strong>
+              <span id="tarotLoveText">翻牌後將為你解析親密關係互動頻率，以及今天最適合採取的開運小行動。</span>
+            </div>
+          </div>
+
+          <div class="tarot-footer-actions">
+            <button class="btn-ig-story" onclick="openStoryCardModal('tarot')">📸 生成塔羅限動圖卡</button>
+            <button class="shop-btn" onclick="copyTarotResult()">📋 複製塔羅占卜神諭</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 雙人星座愛情／友情合盤計算機 -->
     <section class="luxury-card rose-accent synastry-section" id="synastrySection">
@@ -1673,21 +1989,22 @@
     </section>
 
     <footer>
-      ✦ CELESTIA 星空探索 ｜ 個人本命星盤解析・雙人愛情友情合盤・一鍵生成 IG 限動圖卡 ✦
+      ✦ CELESTIA 星空探索 ｜ 自動記憶個人本命盤・每日宇宙塔羅占卜・雙人合盤・IG 限動圖卡 ✦
     </footer>
   </div>
 
-  <!-- IG 限動分享圖卡預覽與下載彈窗 -->
+  <!-- IG 限動分享圖卡預覽與下載彈窗（支援 3 種圖卡模板切換） -->
   <div id="storyModal" class="modal-overlay" onclick="closeStoryModal(event)">
     <div class="modal-box story-modal-box" onclick="event.stopPropagation()">
       <h3>📸 專屬 IG 限動分享圖卡（9:16 高畫質）</h3>
-      <p style="color: var(--text-secondary); font-size: 0.82rem;">
-        已為你即時繪製塔羅星象風限動海報，下載後可直接發佈至 IG 限時動態或 LINE 分享！
+      <p style="color: var(--text-secondary); font-size: 0.8rem;">
+        切換下方三種模板，即時生成高解析度限動海報並下載分享！
       </p>
 
       <div class="story-type-tabs">
-        <button class="mode-btn active love" id="storyTabNatal" onclick="switchStoryTemplate('natal')">🪐 個人本命星盤卡</button>
-        <button class="mode-btn" id="storyTabSynastry" onclick="switchStoryTemplate('synastry')">💞 雙人合盤速配卡</button>
+        <button class="mode-btn active love" id="storyTabNatal" onclick="switchStoryTemplate('natal')">🪐 個人星盤卡</button>
+        <button class="mode-btn" id="storyTabTarot" onclick="switchStoryTemplate('tarot')">🃏 宇宙塔羅卡</button>
+        <button class="mode-btn" id="storyTabSynastry" onclick="switchStoryTemplate('synastry')">💞 雙人合盤卡</button>
       </div>
 
       <div class="story-preview-frame">
@@ -1728,6 +2045,33 @@
   </div>
 
   <script>
+    /* ==========================================
+       0. localStorage 持久化儲存管理器
+    ========================================== */
+    const STORAGE_KEY = "celestia_astrology_state_v1";
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStateToLocal(partialState) {
+      try {
+        const current = loadSavedState();
+        const merged = { ...current, ...partialState };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      } catch (e) {}
+    }
+
+    function getTodayDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
     /* ==========================================
        1. 動態星空、流星雨與滑鼠星塵軌跡引擎 (Canvas)
     ========================================== */
@@ -1838,7 +2182,10 @@
     const trackCounter = document.getElementById("trackCounter");
     const trackTitleTooltip = document.getElementById("trackTitleTooltip");
     const playPauseBtn = document.getElementById("playPauseBtn");
-    sunoAudio.volume = 0.65;
+
+    const initSaved = loadSavedState();
+    sunoAudio.volume = typeof initSaved.musicVolume === "number" ? initSaved.musicVolume : 0.65;
+    document.getElementById("volumeSlider").value = Math.round(sunoAudio.volume * 100);
 
     function loadTrack(index, autoPlay = false) {
       if (playlist.length === 0) return;
@@ -1880,7 +2227,9 @@
     sunoAudio.addEventListener("ended", () => { nextTrack(); });
 
     function updateMusicVolume() {
-      sunoAudio.volume = document.getElementById("volumeSlider").value / 100;
+      const vol = document.getElementById("volumeSlider").value / 100;
+      sunoAudio.volume = vol;
+      saveStateToLocal({ musicVolume: vol });
     }
 
     function addCustomSongs(event) {
@@ -1914,7 +2263,209 @@
     );
 
     /* ==========================================
-       3. 十二星座完整資料
+       3. 22 張宇宙塔羅大阿爾克那牌庫與 3D 抽牌系統
+    ========================================== */
+    const majorArcanaDeck = [
+      {
+        num: "0", name: "愚者 The Fool", icon: "🃏",
+        upright: { kw: "全新起點・無畏探索・純真直覺", quote: "「勇敢踏出第一步，宇宙會接住你每一次真誠的冒險。」", career: "適合啟動新企劃、跨界學習或嘗試沒做過的新方法，保持開放好奇心會帶來驚喜機會。", love: "放下過去的包袱與預設框架，用輕鬆真誠的態度互動，今天很適合安排一場說走就走的小約會。" },
+        reversed: { kw: "三思而行・避免衝動・確認細節", quote: "「放慢腳步看清路標，有時停下來確認方向反而是最快的前進。」", career: "做重大決定或簽約前務必再三核對細節，避免因為一時興起而忽略潛在風險。", love: "溝通時別太隨性或忽冷忽熱，給對方明確的回應與承諾會讓彼此更安心。" }
+      },
+      {
+        num: "I", name: "魔術師 The Magician", icon: "🪄",
+        upright: { kw: "顯化創造・資源齊備・溝通魅力", quote: "「你手上已經擁有實現夢想的所有工具，現在正是展現實力的時刻。」", career: "表達力與提案說服力極佳，適合簡報、談判、創作與整合資源，想到就立刻動手做。", love: "主動開啟話題或製造一點生活小驚喜，你的幽默與機智會讓對方對你刮目相看。" },
+        reversed: { kw: "專注聚焦・避免分散・真誠為本", quote: "「把能量收回到最核心的一件事上，少說多做更能贏得信任。」", career: "小心同時開太多戰場導致精力分散，先完成手邊最關鍵的一項任務。", love: "避免用過度包裝或猜心遊戲試探彼此，坦誠說出真實感受反而更有魅力。" }
+      },
+      {
+        num: "II", name: "女祭司 The High Priestess", icon: "🌙",
+        upright: { kw: "靜心洞察・直覺覺醒・智慧沉澱", quote: "「答案不在外界的喧囂裡，靜下來傾聽你內心第一個浮現的直覺。」", career: "適合深度研究、資料分析、幕後規劃與觀察局勢，先看清全貌再出手最穩妥。", love: "用溫柔傾聽取代急著給建議，細膩的陪伴與靈魂共鳴能讓關係更加深厚。" },
+        reversed: { kw: "釋放思慮・走出內耗・適度傾訴", quote: "「別把所有疑問都鎖在心裡反覆推演，適時找信任的人聊聊吧。」", career: "避免過度猶豫或懷疑自己的專業判斷，相信過去累積的經驗並果斷推進。", love: "情緒敏感時容易胡思亂想，直接温和地向對方確認心意，能立刻化解不安。" }
+      },
+      {
+        num: "III", name: "皇后 The Empress", icon: "👑",
+        upright: { kw: "豐盛滋養・美感創作・溫暖包容", quote: "「好好照顧自己與身邊所愛之人，豐盛與好運自然會向你靠攏。」", career: "美學設計、品牌經營、教育與人際合作運勢極旺，作品與付出容易獲得高度肯定。", love: "充滿溫柔魅力與被寵愛的能量，適合享受美食、佈置生活空間或與伴侶共度浪漫時光。" },
+        reversed: { kw: "自我疼惜・建立界線・平衡付出", quote: "「先把自己照顧好、把杯子裝滿，你才有餘裕去溫暖別人。」", career: "檢視是否把過多時間花在替別人收拾善後，把精力留給真正能成長的核心目標。", love: "避免過度操心或把對方的責任往身上扛，給彼此一點獨立呼吸與撒嬌的空間。" }
+      },
+      {
+        num: "IV", name: "皇帝 The Emperor", icon: "🏛️",
+        upright: { kw: "穩健掌控・結構秩序・領導擔當", quote: "「建立清晰的規則與目標，你的自律與魄力將為你打下穩固江山。」", career: "適合制定長遠計畫、統籌專案、管理預算與展現專業權威，容易獲得長官或重要客戶信任。", love: "用實際行動與可靠承諾守護對方，穩重有擔當的態度會帶來滿滿安全感。" },
+        reversed: { kw: "柔軟彈性・放下控制・傾聽多元", quote: "「真正的強大不是事事掌控，而是懂得在堅持原則之餘保持彈性。」", career: "團隊協作時試著下放權限、聽聽不同角度的建議，能打破目前的僵局。", love: "收起說教或太過強勢的語氣，多一點溫柔體貼與換位思考，氣氛會立刻融化。" }
+      },
+      {
+        num: "V", name: "教皇 The Hierophant", icon: "📜",
+        upright: { kw: "貴人指點・傳承學習・正統規範", quote: "「向有經驗的前輩請益或遵循成熟的方法，能幫你少走許多彎路。」", career: "適合進修考證、參與專業社群、請教導師或依循標準流程推進工作，貴人運佳。", love: "重視價值觀契合與長遠承諾，與家人或長輩相關的互動今天會特別順利。" },
+        reversed: { kw: "打破框架・獨立思考・創新突破", quote: "「不必盲從別人定義的標準答案，勇敢走出屬於你的獨特路線。」", career: "傳統做法若已不適用，大膽提出新的改善方案，你的創意能為團隊注入活水。", love: "別讓外界眼光或世俗條件限制你們的相處模式，找到兩個人最自在的節奏最重要。" }
+      },
+      {
+        num: "VI", name: "戀人 The Lovers", icon: "💞",
+        upright: { kw: "靈魂共鳴・和諧抉擇・真誠連結", quote: "「跟隨內心最真誠的熱愛做選擇，美好的合作與緣分正在向你靠近。」", career: "合作夥伴默契極佳，適合跨部門協作、簽訂雙贏合約或尋找理念相合的搭檔。", love: "桃花與甜蜜指數飆升！單身者易遇見心動對象，有伴者適合深度交流、感情升溫。" },
+        reversed: { kw: "釐清初心・溝通對齊・平衡自我", quote: "「在迎合別人之前，先問問自己內心真正渴望的是什麼。」", career: "面臨兩個選項猶豫不決時，列出核心價值優先順序，別因為人情壓力勉強答應。", love: "小誤會需要及時攤開來說清楚，傾聽對方的真實想法能避免彼此越猜越遠。" }
+      },
+      {
+        num: "VII", name: "戰車 The Chariot", icon: "⚡",
+        upright: { kw: "全力衝刺・突破難關・勝利在望", quote: "「鎖定目標、集中意志力往前衝，沒有什麼阻礙能擋住你的決心。」", career: "執行力與競爭力爆棚，適合攻克高難度任務、業績衝刺或推進延宕已久的計畫。", love: "積極主動表達好感或安排出遊計畫，果斷的行動力會帶動關係快速進展。" },
+        reversed: { kw: "調整節奏・穩住方向・避免硬碰硬", quote: "「方向不對時越用力越累，先踩煞車校準羅盤再重新出發。」", career: "遇到阻力時別急著硬衝，檢視資源分配與溝通方式，換個切入點會更省力。", love: "情緒急躁時容易起爭執，先給彼此半小時冷靜沉澱，再溫柔地重新對話。" }
+      },
+      {
+        num: "VIII", name: "力量 Strength", icon: "🦁",
+        upright: { kw: "以柔克剛・內在勇氣・耐心包容", quote: "「溫柔而堅定的力量，遠比強硬對抗更能化解眼前的難題。」", career: "面對難搞的客戶或複雜任務，用耐心、同理心與專業底氣應對，最終一定能收服人心。", love: "用理解與包容接住對方的情緒，你的穩定與溫暖是這段關係最強大的定心丸。" },
+        reversed: { kw: "自我肯定・補充能量・接納脆弱", quote: "「允許自己偶爾感到疲憊，先好好休息充電，你的光芒從未減弱。」", career: "別對自己太過苛刻，把大目標拆解成每天能完成的小步驟，慢慢累積自信。", love: "安全感不足時別用強勢掩飾不安，坦率向對方討個擁抱與安慰吧。" }
+      },
+      {
+        num: "IX", name: "隱者 The Hermit", icon: "🏮",
+        upright: { kw: "深度專注・內在覺察・智慧明燈", quote: "「給自己一段安靜獨處的時光，你會看見比別人更深遠的風景。」", career: "非常適合撰寫報告、論文研究、獨立開發與複盤策略，獨自專注的產出品質極高。", love: "比起熱鬧應酬，今天更適合與伴侶安靜散步、深度談心，享受純粹的心靈陪伴。" },
+        reversed: { kw: "打開心扉・走出孤單・連結夥伴", quote: "「你不需要一個人扛起所有事情，試著向身邊的朋友分享你的想法。」", career: "閉門造車容易陷入盲點，主動找同事或前輩腦力激盪，會立刻獲得關鍵靈感。", love: "別因為害怕受傷而把心門關起來，主動傳個訊息關心對方，溫暖就會流動起來。" }
+      },
+      {
+        num: "X", name: "命運之輪 Wheel of Fortune", icon: "🎡",
+        upright: { kw: "好運轉折・順勢而為・契機降臨", quote: "「宇宙的齒輪正朝著對你有利的方向轉動，張開雙手迎接好消息吧！」", career: "偏財運與意外好機會報到！適合把握臨時出現的合作邀約、抽獎或關鍵轉折點。", love: "緣分巧妙牽引，可能收到久違對象的訊息，或與伴侶迎來關係更進一步的新階段。" },
+        reversed: { kw: "隨遇而安・靜待時機・穩守基本盤", quote: "「外在環境暫時有波動時，把重心放回自己能掌控的日常就是最好的應對。」", career: "遇到計畫臨時延遲或變動別慌張，利用這段空檔優化細節，靜待下一波順風期。", love: "過去未解決的小習慣若再次出現，正好趁這個機會一起溝通調整、徹底翻篇。" }
+      },
+      {
+        num: "XI", name: "正義 Justice", icon: "⚖️",
+        upright: { kw: "客觀公正・因果收穫・清晰決斷", quote: "「你過去的每一分真誠與努力，都會在今天為你帶來公平且應得的回報。」", career: "適合處理合約法務、財務核對、績效評估與理性決策，只要站得住腳就能順利過關。", love: "關係講求雙向奔赴與互相尊重，坦誠溝通彼此的付出與期待，能建立更健康的界線。" },
+        reversed: { kw: "放下執著・避免苛責・彈性看待", quote: "「不是每件事都非黑即白，多一點體諒能讓自己與身邊的人都更輕鬆。」", career: "避免陷入無謂的對錯爭辯，把焦點放在「如何把事情解決」而非追究責任。", love: "別用放大鏡檢視對方的無心之過，多看看彼此平時的貼心之處，心情會開闊許多。" }
+      },
+      {
+        num: "XII", name: "倒吊人 The Hanged Man", icon: "🌌",
+        upright: { kw: "換位思考・沉澱蛻變・破局新視角", quote: "「換一個角度看世界，原本以為的卡關其實正在為你醞釀更大的轉機。」", career: "暫時的等待不是停滯，而是為了看清更佳策略；試著用逆向思維解決問題會有驚喜。", love: "試著站在對方的立場體會他的處境，你會突然理解他背後的用意與溫柔。" },
+        reversed: { kw: "停止內耗・果斷行動・告別拖延", quote: "「想得再多不如真正踏出一步，是時候結束無意義的糾結與等待了。」", career: "別再為不值得的人事物過度犧牲時間，把重心拉回自己的核心目標上。", love: "如果某段互動讓你長期感到委屈，勇敢表達底線或做出調整，你值得被好好對待。" }
+      },
+      {
+        num: "XIII", name: "死神 Death", icon: "🦋",
+        upright: { kw: "破繭重生・斷捨離・開啟全新篇章", quote: "「結束是為了騰出空間，讓更適合你、更耀眼的新生命走進來。」", career: "適合淘汰低效的工作習慣、結束不合適的舊案，迎來職務升級或全新賽道。", love: "告別過去的心結與舊模式，你們的關係正在經歷一場深刻蛻變，變得更加成熟真摯。" },
+        reversed: { kw: "接納改變・釋放執念・輕裝前行", quote: "「別緊抓著已經不再適合你的過去不放，放手的那一刻你才會真正自由。」", career: "抗拒轉型只會增加壓力，主動學習新工具與新方法，你會發現改變其實很輕鬆。", love: "放下對過去小事的翻舊帳習慣，給彼此一個重新開始的機會，今天會輕鬆許多。" }
+      },
+      {
+        num: "XIV", name: "節制 Temperance", icon: "🏺",
+        upright: { kw: "和諧流動・身心平衡・溝通療癒", quote: "「不疾不徐、恰到好處的節奏，會為你帶來最長久且舒適的幸福感。」", career: "跨團隊溝通極為順暢，能巧妙協調各方需求、整合資源，成為大家最信賴的橋樑。", love: "相處如春風般自然舒適，聊天頻率高度契合，適合一起喝杯咖啡、享受慢步調約會。" },
+        reversed: { kw: "校準作息・節制消費・回歸平衡", quote: "「當生活或情緒有點失衡時，回到最簡單的飲食、睡眠與深呼吸。」", career: "注意工作與休息的比例，別因為一時趕工而熬夜透支體力，保持穩定配速最重要。", love: "避免情緒化消費或一頭熱地過度付出，讓關係保持自然呼吸的空間會更長久。" }
+      },
+      {
+        num: "XV", name: "惡魔 The Devil", icon: "🔥",
+        upright: { kw: "野心魅力・專注渴望・突破束縛", quote: "「正視你內心最強烈的渴望與野心，把它轉化為推動自己前進的燃料。」", career: "對目標展現極強的企圖心與執行力，商業敏銳度高，適合衝刺業績與爭取資源。", love: "充滿強烈吸引力與浪漫張力，但記得在熱情之中依然保有清醒的自我界線。" },
+        reversed: { kw: "掙脫枷鎖・戒除壞習・重獲自由", quote: "「你隨時都有權利對不健康的人事物說不，拿回屬於你自己的主導權。」", career: "擺脫拖延症、熬夜或過度焦慮的惡性循環，今天就是重整生活秩序的最佳起點。", love: "看清關係中不必要的猜忌與控制欲，選擇信任與坦誠，感情會立刻鬆一口氣。" }
+      },
+      {
+        num: "XVI", name: "高塔 The Tower", icon: "⚡",
+        upright: { kw: "頓悟覺醒・打破迷思・重建真實", quote: "「有些突如其來的變化，是宇宙在幫你提前拆掉不穩固的舊牆，好蓋起更堅固的城堡。」", career: "面對突發狀況保持冷靜應變，這正是你展現危機處理實力、淘汰虛假泡沫的好時機。", love: "一場坦誠的深談雖然直接，卻能瞬間打破隔閡，讓你們看見彼此最真實的心意。" },
+        reversed: { kw: "提前預防・柔化衝擊・穩健修復", quote: "「在風雨來臨前先修補屋頂，細心處理小問題就能避免大麻煩。」", career: "及早備份重要檔案、檢查流程漏洞，多一分準備就能從容化解任何臨時變動。", love: "有小摩擦時別硬碰硬，先放軟身段安撫情緒，問題其實比你想像中容易解決。" }
+      },
+      {
+        num: "XVII", name: "星星 The Star", icon: "🌟",
+        upright: { kw: "希望療癒・靈感湧現・夢想成真", quote: "「抬頭看看夜空，你一直默默努力的方向正閃耀著希望的光芒。」", career: "創意與藝術靈感源源不絕，非常適合內容創作、品牌曝光、公開發表與長遠願景規劃。", love: "內心充滿平靜與希望，真誠的互動能療癒彼此的疲憊，未來充滿美好的可能性。" },
+        reversed: { kw: "重拾信心・肯定自己・微小累積", quote: "「就算暫時沒看見大成果也別氣餒，你走的每一步都在替未來的閃耀鋪路。」", career: "別拿別人的高光時刻跟自己的日常比較，專注在今天完成的小進步就非常棒。", love: "把期待放回自己身上，先讓自己開心發光，美好的緣分自然會被你吸引而來。" }
+      },
+      {
+        num: "XVIII", name: "月亮 The Moon", icon: "🌕",
+        upright: { kw: "潛意識直覺・夢境啟示・藝術想像", quote: "「在迷霧中不必急著看清十公里外的路，只要相信直覺、走好眼前這一步。」", career: "適合從事創意發想、心理洞察與美學設計，重要商業決策則建議多觀察一兩天再定案。", love: "情感豐富而浪漫，容易察覺對方細微的情緒變化，用溫柔陪伴代替追問會更貼心。" },
+        reversed: { kw: "迷霧散去・真相明朗・走出焦慮", quote: "「太陽升起時，夜晚的影子與擔憂都會自然消散，事實比你擔心的樂觀許多。」", career: "原本模糊不清的專案方向或人際疑慮今天逐漸明朗，放心照著計畫推進即可。", love: "別再自己腦補負面劇本，把心裡的疑問溫柔說出來，你會發現對方其實很在乎你。" }
+      },
+      {
+        num: "XIX", name: "太陽 The Sun", icon: "☀️",
+        upright: { kw: "耀眼成功・活力喜悅・貴人相助", quote: "「陽光正照耀著你的每一步，盡情展現你的熱情與才華，好運正全面展開！」", career: "全場焦點與高光時刻！專案順利推進、成果獲得公開讚賞，非常適合發表、面試與合作。", love: "關係明朗溫暖、充滿歡笑與正能量，單身者魅力四射，有伴者適合一起戶外踏青約會。" },
+        reversed: { kw: "調整作息・適度留白・找回童心", quote: "「不用時時刻刻都當發光體，允許自己躲進樹蔭下喝杯飲料、輕鬆微笑。」", career: "事情進展稍微慢一點沒關係，保持樂觀心態，該屬於你的肯定很快就會到來。", love: "放下對完美的執著，用更輕鬆幽默的方式與對方相處，快樂其實很簡單。" }
+      },
+      {
+        num: "XX", name: "審判 Judgement", icon: "📯",
+        upright: { kw: "覺醒蛻變・好消息傳來・重要召喚", quote: "「過去累積的善意與實力正在開花結果，勇敢回應內心深處的呼喚吧！」", career: "容易收到錄取通知、專案通過、獎項肯定或舊識帶來的合作好消息，把握關鍵躍升機會。", love: "關係迎來重要昇華時刻，過去的誤會徹底冰釋，彼此更加確定要攜手走向未來。" },
+        reversed: { kw: "放下自責・原諒過去・輕快出發", quote: "「別再用過去的標準審判現在的自己，你已經比昨天成長了許多。」", career: "做決定時相信自己的專業判斷，別因為害怕犯錯而遲遲不敢按下確認鍵。", love: "放下對過去細節的糾結，把注意力放在眼前的陪伴與當下的快樂。" }
+      },
+      {
+        num: "XXI", name: "世界 The World", icon: "🌍",
+        upright: { kw: "圓滿達成・境界提升・豐碩收穫", quote: "「一個美好的循環即將圓滿收官，你已經準備好站上更寬廣的世界舞台！」", career: "階段性任務完美達標！適合結案發表、拓展跨界或海外市場，成就感與回報雙豐收。", love: "關係和諧圓滿、彼此高度契合，充滿歸屬感與幸福感，適合規劃一趟美好旅行慶祝。" },
+        reversed: { kw: "完美收尾・補齊最後一哩路", quote: "「距離終點只差最後一小步，耐心把收尾細節做好，圓滿就在眼前。」", career: "檢查專案最後的收尾細節與後續追蹤，善始善終會讓你的專業口碑更上一層樓。", love: "有什麼想說的感謝或心裡話別留到明天，今天就真誠地告訴對方吧。" }
+      }
+    ];
+
+    let currentTarotState = null;
+
+    function renderTarotCardFront(slotIdx, cardObj, isReversed) {
+      const frontEl = document.getElementById(`tarotFront${slotIdx}`);
+      frontEl.innerHTML = `
+        <span class="tarot-num">${cardObj.num}</span>
+        <div class="tarot-icon ${isReversed ? 'reversed' : ''}">${cardObj.icon}</div>
+        <div class="tarot-card-title">${cardObj.name.split(" ")[0]}</div>
+        <span class="tarot-orientation-pill ${isReversed ? 'rev' : ''}">${isReversed ? '逆位' : '正位'}</span>
+      `;
+    }
+
+    function applyTarotReadingUI(state) {
+      currentTarotState = state;
+      const cardObj = majorArcanaDeck[state.cardIdx];
+      const reading = state.isReversed ? cardObj.reversed : cardObj.upright;
+      const posLabel = state.isReversed ? "逆位 Reversed" : "正位 Upright";
+
+      [0, 1, 2].forEach(i => {
+        const slot = document.getElementById(`tarotSlot${i}`);
+        if (i === state.slotIdx) {
+          renderTarotCardFront(i, cardObj, state.isReversed);
+          slot.classList.add("flipped");
+        } else {
+          slot.classList.remove("flipped");
+        }
+      });
+
+      document.getElementById("tarotPromptHint").textContent = `✨ 已為你翻開第 ${state.slotIdx + 1} 張神諭牌（點擊上方「重新洗牌」可再占卜）`;
+      document.getElementById("tarotResultTitle").textContent = `${cardObj.icon} ${cardObj.num}. ${cardObj.name}（${posLabel}）`;
+      document.getElementById("tarotResultKeywords").textContent = `宇宙關鍵字：${reading.kw}`;
+      document.getElementById("tarotStatusTag").textContent = `今日感應：${cardObj.name.split(" ")[0]}・${state.isReversed ? "逆位" : "正位"}`;
+      document.getElementById("tarotOracleQuote").textContent = reading.quote;
+      document.getElementById("tarotCareerText").textContent = reading.career;
+      document.getElementById("tarotLoveText").textContent = reading.love;
+    }
+
+    function pickTarotCard(slotIdx) {
+      if (currentTarotState && currentTarotState.slotIdx === slotIdx) return;
+
+      const cardIdx = Math.floor(Math.random() * majorArcanaDeck.length);
+      const isReversed = Math.random() < 0.38;
+      const newState = {
+        dateKey: getTodayDateKey(),
+        slotIdx,
+        cardIdx,
+        isReversed
+      };
+
+      applyTarotReadingUI(newState);
+      saveStateToLocal({ dailyTarot: newState });
+    }
+
+    function resetTarotDeck() {
+      currentTarotState = null;
+      [0, 1, 2].forEach(i => {
+        document.getElementById(`tarotSlot${i}`).classList.remove("flipped");
+      });
+      document.getElementById("tarotPromptHint").textContent = "✨ 已重新洗牌！請靜心默念問題後點選一張塔羅牌";
+      document.getElementById("tarotResultTitle").textContent = "🔮 靜候抽牌：點擊左側任一張塔羅牌";
+      document.getElementById("tarotResultKeywords").textContent = "宇宙能量指引：直覺覺醒・契機浮現・傾聽內在聲音";
+      document.getElementById("tarotStatusTag").textContent = "重新洗牌完成";
+      document.getElementById("tarotOracleQuote").textContent = "「深呼吸一次，把你的疑問交給星辰，直覺會引導你選出最有共鳴的那一張牌。」";
+      document.getElementById("tarotCareerText").textContent = "翻牌後將為你揭示今日工作決策方向、貴人機運與資源流動建議。";
+      document.getElementById("tarotLoveText").textContent = "翻牌後將為你解析親密關係互動頻率，以及今天最適合採取的開運小行動。";
+      saveStateToLocal({ dailyTarot: null });
+    }
+
+    function copyTarotResult() {
+      if (!currentTarotState) {
+        alert("請先在左側點選一張塔羅牌翻開今日神諭喔！🃏");
+        return;
+      }
+      const title = document.getElementById("tarotResultTitle").textContent;
+      const kw = document.getElementById("tarotResultKeywords").textContent;
+      const quote = document.getElementById("tarotOracleQuote").textContent;
+      const love = document.getElementById("tarotLoveText").textContent;
+
+      const text = `🃏【CELESTIA 每日宇宙塔羅占卜】\n${title}\n✨ ${kw}\n💫 神諭：${quote}\n💡 行動指引：${love}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("已複製今日塔羅占卜神諭！可直接貼上到 LINE 或 IG 限動分享 ✨");
+      }).catch(() => {
+        alert(text);
+      });
+    }
+
+    /* ==========================================
+       4. 十二星座完整資料
     ========================================== */
     const categories = [
       { key: "personality", label: "1. 個性特質" },
@@ -2140,13 +2691,47 @@
 
       personAZodiac.innerHTML = optionsHtml;
       personBZodiac.innerHTML = optionsHtml;
-      personAZodiac.value = "0";
-      personBZodiac.value = "4";
-      calculateSynastry();
+
+      // 讀取 localStorage 記憶狀態並還原
+      const saved = loadSavedState();
+
+      if (saved.birthDate) {
+        document.getElementById("birthDateInput").value = saved.birthDate;
+      }
+      if (saved.birthTime !== undefined) {
+        document.getElementById("birthTimeSelect").value = saved.birthTime;
+      }
+      generateBirthChart(false);
+
+      if (saved.personA !== undefined) personAZodiac.value = saved.personA;
+      else personAZodiac.value = String(detectedSunIndex);
+
+      if (saved.personB !== undefined) personBZodiac.value = saved.personB;
+      else personBZodiac.value = "4";
+
+      if (saved.synastryMode) {
+        setSynastryMode(saved.synastryMode, false);
+      } else {
+        calculateSynastry(false);
+      }
+
+      // 若今天已經抽過塔羅牌，自動還原今日神諭
+      if (saved.dailyTarot && saved.dailyTarot.dateKey === getTodayDateKey()) {
+        applyTarotReadingUI(saved.dailyTarot);
+      }
+    }
+
+    function resetSavedChart() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("birthDateInput").value = "1998-05-15";
+      document.getElementById("birthTimeSelect").value = "2";
+      generateBirthChart(false);
+      resetTarotDeck();
+      alert("已重設本機記憶的個人星盤與塔羅紀錄！");
     }
 
     /* ==========================================
-       4. 一鍵生成 9:16 高畫質 IG 限動圖卡引擎 (1080x1920)
+       5. 一鍵生成 9:16 高畫質 IG 限動圖卡引擎 (1080x1920)
     ========================================== */
     function openStoryCardModal(type) {
       currentStoryType = type;
@@ -2163,14 +2748,17 @@
     function switchStoryTemplate(type) {
       currentStoryType = type;
       const tabNatal = document.getElementById("storyTabNatal");
+      const tabTarot = document.getElementById("storyTabTarot");
       const tabSynastry = document.getElementById("storyTabSynastry");
+
+      [tabNatal, tabTarot, tabSynastry].forEach(el => el.classList.remove("active", "love", "tarot", "friend"));
 
       if (type === "natal") {
         tabNatal.classList.add("active", "love");
-        tabSynastry.classList.remove("active", "friend");
+      } else if (type === "tarot") {
+        tabTarot.classList.add("active", "tarot");
       } else {
         tabSynastry.classList.add("active", "friend");
-        tabNatal.classList.remove("active", "love");
       }
 
       renderStoryCanvas(type);
@@ -2221,14 +2809,14 @@
       // 1. 深邃夜空漸層底色
       const bgGrad = c.createLinearGradient(0, 0, W, H);
       bgGrad.addColorStop(0, "#070b1e");
-      bgGrad.addColorStop(0.45, type === "natal" ? "#161238" : "#241033");
+      bgGrad.addColorStop(0.45, type === "natal" ? "#161238" : (type === "tarot" ? "#18133d" : "#241033"));
       bgGrad.addColorStop(1, "#050712");
       c.fillStyle = bgGrad;
       c.fillRect(0, 0, W, H);
 
       // 2. 光暈星雲
       const glow1 = c.createRadialGradient(220, 320, 20, 220, 320, 480);
-      glow1.addColorStop(0, type === "natal" ? "rgba(168, 85, 247, 0.28)" : "rgba(251, 113, 133, 0.3)");
+      glow1.addColorStop(0, type === "tarot" ? "rgba(56, 189, 248, 0.28)" : (type === "natal" ? "rgba(168, 85, 247, 0.28)" : "rgba(251, 113, 133, 0.3)"));
       glow1.addColorStop(1, "rgba(0,0,0,0)");
       c.fillStyle = glow1;
       c.fillRect(0, 0, W, H);
@@ -2267,9 +2855,14 @@
       c.font = "bold 36px Cinzel, serif";
       c.fillText("✦  C E L E S T I A  ✦", W / 2, 165);
 
+      const subtitleMap = {
+        natal: "個人專屬本命星盤 & 今日能量頻率",
+        tarot: "每日宇宙塔羅神諭・大阿爾克那指引",
+        synastry: "雙人星座靈魂契合度測算報告"
+      };
       c.fillStyle = "#cbd5e1";
       c.font = "28px 'Noto Sans TC', sans-serif";
-      c.fillText(type === "natal" ? "個人專屬本命星盤 & 今日能量頻率" : "雙人星座靈魂契合度測算報告", W / 2, 218);
+      c.fillText(subtitleMap[type], W / 2, 218);
 
       if (type === "natal") {
         // === 模板 A：個人本命星盤 IG 限動卡 ===
@@ -2279,7 +2872,6 @@
         const sunDesc = document.getElementById("chartSunDesc").textContent;
         const birthDate = document.getElementById("birthDateInput").value || "1998-05-15";
 
-        // 中央星盤幾何羅盤裝飾
         c.save();
         c.translate(W / 2, 460);
         c.strokeStyle = "rgba(245, 196, 81, 0.42)";
@@ -2312,7 +2904,6 @@
         c.font = "28px 'Noto Sans TC', sans-serif";
         c.fillText(`星盤誕生印記：${birthDate}`, W / 2, 748);
 
-        // 三巨頭卡片（太陽、月亮、上升）
         const pillars = [
           { role: "☀️ 太陽星座", val: sunText, sub: "核心天賦" },
           { role: "🌙 月亮星座", val: moonText, sub: "內在情感" },
@@ -2344,7 +2935,6 @@
           c.fillText(p.sub, cardX + cardW / 2, cardY + 172);
         });
 
-        // 靈魂特質摘要卡
         c.fillStyle = "rgba(12, 18, 38, 0.85)";
         drawRoundRect(c, 96, 1055, W - 192, 240, 26);
         c.fill();
@@ -2359,7 +2949,6 @@
         c.font = "30px 'Noto Sans TC', sans-serif";
         wrapCanvasText(c, sunDesc, W / 2, 1172, W - 270, 48, 3);
 
-        // 今日幸運色卡片
         const luckyTitle = document.getElementById("luckyColorName").textContent;
         const luckyAdvice = document.getElementById("luckyAdvice").textContent;
 
@@ -2369,7 +2958,6 @@
         c.strokeStyle = "rgba(245, 196, 81, 0.45)";
         c.stroke();
 
-        // 幸運色圓形色票
         c.beginPath();
         c.arc(215, 1455, 58, 0, Math.PI * 2);
         c.fillStyle = currentLuckyHex;
@@ -2387,8 +2975,89 @@
         c.font = "26px 'Noto Sans TC', sans-serif";
         wrapCanvasText(c, luckyAdvice, 305, 1495, 620, 40, 3);
 
+      } else if (type === "tarot") {
+        // === 模板 B：每日宇宙塔羅牌 IG 限動卡 ===
+        const state = currentTarotState || { cardIdx: 17, isReversed: false };
+        const cardObj = majorArcanaDeck[state.cardIdx];
+        const reading = state.isReversed ? cardObj.reversed : cardObj.upright;
+        const posLabel = state.isReversed ? "逆位 REVERSED" : "正位 UPRIGHT";
+
+        // 繪製中央金色塔羅牌卡面
+        const cardW = 340;
+        const cardH = 510;
+        const cardX = (W - cardW) / 2;
+        const cardY = 285;
+
+        c.fillStyle = "rgba(24, 18, 56, 0.95)";
+        drawRoundRect(c, cardX, cardY, cardW, cardH, 32);
+        c.fill();
+        c.strokeStyle = "#f5c451";
+        c.lineWidth = 4;
+        c.stroke();
+
+        c.strokeStyle = "rgba(245, 196, 81, 0.35)";
+        c.lineWidth = 1.5;
+        drawRoundRect(c, cardX + 16, cardY + 16, cardW - 32, cardH - 32, 22);
+        c.stroke();
+
+        c.fillStyle = "#f5c451";
+        c.font = "bold 32px Cinzel, serif";
+        c.fillText(`ARCANA ${cardObj.num}`, W / 2, cardY + 68);
+
+        c.save();
+        c.translate(W / 2, cardY + 260);
+        if (state.isReversed) c.rotate(Math.PI);
+        c.font = "148px serif";
+        c.fillText(cardObj.icon, 0, 50);
+        c.restore();
+
+        c.fillStyle = state.isReversed ? "#e9d5ff" : "#fef08a";
+        c.font = "bold 26px Cinzel, 'Noto Sans TC', sans-serif";
+        c.fillText(posLabel, W / 2, cardY + 455);
+
+        // 牌名與關鍵字
+        c.fillStyle = "#ffffff";
+        c.font = "bold 52px 'Noto Serif TC', serif";
+        c.fillText(cardObj.name, W / 2, 875);
+
+        c.fillStyle = "#7dd3fc";
+        c.font = "28px 'Noto Sans TC', sans-serif";
+        c.fillText(`✦ ${reading.kw} ✦`, W / 2, 932);
+
+        // 宇宙神諭金句框
+        c.fillStyle = "rgba(15, 22, 46, 0.88)";
+        drawRoundRect(c, 96, 985, W - 192, 240, 26);
+        c.fill();
+        c.strokeStyle = "rgba(245, 196, 81, 0.45)";
+        c.lineWidth = 2;
+        c.stroke();
+
+        c.fillStyle = "#f5c451";
+        c.font = "bold 28px 'Noto Serif TC', serif";
+        c.fillText("✨ 今日宇宙神諭 ✨", W / 2, 1042);
+
+        c.fillStyle = "#fef9c3";
+        c.font = "31px 'Noto Serif TC', serif";
+        wrapCanvasText(c, reading.quote, W / 2, 1105, W - 260, 48, 3);
+
+        // 感情與行動指引框
+        c.fillStyle = "rgba(12, 18, 38, 0.88)";
+        drawRoundRect(c, 96, 1265, W - 192, 390, 28);
+        c.fill();
+        c.strokeStyle = "rgba(56, 189, 248, 0.4)";
+        c.lineWidth = 2;
+        c.stroke();
+
+        c.fillStyle = "#7dd3fc";
+        c.font = "bold 30px 'Noto Serif TC', serif";
+        c.fillText("💫 今日行動與感情指引", W / 2, 1328);
+
+        c.fillStyle = "#f1f5f9";
+        c.font = "29px 'Noto Sans TC', sans-serif";
+        wrapCanvasText(c, reading.love, W / 2, 1392, W - 250, 48, 4);
+
       } else {
-        // === 模板 B：雙人星座愛情／友情合盤 IG 限動卡 ===
+        // === 模板 C：雙人星座愛情／友情合盤 IG 限動卡 ===
         const idxA = parseInt(personAZodiac.value, 10);
         const idxB = parseInt(personBZodiac.value, 10);
         const zA = zodiacData[idxA];
@@ -2399,7 +3068,6 @@
         const tipText = document.getElementById("insight2Text").textContent;
         const isLove = synastryMode === "love";
 
-        // 雙方星座雙星環
         const drawStarNode = (cx, cy, zObj) => {
           c.fillStyle = "rgba(18, 26, 54, 0.9)";
           c.beginPath();
@@ -2426,7 +3094,6 @@
         c.font = "bold 54px sans-serif";
         c.fillText(isLove ? "♥" : "✦", W / 2, 448);
 
-        // 中央契合度大圓環
         c.fillStyle = isLove ? "rgba(225, 29, 72, 0.18)" : "rgba(2, 132, 199, 0.18)";
         c.beginPath();
         c.arc(W / 2, 825, 145, 0, Math.PI * 2);
@@ -2443,7 +3110,6 @@
         c.font = "bold 28px 'Noto Sans TC', sans-serif";
         c.fillText(isLove ? "愛情契合指數" : "友情默契指數", W / 2, 892);
 
-        // 關係標題與解析
         c.fillStyle = "#fef08a";
         c.font = "bold 46px 'Noto Serif TC', serif";
         c.fillText(`「${headline}」`, W / 2, 1060);
@@ -2452,7 +3118,6 @@
         c.font = "30px 'Noto Sans TC', sans-serif";
         wrapCanvasText(c, subline, W / 2, 1135, W - 210, 48, 3);
 
-        // 升溫秘訣卡片
         c.fillStyle = "rgba(12, 18, 38, 0.88)";
         drawRoundRect(c, 96, 1320, W - 192, 340, 28);
         c.fill();
@@ -2473,7 +3138,7 @@
       c.textAlign = "center";
       c.fillStyle = "#94a3b8";
       c.font = "24px 'Noto Sans TC', sans-serif";
-      c.fillText("搜尋「CELESTIA 星空探索」測算你的專屬本命盤與合盤 ✨", W / 2, 1795);
+      c.fillText("搜尋「CELESTIA 星空探索」測算你的本命盤・塔羅占卜・合盤 ✨", W / 2, 1795);
 
       currentStoryDataUrl = expCanvas.toDataURL("image/png");
       document.getElementById("storyPreviewImg").src = currentStoryDataUrl;
@@ -2482,10 +3147,12 @@
     function downloadStoryCard() {
       if (!currentStoryDataUrl) return;
       const link = document.createElement("a");
-      const fileName = currentStoryType === "natal"
-        ? "CELESTIA_個人本命星盤限動卡.png"
-        : "CELESTIA_雙人星座合盤限動卡.png";
-      link.download = fileName;
+      const fileNameMap = {
+        natal: "CELESTIA_個人本命星盤限動卡.png",
+        tarot: "CELESTIA_每日宇宙塔羅限動卡.png",
+        synastry: "CELESTIA_雙人星座合盤限動卡.png"
+      };
+      link.download = fileNameMap[currentStoryType] || "CELESTIA_限動卡.png";
       link.href = currentStoryDataUrl;
       document.body.appendChild(link);
       link.click();
@@ -2493,9 +3160,9 @@
     }
 
     /* ==========================================
-       5. 雙人星座愛情／友情合盤演算法
+       6. 雙人星座愛情／友情合盤演算法
     ========================================== */
-    function setSynastryMode(mode) {
+    function setSynastryMode(mode, shouldSave = true) {
       synastryMode = mode;
       const loveBtn = document.getElementById("modeLoveBtn");
       const friendBtn = document.getElementById("modeFriendBtn");
@@ -2518,23 +3185,31 @@
         document.getElementById("metric2Label").textContent = "🗣️ 聊天共鳴感";
         document.getElementById("metric3Label").textContent = "🤝 講義氣指數";
       }
-      calculateSynastry();
+      calculateSynastry(shouldSave);
     }
 
     function swapSynastryZodiac() {
       const temp = personAZodiac.value;
       personAZodiac.value = personBZodiac.value;
       personBZodiac.value = temp;
-      calculateSynastry();
+      calculateSynastry(true);
     }
 
-    function calculateSynastry() {
+    function calculateSynastry(shouldSave = true) {
       const idxA = parseInt(personAZodiac.value, 10);
       const idxB = parseInt(personBZodiac.value, 10);
       const zA = zodiacData[idxA];
       const zB = zodiacData[idxB];
       const pairKey = [zA.elemType, zB.elemType].sort().join("-");
       const isSameSign = idxA === idxB;
+
+      if (shouldSave) {
+        saveStateToLocal({
+          personA: String(idxA),
+          personB: String(idxB),
+          synastryMode
+        });
+      }
 
       const matrix = {
         "fire-fire": {
@@ -2618,7 +3293,7 @@
     }
 
     /* ==========================================
-       6. 個人命盤推演、幸運色與 7 大解析邏輯
+       7. 個人命盤推演（含 localStorage 自動儲存）、幸運色與 7 大解析
     ========================================== */
     function getSunZodiacIndex(month, day) {
       if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 0;
@@ -2635,7 +3310,7 @@
       return 11;
     }
 
-    function generateBirthChart() {
+    function generateBirthChart(shouldSave = true) {
       const dateStr = document.getElementById("birthDateInput").value;
       if (!dateStr) {
         alert("請先選擇你的出生年月日！");
@@ -2643,7 +3318,15 @@
       }
 
       const [year, month, day] = dateStr.split("-").map(Number);
-      const timeSlot = parseInt(document.getElementById("birthTimeSelect").value, 10);
+      const timeSlotStr = document.getElementById("birthTimeSelect").value;
+      const timeSlot = parseInt(timeSlotStr, 10);
+
+      if (shouldSave) {
+        saveStateToLocal({
+          birthDate: dateStr,
+          birthTime: timeSlotStr
+        });
+      }
 
       const sunIdx = getSunZodiacIndex(month, day);
       detectedSunIndex = sunIdx;
@@ -2681,8 +3364,11 @@
 
       document.getElementById("goToSunDetailBtn").textContent = `【${sunZ.name}】7 大解析 →`;
       luckyZodiacSelect.value = sunIdx;
-      personAZodiac.value = sunIdx;
-      calculateSynastry();
+
+      if (shouldSave) {
+        personAZodiac.value = sunIdx;
+        calculateSynastry(true);
+      }
     }
 
     function jumpToSunDetail() {
@@ -2823,7 +3509,7 @@
     function goBack() {
       detailView.style.display = "none";
       gridSection.style.display = "block";
-      headerSubtitle.textContent = "解讀星辰運行的隱密語言——推演個人本命盤、雙人愛情友情合盤，一鍵生成 IG 限動美圖";
+      headerSubtitle.textContent = "解讀星辰運行的隱密語言——推演自動記憶本命盤、每日宇宙塔羅抽牌與雙人合盤";
     }
 
     initApp();
