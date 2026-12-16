@@ -48,7 +48,7 @@
       pointer-events: none;
     }
 
-    /* 懸浮背景音樂播放器 */
+    /* 懸浮 Suno 音樂播放器 */
     .music-widget {
       position: fixed;
       top: 1.1rem;
@@ -56,12 +56,12 @@
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      background: rgba(15, 23, 42, 0.82);
+      gap: 0.65rem;
+      background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      padding: 0.45rem 0.9rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
     }
@@ -103,9 +103,26 @@
     }
 
     .volume-slider {
-      width: 58px;
+      width: 55px;
       accent-color: var(--accent);
       cursor: pointer;
+    }
+
+    .upload-song-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      font-size: 0.76rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .upload-song-btn:hover {
+      background: rgba(251, 191, 36, 0.25);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .container {
@@ -118,7 +135,7 @@
     header {
       text-align: center;
       margin-bottom: 2.2rem;
-      padding-top: 1.2rem;
+      padding-top: 1.4rem;
     }
 
     .cosmic-badge {
@@ -773,13 +790,18 @@
   <!-- 動態星空與流星背景 -->
   <canvas id="starfieldCanvas"></canvas>
 
-  <!-- 懸浮宇宙療癒背景音樂控制器 -->
+  <!-- 隱藏的 Suno 音樂播放器（預設讀取同資料夾的 bgm.mp3） -->
+  <audio id="sunoAudio" src="bgm.mp3" loop preload="auto"></audio>
+  <input type="file" id="localAudioPicker" accept="audio/*" style="display: none;" onchange="loadCustomSong(event)">
+
+  <!-- 懸浮 Suno 音樂控制器 -->
   <div class="music-widget" id="musicWidget">
-    <button class="music-toggle-btn" id="musicToggleBtn" onclick="toggleAmbientMusic()">
+    <button class="music-toggle-btn" id="musicToggleBtn" onclick="toggleSunoMusic()">
       <span class="music-bars"><span></span><span></span><span></span></span>
-      <span id="musicStatusText">🎵 開啟星空音樂</span>
+      <span id="musicStatusText">🎵 播放主題曲</span>
     </button>
-    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="40" title="調整背景音樂音量" oninput="updateMusicVolume()">
+    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="65" title="調整背景音樂音量" oninput="updateMusicVolume()">
+    <button class="upload-song-btn" onclick="document.getElementById('localAudioPicker').click()" title="選擇電腦裡的其他 Suno 歌曲">📂 選歌</button>
   </div>
 
   <div class="container">
@@ -983,7 +1005,6 @@
     function animateStarfield() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 繪製閃爍繁星
       stars.forEach(s => {
         s.alpha += s.speed;
         if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
@@ -993,7 +1014,6 @@
         ctx.fill();
       });
 
-      // 隨機產生流星
       if (Math.random() < 0.012 && shootingStars.length < 2) {
         shootingStars.push({
           x: Math.random() * canvas.width * 0.8,
@@ -1026,81 +1046,42 @@
     animateStarfield();
 
     /* ==========================================
-       2. 空靈宇宙水星療癒背景音樂 (Web Audio API)
+       2. Suno 原創歌曲播放器控制
     ========================================== */
-    let audioCtx = null;
-    let masterGain = null;
-    let isPlayingMusic = false;
-    let chimeInterval = null;
+    const sunoAudio = document.getElementById("sunoAudio");
+    const musicWidget = document.getElementById("musicWidget");
+    const musicStatusText = document.getElementById("musicStatusText");
+    sunoAudio.volume = 0.65;
 
-    function toggleAmbientMusic() {
-      const widget = document.getElementById("musicWidget");
-      const statusText = document.getElementById("musicStatusText");
-
-      if (!isPlayingMusic) {
-        if (!audioCtx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContext();
-          masterGain = audioCtx.createGain();
-          const vol = document.getElementById("volumeSlider").value / 100;
-          masterGain.gain.setValueAtTime(vol * 0.25, audioCtx.currentTime);
-          masterGain.connect(audioCtx.destination);
-
-          // 持續柔和宇宙低頻和弦墊音 (Pad)
-          const padFreqs = [174.61, 220.00, 261.63, 329.63]; // Fmaj7 空靈頻率
-          padFreqs.forEach(freq => {
-            const osc = audioCtx.createOscillator();
-            const oscGain = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            oscGain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-            osc.connect(oscGain);
-            oscGain.connect(masterGain);
-            osc.start();
-          });
-        }
-
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-
-        // 每 2.8 秒隨機彈奏一顆清脆星光風鈴音符
-        const bellNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
-        chimeInterval = setInterval(() => {
-          if (!isPlayingMusic) return;
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const noteGain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(bellNotes[Math.floor(Math.random() * bellNotes.length)], now);
-
-          noteGain.gain.setValueAtTime(0.001, now);
-          noteGain.gain.exponentialRampToValueAtTime(0.14, now + 0.08);
-          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-
-          osc.connect(noteGain);
-          noteGain.connect(masterGain);
-          osc.start(now);
-          osc.stop(now + 2.5);
-        }, 2800);
-
-        isPlayingMusic = true;
-        widget.classList.add("playing");
-        statusText.textContent = "🎶 星空音樂播放中";
+    function toggleSunoMusic() {
+      if (sunoAudio.paused) {
+        sunoAudio.play().then(() => {
+          musicWidget.classList.add("playing");
+          musicStatusText.textContent = "🎶 音樂播放中";
+        }).catch(() => {
+          alert("尚未偵測到 bgm.mp3 檔案！\n\n請確認你已將 Suno 歌曲改名為 bgm.mp3 並放在與 index.html 同一個資料夾，或直接點右側「📂 選歌」挑選電腦裡的歌曲檔案。");
+        });
       } else {
-        isPlayingMusic = false;
-        clearInterval(chimeInterval);
-        if (audioCtx) audioCtx.suspend();
-        widget.classList.remove("playing");
-        statusText.textContent = "🎵 開啟星空音樂";
+        sunoAudio.pause();
+        musicWidget.classList.remove("playing");
+        musicStatusText.textContent = "🎵 播放主題曲";
       }
     }
 
     function updateMusicVolume() {
-      if (masterGain && audioCtx) {
-        const vol = document.getElementById("volumeSlider").value / 100;
-        masterGain.gain.setValueAtTime(vol * 0.25, audioCtx.currentTime);
-      }
+      sunoAudio.volume = document.getElementById("volumeSlider").value / 100;
+    }
+
+    function loadCustomSong(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      sunoAudio.src = objectUrl;
+      sunoAudio.play().then(() => {
+        musicWidget.classList.add("playing");
+        const shortName = file.name.replace(/\.[^/.]+$/, "").slice(0, 8);
+        musicStatusText.textContent = `🎶 ${shortName}`;
+      });
     }
 
     /* ==========================================
