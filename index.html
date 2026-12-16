@@ -16,6 +16,7 @@
       --gold-light: #fef08a;
       --gold-border: rgba(245, 196, 81, 0.38);
       --mystic-violet: #9333ea;
+      --rose-accent: #fb7185;
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
@@ -70,7 +71,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 2rem;
-      background: rgba(6, 10, 24, 0.82);
+      background: rgba(6, 10, 24, 0.85);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(245, 196, 81, 0.2);
@@ -79,19 +80,19 @@
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 2rem;
+      gap: 1.6rem;
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       cursor: pointer;
     }
 
     .brand-en {
       font-family: "Cinzel", serif;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       letter-spacing: 3px;
       background: linear-gradient(135deg, #fffbeb 0%, #f5c451 60%, #d97706 100%);
@@ -101,25 +102,24 @@
 
     .brand-zh {
       font-family: "Noto Serif TC", serif;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
       letter-spacing: 1px;
     }
 
-    /* 電腦版快速功能導覽連結 */
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
     .nav-link-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-secondary);
-      padding: 0.38rem 0.85rem;
+      padding: 0.36rem 0.78rem;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: all 0.2s;
       text-decoration: none;
@@ -165,7 +165,7 @@
       display: flex;
       align-items: center;
       gap: 0.35rem;
-      max-width: 145px;
+      max-width: 140px;
       overflow: hidden;
       white-space: nowrap;
     }
@@ -209,7 +209,7 @@
     }
 
     .volume-slider {
-      width: 48px;
+      width: 46px;
       accent-color: var(--gold-primary);
       cursor: pointer;
     }
@@ -231,7 +231,6 @@
       color: var(--gold-light);
     }
 
-    /* 加寬主容器至 1280px，符合桌面寬螢幕比例 */
     .container {
       max-width: 1280px;
       margin: 0 auto;
@@ -239,7 +238,7 @@
       z-index: 1;
     }
 
-    /* 緊湊型桌面橫幅 Hero：左右結構，節省垂直空間 */
+    /* 緊湊型桌面橫幅 Hero */
     .hero-banner {
       display: flex;
       justify-content: space-between;
@@ -250,7 +249,7 @@
       backdrop-filter: blur(16px);
       border: 1px solid rgba(245, 196, 81, 0.25);
       border-radius: 20px;
-      padding: 1.35rem 2rem;
+      padding: 1.3rem 2rem;
       margin-bottom: 1.5rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
     }
@@ -262,8 +261,8 @@
     }
 
     .astrolabe-mini {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       position: relative;
       display: flex;
       align-items: center;
@@ -290,7 +289,7 @@
 
     .hero-titles h1 {
       font-family: "Noto Serif TC", serif;
-      font-size: 1.65rem;
+      font-size: 1.62rem;
       font-weight: 700;
       background: linear-gradient(135deg, #ffffff 0%, #fef08a 50%, #f5c451 100%);
       -webkit-background-clip: text;
@@ -304,7 +303,6 @@
       font-size: 0.88rem;
     }
 
-    /* 右側宇宙星象狀態膠囊 */
     .cosmic-status-box {
       display: flex;
       flex-direction: column;
@@ -332,13 +330,13 @@
       box-shadow: 0 0 8px #34d399;
     }
 
-    /* 雙欄等高互動儀表板：stretch 確保左右兩張卡片永遠一樣高 */
+    /* 雙欄等高互動儀表板 */
     .tools-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 1.5rem;
       align-items: stretch;
-      margin-bottom: 2.2rem;
+      margin-bottom: 1.6rem;
     }
 
     .luxury-card {
@@ -370,10 +368,15 @@
       background: linear-gradient(90deg, transparent, #c084fc, transparent);
     }
 
+    .luxury-card.rose-accent::before {
+      background: linear-gradient(90deg, transparent, #fb7185, transparent);
+    }
+
     .card-header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      flex-wrap: wrap;
       gap: 1rem;
       margin-bottom: 1rem;
     }
@@ -387,9 +390,8 @@
       margin-bottom: 0.15rem;
     }
 
-    .violet-accent .card-kicker {
-      color: #d8b4fe;
-    }
+    .violet-accent .card-kicker { color: #d8b4fe; }
+    .rose-accent .card-kicker { color: #fda4af; }
 
     .luxury-card h2 {
       font-family: "Noto Serif TC", serif;
@@ -474,7 +476,27 @@
       box-shadow: 0 8px 20px rgba(168, 85, 247, 0.5);
     }
 
-    /* 預設直接顯示的個人星盤預覽區（消除左欄空白） */
+    .btn-rose {
+      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+      color: #ffffff;
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      padding: 0.62rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.38);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(251, 113, 133, 0.55);
+    }
+
+    /* 個人星盤預覽區 */
     .chart-result {
       display: flex;
       flex-direction: column;
@@ -520,7 +542,6 @@
       overflow: hidden;
     }
 
-    /* 四象能量橫向精簡條 */
     .element-mini-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -560,7 +581,7 @@
       gap: 0.65rem;
     }
 
-    /* 今日幸運色結果區（與左欄等高對齊） */
+    /* 今日幸運色結果區 */
     .lucky-result {
       display: flex;
       flex-direction: column;
@@ -672,7 +693,203 @@
       color: #090d1e;
     }
 
-    /* 十二星座聖殿區：電腦版 6 欄 × 2 排，一眼看盡十二星座 */
+    /* ==========================================
+       新增模組：雙人星座愛情／友情合盤計算機
+    ========================================== */
+    .synastry-section {
+      margin-bottom: 2.3rem;
+      background: linear-gradient(135deg, rgba(22, 24, 52, 0.78) 0%, rgba(44, 18, 48, 0.65) 100%);
+      border-color: rgba(251, 113, 133, 0.32);
+    }
+
+    .mode-switch-group {
+      display: inline-flex;
+      background: rgba(6, 10, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 0.38rem 1rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+
+    .mode-btn.active.love {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(225, 29, 72, 0.4);
+    }
+
+    .mode-btn.active.friend {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    .synastry-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .pair-picker-box {
+      background: rgba(7, 11, 26, 0.72);
+      border: 1px solid rgba(251, 113, 133, 0.22);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pair-selectors {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .person-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .person-col label {
+      font-size: 0.78rem;
+      color: #fda4af;
+      font-weight: 600;
+    }
+
+    .swap-btn {
+      width: 38px;
+      height: 38px;
+      margin-top: 1.25rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: #fda4af;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      flex-shrink: 0;
+    }
+
+    .swap-btn:hover {
+      background: rgba(251, 113, 133, 0.25);
+      transform: rotate(180deg);
+    }
+
+    .synastry-result-board {
+      background: rgba(7, 11, 26, 0.78);
+      border: 1px solid rgba(245, 196, 81, 0.25);
+      border-radius: 16px;
+      padding: 1.25rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .synastry-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .score-ring-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .score-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 113, 133, 0.22), rgba(15, 23, 42, 0.95));
+      border: 2px solid #fb7185;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(251, 113, 133, 0.35);
+      flex-shrink: 0;
+    }
+
+    .score-circle.friend-mode {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.95));
+      border-color: #38bdf8;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    }
+
+    .score-num {
+      font-family: "Cinzel", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .score-unit {
+      font-size: 0.66rem;
+      color: var(--gold-light);
+    }
+
+    .pair-headline h3 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.18rem;
+      color: var(--gold-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .pair-headline p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .synastry-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .synastry-insights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .insight-pill-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .insight-pill-box strong {
+      display: block;
+      color: var(--gold-light);
+      margin-bottom: 0.2rem;
+      font-size: 0.84rem;
+    }
+
+    /* 十二星座聖殿區 */
     .sanctuary-header {
       display: flex;
       justify-content: space-between;
@@ -832,7 +1049,7 @@
       border: 1px solid rgba(245, 196, 81, 0.2);
     }
 
-    /* 單一星座深度解析頁：電腦版左右雙欄（左側選單＋右側大閱讀區） */
+    /* 單一星座深度解析頁 */
     .detail-view {
       display: none;
       animation: fadeUp 0.35s ease;
@@ -907,7 +1124,6 @@
       font-weight: 700;
     }
 
-    /* 電腦版詳情頁雙欄佈局：左側垂直目錄＋右側閱讀面板 */
     .detail-workspace {
       display: grid;
       grid-template-columns: 260px 1fr;
@@ -1067,10 +1283,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 平板與手機自適應斷點（不影響手機瀏覽體驗） */
     @media (max-width: 1120px) {
       .zodiac-grid { grid-template-columns: repeat(4, 1fr); }
-      .tools-grid { grid-template-columns: 1fr; }
+      .tools-grid, .synastry-workspace { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
@@ -1081,7 +1296,7 @@
       .hero-banner { padding: 1.2rem; }
       .cosmic-status-box { align-items: flex-start; }
       .zodiac-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
-      .chart-summary-grid { grid-template-columns: 1fr; }
+      .chart-summary-grid, .synastry-bars, .synastry-insights { grid-template-columns: 1fr; }
       .element-mini-row { grid-template-columns: repeat(2, 1fr); }
       .detail-workspace { grid-template-columns: 1fr; }
       .category-tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -1104,9 +1319,10 @@
         <span class="brand-zh">｜ 星空探索・十二星座命盤殿堂</span>
       </div>
       <div class="nav-links">
-        <button class="nav-link-btn" onclick="goBack(); document.getElementById('toolsAnchor').scrollIntoView();">🪐 個人本命盤 & 幸運色</button>
+        <button class="nav-link-btn" onclick="goBack(); document.getElementById('toolsAnchor').scrollIntoView();">🪐 本命盤 & 幸運色</button>
+        <button class="nav-link-btn" onclick="goBack(); document.getElementById('synastrySection').scrollIntoView();">💞 雙人合盤速配</button>
         <button class="nav-link-btn" onclick="goBack(); document.getElementById('gridSection').scrollIntoView();">🌟 十二星座聖殿</button>
-        <button class="nav-link-btn" onclick="openVipModal()">🔮 VIP 流年合盤</button>
+        <button class="nav-link-btn" onclick="openVipModal()">🔮 VIP 流年</button>
       </div>
     </div>
 
@@ -1125,7 +1341,7 @@
   </nav>
 
   <div class="container">
-    <!-- 緊湊型桌面橫幅 Hero：左右結構，讓下方十二星座直接露在首屏 -->
+    <!-- 緊湊型桌面橫幅 Hero -->
     <header class="hero-banner">
       <div class="hero-left">
         <div class="astrolabe-mini">
@@ -1138,7 +1354,7 @@
         </div>
         <div class="hero-titles">
           <h1>十二星座深度解析與個人星盤</h1>
-          <p id="headerSubtitle">解讀星辰運行的隱密語言——推演太陽、月亮與上升命盤，探索十二星座 7 大心理維度</p>
+          <p id="headerSubtitle">解讀星辰運行的隱密語言——推演個人本命盤、雙人愛情友情合盤，探索十二星座 7 大心理維度</p>
         </div>
       </div>
 
@@ -1148,7 +1364,7 @@
       </div>
     </header>
 
-    <!-- 雙欄等高互動儀表板（預設兩側皆有完整內容，無空黑留白） -->
+    <!-- 雙欄等高互動儀表板 -->
     <div class="tools-grid" id="toolsAnchor">
       <!-- 左欄：個人專屬完整星座命盤查詢 -->
       <section class="luxury-card violet-accent">
@@ -1176,7 +1392,6 @@
           </div>
         </div>
 
-        <!-- 預設直接顯示示例星盤數據，讓左右兩張卡片高度完美對齊 -->
         <div id="chartResult" class="chart-result">
           <div class="chart-summary-grid">
             <div class="planet-card">
@@ -1263,7 +1478,87 @@
       </section>
     </div>
 
-    <!-- 畫面一：十二星座聖殿（電腦版 6 欄 × 2 排，首屏直接可見） -->
+    <!-- 新增：雙人星座愛情／友情合盤計算機 -->
+    <section class="luxury-card rose-accent synastry-section" id="synastrySection">
+      <div class="card-header-row">
+        <div>
+          <span class="card-kicker">SYNASTRY & COMPATIBILITY CALCULATOR</span>
+          <h2>💞 雙人星座愛情／友情合盤計算機</h2>
+          <p class="card-desc">選擇雙方星座並切換「愛情」或「友情」模式，即時推演契合指數、溝通頻率與相處指南</p>
+        </div>
+
+        <div class="mode-switch-group">
+          <button class="mode-btn active love" id="modeLoveBtn" onclick="setSynastryMode('love')">❤️ 愛情戀人合盤</button>
+          <button class="mode-btn" id="modeFriendBtn" onclick="setSynastryMode('friend')">🤝 友情摯友合盤</button>
+        </div>
+      </div>
+
+      <div class="synastry-workspace">
+        <!-- 左側雙人星座選擇器 -->
+        <div class="pair-picker-box">
+          <div class="pair-selectors">
+            <div class="person-col">
+              <label>👤 我的星座</label>
+              <select id="personAZodiac" class="form-input" onchange="calculateSynastry()"></select>
+            </div>
+            <button class="swap-btn" onclick="swapSynastryZodiac()" title="互換雙方星座">⇄</button>
+            <div class="person-col">
+              <label>💫 對方的星座</label>
+              <select id="personBZodiac" class="form-input" onchange="calculateSynastry()"></select>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.6rem;">
+            <button class="btn-rose" style="flex: 1;" onclick="calculateSynastry()">✨ 立即測算雙人契合度</button>
+            <button class="shop-btn" style="flex: 0.65;" onclick="copySynastryResult()">📋 複製分享文案</button>
+          </div>
+        </div>
+
+        <!-- 右側雙人合盤解析儀表板 -->
+        <div class="synastry-result-board">
+          <div class="synastry-top-row">
+            <div class="score-ring-box">
+              <div class="score-circle" id="synastryScoreCircle">
+                <span class="score-num" id="synastryScoreNum">95%</span>
+                <span class="score-unit" id="synastryModeTag">愛情契合</span>
+              </div>
+              <div class="pair-headline">
+                <h3 id="synastryHeadline">♈ 牡羊座 × ♌ 獅子座｜天雷勾動地火的耀眼伴侶</h3>
+                <p id="synastrySubline">同為火象星座，彼此熱情直接、節奏同頻，在一起永遠充滿生命力與冒險感。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="synastry-bars">
+            <div class="bar-item">
+              <span><strong id="metric1Label">💘 心動吸引力</strong><em id="metric1Val">96%</em></span>
+              <div class="bar-track"><div id="metric1Bar" class="bar-fill" style="width: 96%; background: #fb7185;"></div></div>
+            </div>
+            <div class="bar-item">
+              <span><strong id="metric2Label">💬 溝通同頻率</strong><em id="metric2Val">92%</em></span>
+              <div class="bar-track"><div id="metric2Bar" class="bar-fill" style="width: 92%; background: #f5c451;"></div></div>
+            </div>
+            <div class="bar-item">
+              <span><strong id="metric3Label">🛡️ 長久穩定度</strong><em id="metric3Val">88%</em></span>
+              <div class="bar-track"><div id="metric3Bar" class="bar-fill" style="width: 88%; background: #a855f7;"></div></div>
+            </div>
+          </div>
+
+          <div class="synastry-insights">
+            <div class="insight-pill-box">
+              <strong id="insight1Title">💫 關係火花與天賦優勢</strong>
+              <span id="insight1Text">雙方都坦率不藏心事，能互相欣賞對方的光芒，遇到困難時能並肩作戰、彼此打氣。</span>
+            </div>
+            <div class="insight-pill-box">
+              <strong id="insight2Title">⚡ 相處地雷與升溫秘訣</strong>
+              <span id="insight2Text">兩人都很有主見，吵架時記得先給彼此台階下，輪流當傾聽者會讓感情更甜蜜長久。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 畫面一：十二星座聖殿 -->
     <div id="gridSection">
       <div class="sanctuary-header">
         <div class="sanctuary-title-group">
@@ -1282,7 +1577,7 @@
       <main id="zodiacGrid" class="zodiac-grid"></main>
     </div>
 
-    <!-- 畫面二：單一星座深度解析（電腦版左側目錄＋右側閱讀面板） -->
+    <!-- 畫面二：單一星座深度解析 -->
     <section id="detailView" class="detail-view">
       <div class="detail-hero-card">
         <div class="selected-info">
@@ -1307,7 +1602,7 @@
     </section>
 
     <footer>
-      ✦ CELESTIA 星空探索 ｜ 個人本命星盤解析・十二星座心理維度・每日開運生活美學 ✦
+      ✦ CELESTIA 星空探索 ｜ 個人本命星盤解析・雙人愛情友情合盤・十二星座心理維度 ✦
     </footer>
   </div>
 
@@ -1524,7 +1819,7 @@
     );
 
     /* ==========================================
-       3. 十二星座完整資料（含英文星名與守護星）
+       3. 十二星座完整資料
     ========================================== */
     const categories = [
       { key: "personality", label: "1. 個性特質" },
@@ -1701,12 +1996,15 @@
     let detectedSunIndex = 1;
     let currentCategoryKey = "personality";
     let vipUnlocked = false;
+    let synastryMode = "love"; // 'love' | 'friend'
 
     const gridSection = document.getElementById("gridSection");
     const zodiacGrid = document.getElementById("zodiacGrid");
     const detailView = document.getElementById("detailView");
     const headerSubtitle = document.getElementById("headerSubtitle");
     const luckyZodiacSelect = document.getElementById("luckyZodiacSelect");
+    const personAZodiac = document.getElementById("personAZodiac");
+    const personBZodiac = document.getElementById("personBZodiac");
 
     function renderZodiacCards(filterType = "all") {
       const filtered = zodiacData
@@ -1734,11 +2032,150 @@
 
     function initApp() {
       renderZodiacCards("all");
+      const optionsHtml = zodiacData.map((z, index) => `
+        <option value="${index}">${z.symbol} ${z.name}（${z.element.replace(/[^火土風水]/g, '')}象）</option>
+      `).join("");
+
       luckyZodiacSelect.innerHTML = zodiacData.map((z, index) => `
         <option value="${index}">${z.symbol} ${z.name}</option>
       `).join("");
+
+      personAZodiac.innerHTML = optionsHtml;
+      personBZodiac.innerHTML = optionsHtml;
+      personAZodiac.value = "0"; // 預設牡羊座
+      personBZodiac.value = "4"; // 預設獅子座
+      calculateSynastry();
     }
 
+    /* ==========================================
+       4. 雙人星座愛情／友情合盤演算法
+    ========================================== */
+    function setSynastryMode(mode) {
+      synastryMode = mode;
+      const loveBtn = document.getElementById("modeLoveBtn");
+      const friendBtn = document.getElementById("modeFriendBtn");
+      const circle = document.getElementById("synastryScoreCircle");
+
+      if (mode === "love") {
+        loveBtn.classList.add("active", "love");
+        friendBtn.classList.remove("active", "friend");
+        circle.classList.remove("friend-mode");
+        document.getElementById("synastryModeTag").textContent = "愛情契合";
+        document.getElementById("metric1Label").textContent = "💘 心動吸引力";
+        document.getElementById("metric2Label").textContent = "💬 溝通同頻率";
+        document.getElementById("metric3Label").textContent = "🛡️ 長久穩定度";
+      } else {
+        friendBtn.classList.add("active", "friend");
+        loveBtn.classList.remove("active", "love");
+        circle.classList.add("friend-mode");
+        document.getElementById("synastryModeTag").textContent = "友情默契";
+        document.getElementById("metric1Label").textContent = "🎉 玩樂合拍度";
+        document.getElementById("metric2Label").textContent = "🗣️ 聊天共鳴感";
+        document.getElementById("metric3Label").textContent = "🤝 講義氣指數";
+      }
+      calculateSynastry();
+    }
+
+    function swapSynastryZodiac() {
+      const temp = personAZodiac.value;
+      personAZodiac.value = personBZodiac.value;
+      personBZodiac.value = temp;
+      calculateSynastry();
+    }
+
+    function calculateSynastry() {
+      const idxA = parseInt(personAZodiac.value, 10);
+      const idxB = parseInt(personBZodiac.value, 10);
+      const zA = zodiacData[idxA];
+      const zB = zodiacData[idxB];
+      const pairKey = [zA.elemType, zB.elemType].sort().join("-");
+      const isSameSign = idxA === idxB;
+
+      // 依四象組合與愛情/友情模式計算專屬分數與解析
+      const matrix = {
+        "fire-fire": {
+          love: { score: 94, m1: 98, m2: 91, m3: 86, title: "天雷勾動地火的耀眼伴侶", sub: "同為火象星座，熱情直接、節奏同頻，在一起永遠充滿生命力與冒險感。", adv: "雙方都坦率不藏心事，能互相欣賞對方的光芒，遇到困難時能並肩作戰、彼此打氣。", tip: "兩人都很有主見，吵架時記得先給彼此台階下，輪流當傾聽者會讓感情更甜蜜長久。" },
+          friend: { score: 96, m1: 99, m2: 94, m3: 93, title: "說走就走的熱血冒險拍檔", sub: "聚在一起笑聲不斷，行動力滿分，任何臨時起意的旅行或聚會都能一拍即合。", adv: "彼此講義氣、不愛計較小細節，能互相激勵對方勇敢追夢。", tip: "偶爾記得互相關心細節與後續收尾，這段友誼會是一輩子的正能量補給站。" }
+        },
+        "earth-earth": {
+          love: { score: 93, m1: 86, m2: 92, m3: 98, title: "細水長流的安心靈魂伴侶", sub: "務實可靠、價值觀高度契合，不需華麗誓言就能一起踏實累積穩穩的幸福。", adv: "彼此都重視承諾與生活品質，在金錢觀、家庭規劃上極有默契，安全感滿分。", tip: "偶爾為彼此安排一點浪漫小驚喜或旅行，能讓穩定的日常增添更多心動火花。" },
+          friend: { score: 92, m1: 87, m2: 91, m3: 97, title: "最值得託付的黃金神隊友", sub: "不愛說空話、說到做到，無論合作專案或人生低潮，都是最可靠的後盾。", adv: "相處起來零壓力、不需刻意討好，彼此尊重界線與生活節奏。", tip: "一起發掘美食或手作體驗，能讓你們在忙碌工作之餘獲得最棒的療癒。" }
+        },
+        "air-air": {
+          love: { score: 92, m1: 91, m2: 98, m3: 85, title: "靈魂同頻的知己型戀人", sub: "聊天永遠不會冷場，從宇宙哲學到生活趣事都能秒懂彼此的幽默梗。", adv: "給彼此充足的個人空間與自由，像最好的朋友又像戀人，相處輕鬆自在。", tip: "遇到內心脆弱或情緒波動時，別只用理性分析，多給對方一個溫暖的擁抱。" },
+          friend: { score: 97, m1: 96, m2: 99, m3: 92, title: "一拍即合的靈感共鳴挚友", sub: "腦洞大開的最佳損友兼軍師，每次聊天都能激盪出意想不到的新點子。", adv: "包容度極高、不喜歡道德綁架，就算很久沒聯絡，一見面依然像昨天剛聊過。", tip: "把一起討論的創意點子真正落地執行，你們會是很棒的創業或創作搭檔。" }
+        },
+        "water-water": {
+          love: { score: 95, m1: 96, m2: 93, m3: 92, title: "不用多說就能懂的深情伴侶", sub: "情感細膩且共情力極強，一個眼神就能察覺對方的情緒起伏與溫柔需求。", adv: "願意為愛全心付出，能打造充滿儀式感與心靈歸屬感的親密關係。", tip: "別把所有情緒都悶在心裡猜測，練習直接說出需求，能避免不必要的胡思亂想。" },
+          friend: { score: 94, m1: 90, m2: 96, m3: 95, title: "最懂彼此心事的療癒系閨蜜／知己", sub: "擁有極高的同理心與傾聽力，是彼此在深夜裡最安心的情緒避風港。", adv: "記得彼此的每個重要紀念日與小習慣，總能在對方最需要安慰時遞上溫暖。", tip: "一起接觸藝術、音樂或大自然散步，能幫你們把累積的負能量快速清空。" }
+        },
+        "air-fire": {
+          love: { score: 90, m1: 94, m2: 93, m3: 83, title: "火花四射的創意活力組合", sub: "火象的熱情行動力遇上風象的機智靈感，每天相處都充滿新鮮感與驚喜。", adv: "彼此樂觀開朗、不愛翻舊帳，能一起探索世界、擴大生活圈。", tip: "火象需要明確的偏愛與熱情回應，風象記得多表達在乎，感情會更穩固。" },
+          friend: { score: 95, m1: 97, m2: 96, m3: 90, title: "默契滿分的社交王牌搭檔", sub: "一個出點子、一個衝執行，無論派對聚會或合作企劃都是全場焦點。", adv: "相處輕鬆毫無束縛感，彼此都能接受對方天馬行空的想法。", tip: "設定好共同目標並分工合作，你們的組合能創造超乎預期的成果。" }
+        },
+        "earth-water": {
+          love: { score: 91, m1: 88, m2: 90, m3: 95, title: "溫柔滋養彼此的互補良緣", sub: "土象的沉穩安全感剛好接住水象的細膩敏感，水象的體貼也融化了土象的嚴肅。", adv: "一剛一柔完美互補，能把浪漫的感情落實到日常生活的每一個照顧細節裡。", tip: "土象多說一點甜言蜜語，水象多給土象一點獨立處理事情的時間。" },
+          friend: { score: 91, m1: 86, m2: 92, m3: 95, title: "理性與感性兼具的暖心好友", sub: "水象提供情緒支持與創意，土象提供務實建議與解決方案，是絕佳人生顧問。", adv: "友誼隨著時間越陳越香，彼此真誠相待、不玩虛偽的社交客套。", tip: "定期約一頓舒服的下午茶或小旅行，能讓彼此在忙碌生活中重新充電。" }
+        },
+        "earth-fire": {
+          love: { score: 78, m1: 84, m2: 74, m3: 80, title: "互補磨合中的成長型伴侶", sub: "火象衝鋒陷陣、土象穩健把關，只要學會尊重彼此步調，就能成為互補強檔。", adv: "火象能帶土象體驗生活熱情，土象能幫火象守住成果與長遠規劃。", tip: "火象別嫌土象動作慢，土象別急著潑火象冷水，先肯定再給建議最有效。" },
+          friend: { score: 83, m1: 82, m2: 80, m3: 88, title: "關鍵時刻最靠得住的互補好友", sub: "平時生活習慣不同，但遇到大事時一個敢衝、一個穩重，反而能完美解決難題。", adv: "彼此坦誠直接，能看到對方身上自己缺乏的優點。", tip: "尊重彼此的消費觀與時間觀念，就能成為相知相惜的好朋友。" }
+        },
+        "air-water": {
+          love: { score: 79, m1: 85, m2: 78, m3: 76, title: "理性與感性交織的浪漫奇緣", sub: "風象的瀟灑神秘吸引著水象，水象的深情溫柔也讓風象感到好奇與被療癒。", adv: "能帶給彼此全新的看世界角度，在藝術、音樂與心靈話題上有奇妙共鳴。", tip: "風象需要學習安撫水象的安全感，水象則練習給風象一點呼吸與思考空間。" },
+          friend: { score: 85, m1: 84, m2: 87, m3: 83, title: "激發靈感與同理心的跨界好友", sub: "風象用幽默幫水象解開煩惱，水象用細膩幫風象看見人情溫度。", adv: "聊天內容豐富多元，能從不同視角替對方分析感情與職場難題。", tip: "約定明確的聚會時間與計畫，能減少雙方因隨性或敏感產生的小誤會。" }
+        },
+        "air-earth": {
+          love: { score: 77, m1: 78, m2: 81, m3: 79, title: "思維與務實碰撞的獨特組合", sub: "土象重視實際行動與穩定，風象重視思想交流與變化，需要多一點耐心磨合。", adv: "土象能幫風象把好點子變現，風象能幫土象打破一成不變的思考框架。", tip: "多用具體行動表達愛意，並保持開放心態傾聽對方的想法。" },
+          friend: { score: 84, m1: 81, m2: 86, m3: 85, title: "互補視野的最佳智囊團好友", sub: "一個擅長宏觀發想、一個擅長細節執行，討論問題時總能補齊彼此盲點。", adv: "客觀理性、就事論事，不會因為情緒化而破壞友誼。", tip: "一起參加展覽、講座或知識型活動，會讓你們覺得彼此超級合拍。" }
+        },
+        "fire-water": {
+          love: { score: 80, m1: 89, m2: 75, m3: 77, title: "冰與火交融的戲劇化戀曲", sub: "強烈的情感張力讓彼此深深吸引，火象的陽光能照亮水象，水象的柔情能軟化火象。", adv: "只要建立起信任基礎，會成為願意為彼此全力以赴的深情伴侶。", tip: "火象說話記得放慢語氣，水象有委屈直接說出口，別讓小情緒累積成心結。" },
+          friend: { score: 84, m1: 85, m2: 82, m3: 86, title: "互相守護的暖陽與月光好友", sub: "火象在外面替水象撐腰打氣，水象在背後替火象細心打點與傾聽心事。", adv: "對朋友都非常真誠講義氣，在對方低潮時會毫不猶豫伸出援手。", tip: "尊重彼此對社交熱鬧與安靜獨處的不同需求，友誼就能長久保鮮。" }
+        }
+      };
+
+      const data = matrix[pairKey][synastryMode];
+      const sameBonus = isSameSign ? 2 : 0;
+      const finalScore = Math.min(99, data.score + sameBonus);
+
+      document.getElementById("synastryScoreNum").textContent = `${finalScore}%`;
+      document.getElementById("synastryHeadline").textContent = isSameSign
+        ? `${zA.symbol} ${zA.name} × ${zB.symbol} ${zB.name}｜鏡像靈魂的雙倍默契`
+        : `${zA.symbol} ${zA.name} × ${zB.symbol} ${zB.name}｜${data.title}`;
+      document.getElementById("synastrySubline").textContent = isSameSign
+        ? `同星座組合擁有驚人的直覺默契，不用解釋就能懂彼此的堅持與小脾氣。`
+        : data.sub;
+
+      document.getElementById("metric1Val").textContent = `${Math.min(99, data.m1 + sameBonus)}%`;
+      document.getElementById("metric1Bar").style.width = `${Math.min(99, data.m1 + sameBonus)}%`;
+      document.getElementById("metric2Val").textContent = `${Math.min(99, data.m2 + sameBonus)}%`;
+      document.getElementById("metric2Bar").style.width = `${Math.min(99, data.m2 + sameBonus)}%`;
+      document.getElementById("metric3Val").textContent = `${Math.min(99, data.m3 + sameBonus)}%`;
+      document.getElementById("metric3Bar").style.width = `${Math.min(99, data.m3 + sameBonus)}%`;
+
+      document.getElementById("insight1Text").textContent = data.adv;
+      document.getElementById("insight2Text").textContent = data.tip;
+    }
+
+    function copySynastryResult() {
+      const headline = document.getElementById("synastryHeadline").textContent;
+      const score = document.getElementById("synastryScoreNum").textContent;
+      const modeName = synastryMode === "love" ? "愛情合盤" : "友情合盤";
+      const subline = document.getElementById("synastrySubline").textContent;
+      const tip = document.getElementById("insight2Text").textContent;
+
+      const shareText = `✨【CELESTIA 雙人${modeName}測算】\n${headline}\n💫 契合指數：${score}\n📖 解析：${subline}\n💡 升溫秘訣：${tip}`;
+      navigator.clipboard.writeText(shareText).then(() => {
+        alert("已複製雙人合盤結果文案！可直接貼上到 LINE 或 IG 分享給對方 ✨");
+      }).catch(() => {
+        alert(shareText);
+      });
+    }
+
+    /* ==========================================
+       5. 個人命盤推演、幸運色與 7 大解析邏輯
+    ========================================== */
     function getSunZodiacIndex(month, day) {
       if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 0;
       if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 1;
@@ -1800,6 +2237,8 @@
 
       document.getElementById("goToSunDetailBtn").textContent = `查看【${sunZ.name}】7 大解析 →`;
       luckyZodiacSelect.value = sunIdx;
+      personAZodiac.value = sunIdx;
+      calculateSynastry();
     }
 
     function jumpToSunDetail() {
@@ -1939,7 +2378,7 @@
     function goBack() {
       detailView.style.display = "none";
       gridSection.style.display = "block";
-      headerSubtitle.textContent = "解讀星辰運行的隱密語言——推演太陽、月亮與上升命盤，探索十二星座 7 大心理維度";
+      headerSubtitle.textContent = "解讀星辰運行的隱密語言——推演個人本命盤、雙人愛情友情合盤，探索十二星座 7 大心理維度";
     }
 
     initApp();
