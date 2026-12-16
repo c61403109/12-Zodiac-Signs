@@ -833,7 +833,7 @@
   <div class="music-widget" id="musicWidget">
     <span class="music-bars"><span></span><span></span><span></span></span>
     <div class="track-info-box" id="trackTitleTooltip" title="目前播放歌曲">
-      <span class="song-title-text" id="songTitleText">星夜漫步</span>
+      <span class="song-title-text" id="songTitleText">Suno 主題曲 ①</span>
       <span class="track-counter" id="trackCounter">(1/1)</span>
     </div>
     <button class="player-ctrl-btn" onclick="prevTrack()" title="上一首">⏮</button>
@@ -1085,12 +1085,11 @@
     animateStarfield();
 
     /* ==========================================
-       2. Suno 多首原創歌曲輪播播放器
-       （在這裡設定你的 Suno 歌名與對應檔案名稱）
+       2. Suno 多首原創歌曲輪播＋自動播放引擎
     ========================================== */
     const playlist = [
       { title: "Suno 主題曲 ①", src: "bgm.mp3" }
-      // 若你之後上傳第二首、第三首到 GitHub，取消下方兩行註解並改為你的歌名與檔名即可：
+      // 若之後在 GitHub 上傳更多歌曲，可取消下方註解並修改歌名與檔名：
       // , { title: "Suno 主題曲 ②", src: "bgm2.mp3" }
       // , { title: "Suno 主題曲 ③", src: "bgm3.mp3" }
     ];
@@ -1173,8 +1172,28 @@
       loadTrack(startIndex, true);
     }
 
-    // 初始化第一首歌曲資訊
+    // 初始化第一首歌曲並啟動自動播放偵測
     loadTrack(0, false);
+
+    window.addEventListener("load", () => {
+      // 1. 嘗試在網頁載入時直接自動播放
+      sunoAudio.play().then(() => {
+        musicWidget.classList.add("playing");
+        playPauseBtn.textContent = "⏸";
+      }).catch(() => {
+        // 2. 若被瀏覽器政策擋下，則在訪客第一次點擊頁面任何位置時自動啟動
+        const unlockAutoPlay = () => {
+          if (sunoAudio.paused) {
+            sunoAudio.play().then(() => {
+              musicWidget.classList.add("playing");
+              playPauseBtn.textContent = "⏸";
+            }).catch(() => {});
+          }
+          document.removeEventListener("click", unlockAutoPlay);
+        };
+        document.addEventListener("click", unlockAutoPlay);
+      });
+    });
 
     /* ==========================================
        3. 十二星座資料與命盤/幸運色核心邏輯
