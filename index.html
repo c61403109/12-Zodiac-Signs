@@ -49,7 +49,6 @@
       position: relative;
     }
 
-    /* 動態星空與滑鼠星塵畫布 */
     #starfieldCanvas {
       position: fixed;
       inset: 0;
@@ -80,7 +79,7 @@
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 1.6rem;
+      gap: 1.5rem;
     }
 
     .brand-logo {
@@ -110,16 +109,16 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .nav-link-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-secondary);
-      padding: 0.36rem 0.78rem;
+      padding: 0.36rem 0.72rem;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
       transition: all 0.2s;
       text-decoration: none;
@@ -480,9 +479,9 @@
       background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
       color: #ffffff;
       border: 1px solid rgba(253, 164, 175, 0.4);
-      padding: 0.62rem 1.35rem;
+      padding: 0.62rem 1.25rem;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -494,6 +493,28 @@
     .btn-rose:hover {
       transform: translateY(-1px);
       box-shadow: 0 8px 22px rgba(251, 113, 133, 0.55);
+    }
+
+    /* IG 限動漸層按鈕 */
+    .btn-ig-story {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #8b5cf6 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.44rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.32);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .btn-ig-story:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.5);
     }
 
     /* 個人星盤預覽區 */
@@ -575,10 +596,10 @@
     }
 
     .chart-actions {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 0.55rem;
       align-items: center;
-      gap: 0.65rem;
     }
 
     /* 今日幸運色結果區 */
@@ -668,13 +689,14 @@
       background: rgba(245, 196, 81, 0.12);
       border: 1px solid var(--gold-border);
       color: var(--gold-light);
-      padding: 0.42rem 0.75rem;
+      padding: 0.42rem 0.7rem;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
       text-align: center;
+      white-space: nowrap;
     }
 
     .shop-btn:hover {
@@ -693,9 +715,7 @@
       color: #090d1e;
     }
 
-    /* ==========================================
-       新增模組：雙人星座愛情／友情合盤計算機
-    ========================================== */
+    /* 雙人星座愛情／友情合盤計算機 */
     .synastry-section {
       margin-bottom: 2.3rem;
       background: linear-gradient(135deg, rgba(22, 24, 52, 0.78) 0%, rgba(44, 18, 48, 0.65) 100%);
@@ -788,6 +808,12 @@
     .swap-btn:hover {
       background: rgba(251, 113, 133, 0.25);
       transform: rotate(180deg);
+    }
+
+    .pair-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
     }
 
     .synastry-result-board {
@@ -1203,13 +1229,13 @@
       font-weight: 300;
     }
 
-    /* VIP 會員升級彈窗 */
+    /* 通用彈窗遮罩（VIP & IG 限動圖卡預覽視窗） */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(3, 5, 12, 0.85);
-      backdrop-filter: blur(10px);
+      background: rgba(3, 5, 12, 0.86);
+      backdrop-filter: blur(12px);
       justify-content: center;
       align-items: center;
       padding: 1rem;
@@ -1222,16 +1248,55 @@
       border-radius: 22px;
       max-width: 540px;
       width: 100%;
-      padding: 2rem;
+      padding: 1.8rem 2rem;
       animation: fadeUp 0.25s ease;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
     }
 
     .modal-box h3 {
       font-family: "Noto Serif TC", serif;
       color: #f3e8ff;
-      font-size: 1.38rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.32rem;
+      margin-bottom: 0.45rem;
+    }
+
+    /* IG 限動圖卡預覽視窗專屬樣式 */
+    .story-modal-box {
+      max-width: 440px;
+      border-color: rgba(245, 196, 81, 0.5);
+      text-align: center;
+      padding: 1.45rem 1.65rem;
+    }
+
+    .story-type-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .story-preview-frame {
+      width: 245px;
+      height: 435px;
+      margin: 0 auto 1rem;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 196, 81, 0.65);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 28px rgba(236, 72, 153, 0.28);
+      background: #060918;
+    }
+
+    .story-preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-modal-actions {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: center;
     }
 
     .plan-cards {
@@ -1296,7 +1361,7 @@
       .hero-banner { padding: 1.2rem; }
       .cosmic-status-box { align-items: flex-start; }
       .zodiac-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
-      .chart-summary-grid, .synastry-bars, .synastry-insights { grid-template-columns: 1fr; }
+      .chart-summary-grid, .synastry-bars, .synastry-insights, .chart-actions, .pair-action-grid { grid-template-columns: 1fr; }
       .element-mini-row { grid-template-columns: repeat(2, 1fr); }
       .detail-workspace { grid-template-columns: 1fr; }
       .category-tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -1306,6 +1371,9 @@
 <body>
   <!-- 動態星空、流星雨與滑鼠星塵畫布 -->
   <canvas id="starfieldCanvas"></canvas>
+
+  <!-- 隱藏的高解析 IG 限動圖卡繪製畫布 (1080 x 1920) -->
+  <canvas id="storyExportCanvas" width="1080" height="1920" style="display: none;"></canvas>
 
   <!-- 隱藏的 Suno 音樂播放器（支援三首自動輪播） -->
   <audio id="sunoAudio" preload="auto"></audio>
@@ -1321,8 +1389,8 @@
       <div class="nav-links">
         <button class="nav-link-btn" onclick="goBack(); document.getElementById('toolsAnchor').scrollIntoView();">🪐 本命盤 & 幸運色</button>
         <button class="nav-link-btn" onclick="goBack(); document.getElementById('synastrySection').scrollIntoView();">💞 雙人合盤速配</button>
+        <button class="nav-link-btn" onclick="openStoryCardModal('natal')">📸 生成限動圖卡</button>
         <button class="nav-link-btn" onclick="goBack(); document.getElementById('gridSection').scrollIntoView();">🌟 十二星座聖殿</button>
-        <button class="nav-link-btn" onclick="openVipModal()">🔮 VIP 流年</button>
       </div>
     </div>
 
@@ -1354,7 +1422,7 @@
         </div>
         <div class="hero-titles">
           <h1>十二星座深度解析與個人星盤</h1>
-          <p id="headerSubtitle">解讀星辰運行的隱密語言——推演個人本命盤、雙人愛情友情合盤，探索十二星座 7 大心理維度</p>
+          <p id="headerSubtitle">解讀星辰運行的隱密語言——推演個人本命盤、雙人愛情友情合盤，一鍵生成 IG 限動美圖</p>
         </div>
       </div>
 
@@ -1431,8 +1499,9 @@
           </div>
 
           <div class="chart-actions">
-            <button class="shop-btn" id="goToSunDetailBtn" onclick="jumpToSunDetail()">查看【金牛座】7 大解析 →</button>
-            <button class="shop-btn secondary" onclick="openVipModal()">🔒 解鎖完整十行星流年命盤</button>
+            <button class="shop-btn" id="goToSunDetailBtn" onclick="jumpToSunDetail()">【金牛座】7 大解析 →</button>
+            <button class="btn-ig-story" onclick="openStoryCardModal('natal')">📸 生成 IG 限動圖卡</button>
+            <button class="shop-btn secondary" onclick="openVipModal()">🔒 十行星流年</button>
           </div>
         </div>
       </section>
@@ -1478,7 +1547,7 @@
       </section>
     </div>
 
-    <!-- 新增：雙人星座愛情／友情合盤計算機 -->
+    <!-- 雙人星座愛情／友情合盤計算機 -->
     <section class="luxury-card rose-accent synastry-section" id="synastrySection">
       <div class="card-header-row">
         <div>
@@ -1508,9 +1577,11 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 0.6rem;">
-            <button class="btn-rose" style="flex: 1;" onclick="calculateSynastry()">✨ 立即測算雙人契合度</button>
-            <button class="shop-btn" style="flex: 0.65;" onclick="copySynastryResult()">📋 複製分享文案</button>
+          <button class="btn-rose" style="width: 100%;" onclick="calculateSynastry()">✨ 立即測算雙人契合度</button>
+
+          <div class="pair-action-grid">
+            <button class="btn-ig-story" onclick="openStoryCardModal('synastry')">📸 生成限動合盤卡</button>
+            <button class="shop-btn" onclick="copySynastryResult()">📋 複製文字結果</button>
           </div>
         </div>
 
@@ -1602,8 +1673,32 @@
     </section>
 
     <footer>
-      ✦ CELESTIA 星空探索 ｜ 個人本命星盤解析・雙人愛情友情合盤・十二星座心理維度 ✦
+      ✦ CELESTIA 星空探索 ｜ 個人本命星盤解析・雙人愛情友情合盤・一鍵生成 IG 限動圖卡 ✦
     </footer>
+  </div>
+
+  <!-- IG 限動分享圖卡預覽與下載彈窗 -->
+  <div id="storyModal" class="modal-overlay" onclick="closeStoryModal(event)">
+    <div class="modal-box story-modal-box" onclick="event.stopPropagation()">
+      <h3>📸 專屬 IG 限動分享圖卡（9:16 高畫質）</h3>
+      <p style="color: var(--text-secondary); font-size: 0.82rem;">
+        已為你即時繪製塔羅星象風限動海報，下載後可直接發佈至 IG 限時動態或 LINE 分享！
+      </p>
+
+      <div class="story-type-tabs">
+        <button class="mode-btn active love" id="storyTabNatal" onclick="switchStoryTemplate('natal')">🪐 個人本命星盤卡</button>
+        <button class="mode-btn" id="storyTabSynastry" onclick="switchStoryTemplate('synastry')">💞 雙人合盤速配卡</button>
+      </div>
+
+      <div class="story-preview-frame">
+        <img id="storyPreviewImg" alt="IG 限動分享圖卡預覽">
+      </div>
+
+      <div class="story-modal-actions">
+        <button class="back-btn" onclick="document.getElementById('storyModal').style.display='none'">關閉</button>
+        <button class="btn-gold" onclick="downloadStoryCard()">⬇️ 下載高清 IG 限動圖卡 (.png)</button>
+      </div>
+    </div>
   </div>
 
   <!-- VIP 會員升級彈窗 -->
@@ -1996,7 +2091,10 @@
     let detectedSunIndex = 1;
     let currentCategoryKey = "personality";
     let vipUnlocked = false;
-    let synastryMode = "love"; // 'love' | 'friend'
+    let synastryMode = "love";
+    let currentStoryType = "natal";
+    let currentStoryDataUrl = "";
+    let currentLuckyHex = "#f59e0b";
 
     const gridSection = document.getElementById("gridSection");
     const zodiacGrid = document.getElementById("zodiacGrid");
@@ -2042,13 +2140,360 @@
 
       personAZodiac.innerHTML = optionsHtml;
       personBZodiac.innerHTML = optionsHtml;
-      personAZodiac.value = "0"; // 預設牡羊座
-      personBZodiac.value = "4"; // 預設獅子座
+      personAZodiac.value = "0";
+      personBZodiac.value = "4";
       calculateSynastry();
     }
 
     /* ==========================================
-       4. 雙人星座愛情／友情合盤演算法
+       4. 一鍵生成 9:16 高畫質 IG 限動圖卡引擎 (1080x1920)
+    ========================================== */
+    function openStoryCardModal(type) {
+      currentStoryType = type;
+      switchStoryTemplate(type);
+      document.getElementById("storyModal").style.display = "flex";
+    }
+
+    function closeStoryModal(e) {
+      if (e.target.id === "storyModal") {
+        document.getElementById("storyModal").style.display = "none";
+      }
+    }
+
+    function switchStoryTemplate(type) {
+      currentStoryType = type;
+      const tabNatal = document.getElementById("storyTabNatal");
+      const tabSynastry = document.getElementById("storyTabSynastry");
+
+      if (type === "natal") {
+        tabNatal.classList.add("active", "love");
+        tabSynastry.classList.remove("active", "friend");
+      } else {
+        tabSynastry.classList.add("active", "friend");
+        tabNatal.classList.remove("active", "love");
+      }
+
+      renderStoryCanvas(type);
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function wrapCanvasText(c, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+      const chars = text.split("");
+      let line = "";
+      let lineCount = 0;
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (c.measureText(testLine).width > maxWidth && i > 0) {
+          lineCount++;
+          if (lineCount >= maxLines) {
+            c.fillText(line.slice(0, -1) + "…", x, y);
+            return;
+          }
+          c.fillText(line, x, y);
+          line = chars[i];
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      c.fillText(line, x, y);
+    }
+
+    function renderStoryCanvas(type) {
+      const expCanvas = document.getElementById("storyExportCanvas");
+      const c = expCanvas.getContext("2d");
+      const W = 1080;
+      const H = 1920;
+
+      // 1. 深邃夜空漸層底色
+      const bgGrad = c.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#070b1e");
+      bgGrad.addColorStop(0.45, type === "natal" ? "#161238" : "#241033");
+      bgGrad.addColorStop(1, "#050712");
+      c.fillStyle = bgGrad;
+      c.fillRect(0, 0, W, H);
+
+      // 2. 光暈星雲
+      const glow1 = c.createRadialGradient(220, 320, 20, 220, 320, 480);
+      glow1.addColorStop(0, type === "natal" ? "rgba(168, 85, 247, 0.28)" : "rgba(251, 113, 133, 0.3)");
+      glow1.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = glow1;
+      c.fillRect(0, 0, W, H);
+
+      const glow2 = c.createRadialGradient(860, 1520, 20, 860, 1520, 520);
+      glow2.addColorStop(0, "rgba(245, 196, 81, 0.22)");
+      glow2.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = glow2;
+      c.fillRect(0, 0, W, H);
+
+      // 3. 隨機星辰光點
+      for (let i = 0; i < 120; i++) {
+        const sx = (i * 197) % W;
+        const sy = (i * 353) % H;
+        const sr = (i % 3) + 1.2;
+        c.beginPath();
+        c.arc(sx, sy, sr, 0, Math.PI * 2);
+        c.fillStyle = i % 3 === 0 ? "rgba(254, 240, 138, 0.75)" : "rgba(255, 255, 255, 0.45)";
+        c.fill();
+      }
+
+      // 4. 塔羅雙層燙金外框
+      c.strokeStyle = "rgba(245, 196, 81, 0.55)";
+      c.lineWidth = 3;
+      drawRoundRect(c, 56, 68, W - 112, H - 136, 44);
+      c.stroke();
+
+      c.strokeStyle = "rgba(245, 196, 81, 0.22)";
+      c.lineWidth = 1.5;
+      drawRoundRect(c, 74, 86, W - 148, H - 172, 34);
+      c.stroke();
+
+      // 5. 頂部品牌標題
+      c.textAlign = "center";
+      c.fillStyle = "#f5c451";
+      c.font = "bold 36px Cinzel, serif";
+      c.fillText("✦  C E L E S T I A  ✦", W / 2, 165);
+
+      c.fillStyle = "#cbd5e1";
+      c.font = "28px 'Noto Sans TC', sans-serif";
+      c.fillText(type === "natal" ? "個人專屬本命星盤 & 今日能量頻率" : "雙人星座靈魂契合度測算報告", W / 2, 218);
+
+      if (type === "natal") {
+        // === 模板 A：個人本命星盤 IG 限動卡 ===
+        const sunText = document.getElementById("chartSunSign").textContent;
+        const moonText = document.getElementById("chartMoonSign").textContent;
+        const ascText = document.getElementById("chartAscSign").textContent;
+        const sunDesc = document.getElementById("chartSunDesc").textContent;
+        const birthDate = document.getElementById("birthDateInput").value || "1998-05-15";
+
+        // 中央星盤幾何羅盤裝飾
+        c.save();
+        c.translate(W / 2, 460);
+        c.strokeStyle = "rgba(245, 196, 81, 0.42)";
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.arc(0, 0, 165, 0, Math.PI * 2);
+        c.stroke();
+
+        c.setLineDash([8, 8]);
+        c.beginPath();
+        c.arc(0, 0, 136, 0, Math.PI * 2);
+        c.stroke();
+        c.setLineDash([]);
+
+        c.fillStyle = "rgba(245, 196, 81, 0.14)";
+        c.beginPath();
+        c.arc(0, 0, 110, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = "#fef08a";
+        c.font = "bold 96px serif";
+        c.fillText(sunText.split(" ")[0], 0, 32);
+        c.restore();
+
+        c.fillStyle = "#ffffff";
+        c.font = "bold 56px 'Noto Serif TC', serif";
+        c.fillText(sunText, W / 2, 695);
+
+        c.fillStyle = "#94a3b8";
+        c.font = "28px 'Noto Sans TC', sans-serif";
+        c.fillText(`星盤誕生印記：${birthDate}`, W / 2, 748);
+
+        // 三巨頭卡片（太陽、月亮、上升）
+        const pillars = [
+          { role: "☀️ 太陽星座", val: sunText, sub: "核心天賦" },
+          { role: "🌙 月亮星座", val: moonText, sub: "內在情感" },
+          { role: "⬆️ 上升星座", val: ascText, sub: "外在氣場" }
+        ];
+
+        pillars.forEach((p, idx) => {
+          const cardW = 286;
+          const cardX = 96 + idx * 302;
+          const cardY = 805;
+
+          c.fillStyle = "rgba(15, 23, 46, 0.85)";
+          drawRoundRect(c, cardX, cardY, cardW, 210, 24);
+          c.fill();
+          c.strokeStyle = "rgba(192, 132, 252, 0.45)";
+          c.lineWidth = 2;
+          c.stroke();
+
+          c.fillStyle = "#d8b4fe";
+          c.font = "24px 'Noto Sans TC', sans-serif";
+          c.fillText(p.role, cardX + cardW / 2, cardY + 54);
+
+          c.fillStyle = "#fef08a";
+          c.font = "bold 40px 'Noto Serif TC', serif";
+          c.fillText(p.val, cardX + cardW / 2, cardY + 122);
+
+          c.fillStyle = "#94a3b8";
+          c.font = "22px 'Noto Sans TC', sans-serif";
+          c.fillText(p.sub, cardX + cardW / 2, cardY + 172);
+        });
+
+        // 靈魂特質摘要卡
+        c.fillStyle = "rgba(12, 18, 38, 0.85)";
+        drawRoundRect(c, 96, 1055, W - 192, 240, 26);
+        c.fill();
+        c.strokeStyle = "rgba(245, 196, 81, 0.35)";
+        c.stroke();
+
+        c.fillStyle = "#f5c451";
+        c.font = "bold 30px 'Noto Serif TC', serif";
+        c.fillText("✦ 本命靈魂關鍵字 ✦", W / 2, 1112);
+
+        c.fillStyle = "#f1f5f9";
+        c.font = "30px 'Noto Sans TC', sans-serif";
+        wrapCanvasText(c, sunDesc, W / 2, 1172, W - 270, 48, 3);
+
+        // 今日幸運色卡片
+        const luckyTitle = document.getElementById("luckyColorName").textContent;
+        const luckyAdvice = document.getElementById("luckyAdvice").textContent;
+
+        c.fillStyle = "rgba(18, 26, 52, 0.9)";
+        drawRoundRect(c, 96, 1335, W - 192, 340, 28);
+        c.fill();
+        c.strokeStyle = "rgba(245, 196, 81, 0.45)";
+        c.stroke();
+
+        // 幸運色圓形色票
+        c.beginPath();
+        c.arc(215, 1455, 58, 0, Math.PI * 2);
+        c.fillStyle = currentLuckyHex;
+        c.fill();
+        c.lineWidth = 4;
+        c.strokeStyle = "#ffffff";
+        c.stroke();
+
+        c.textAlign = "left";
+        c.fillStyle = "#fef08a";
+        c.font = "bold 34px 'Noto Serif TC', serif";
+        c.fillText(luckyTitle, 305, 1445);
+
+        c.fillStyle = "#cbd5e1";
+        c.font = "26px 'Noto Sans TC', sans-serif";
+        wrapCanvasText(c, luckyAdvice, 305, 1495, 620, 40, 3);
+
+      } else {
+        // === 模板 B：雙人星座愛情／友情合盤 IG 限動卡 ===
+        const idxA = parseInt(personAZodiac.value, 10);
+        const idxB = parseInt(personBZodiac.value, 10);
+        const zA = zodiacData[idxA];
+        const zB = zodiacData[idxB];
+        const score = document.getElementById("synastryScoreNum").textContent;
+        const headline = document.getElementById("synastryHeadline").textContent.split("｜")[1] || "靈魂契合拍檔";
+        const subline = document.getElementById("synastrySubline").textContent;
+        const tipText = document.getElementById("insight2Text").textContent;
+        const isLove = synastryMode === "love";
+
+        // 雙方星座雙星環
+        const drawStarNode = (cx, cy, zObj) => {
+          c.fillStyle = "rgba(18, 26, 54, 0.9)";
+          c.beginPath();
+          c.arc(cx, cy, 118, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = isLove ? "#fb7185" : "#38bdf8";
+          c.lineWidth = 3;
+          c.stroke();
+
+          c.textAlign = "center";
+          c.fillStyle = "#fef08a";
+          c.font = "86px serif";
+          c.fillText(zObj.symbol, cx, cy + 16);
+
+          c.fillStyle = "#ffffff";
+          c.font = "bold 34px 'Noto Serif TC', serif";
+          c.fillText(zObj.name, cx, cy + 170);
+        };
+
+        drawStarNode(285, 430, zA);
+        drawStarNode(795, 430, zB);
+
+        c.fillStyle = isLove ? "#fb7185" : "#38bdf8";
+        c.font = "bold 54px sans-serif";
+        c.fillText(isLove ? "♥" : "✦", W / 2, 448);
+
+        // 中央契合度大圓環
+        c.fillStyle = isLove ? "rgba(225, 29, 72, 0.18)" : "rgba(2, 132, 199, 0.18)";
+        c.beginPath();
+        c.arc(W / 2, 825, 145, 0, Math.PI * 2);
+        c.fill();
+        c.lineWidth = 5;
+        c.strokeStyle = isLove ? "#fb7185" : "#38bdf8";
+        c.stroke();
+
+        c.fillStyle = "#ffffff";
+        c.font = "bold 82px Cinzel, sans-serif";
+        c.fillText(score, W / 2, 835);
+
+        c.fillStyle = "#fef08a";
+        c.font = "bold 28px 'Noto Sans TC', sans-serif";
+        c.fillText(isLove ? "愛情契合指數" : "友情默契指數", W / 2, 892);
+
+        // 關係標題與解析
+        c.fillStyle = "#fef08a";
+        c.font = "bold 46px 'Noto Serif TC', serif";
+        c.fillText(`「${headline}」`, W / 2, 1060);
+
+        c.fillStyle = "#e2e8f0";
+        c.font = "30px 'Noto Sans TC', sans-serif";
+        wrapCanvasText(c, subline, W / 2, 1135, W - 210, 48, 3);
+
+        // 升溫秘訣卡片
+        c.fillStyle = "rgba(12, 18, 38, 0.88)";
+        drawRoundRect(c, 96, 1320, W - 192, 340, 28);
+        c.fill();
+        c.strokeStyle = "rgba(245, 196, 81, 0.42)";
+        c.lineWidth = 2;
+        c.stroke();
+
+        c.fillStyle = "#f5c451";
+        c.font = "bold 32px 'Noto Serif TC', serif";
+        c.fillText("⚡ 專屬升溫秘訣 & 相處指南", W / 2, 1388);
+
+        c.fillStyle = "#f1f5f9";
+        c.font = "30px 'Noto Sans TC', sans-serif";
+        wrapCanvasText(c, tipText, W / 2, 1458, W - 260, 50, 4);
+      }
+
+      // 6. 底部浮水印
+      c.textAlign = "center";
+      c.fillStyle = "#94a3b8";
+      c.font = "24px 'Noto Sans TC', sans-serif";
+      c.fillText("搜尋「CELESTIA 星空探索」測算你的專屬本命盤與合盤 ✨", W / 2, 1795);
+
+      currentStoryDataUrl = expCanvas.toDataURL("image/png");
+      document.getElementById("storyPreviewImg").src = currentStoryDataUrl;
+    }
+
+    function downloadStoryCard() {
+      if (!currentStoryDataUrl) return;
+      const link = document.createElement("a");
+      const fileName = currentStoryType === "natal"
+        ? "CELESTIA_個人本命星盤限動卡.png"
+        : "CELESTIA_雙人星座合盤限動卡.png";
+      link.download = fileName;
+      link.href = currentStoryDataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* ==========================================
+       5. 雙人星座愛情／友情合盤演算法
     ========================================== */
     function setSynastryMode(mode) {
       synastryMode = mode;
@@ -2091,7 +2536,6 @@
       const pairKey = [zA.elemType, zB.elemType].sort().join("-");
       const isSameSign = idxA === idxB;
 
-      // 依四象組合與愛情/友情模式計算專屬分數與解析
       const matrix = {
         "fire-fire": {
           love: { score: 94, m1: 98, m2: 91, m3: 86, title: "天雷勾動地火的耀眼伴侶", sub: "同為火象星座，熱情直接、節奏同頻，在一起永遠充滿生命力與冒險感。", adv: "雙方都坦率不藏心事，能互相欣賞對方的光芒，遇到困難時能並肩作戰、彼此打氣。", tip: "兩人都很有主見，吵架時記得先給彼此台階下，輪流當傾聽者會讓感情更甜蜜長久。" },
@@ -2103,11 +2547,11 @@
         },
         "air-air": {
           love: { score: 92, m1: 91, m2: 98, m3: 85, title: "靈魂同頻的知己型戀人", sub: "聊天永遠不會冷場，從宇宙哲學到生活趣事都能秒懂彼此的幽默梗。", adv: "給彼此充足的個人空間與自由，像最好的朋友又像戀人，相處輕鬆自在。", tip: "遇到內心脆弱或情緒波動時，別只用理性分析，多給對方一個溫暖的擁抱。" },
-          friend: { score: 97, m1: 96, m2: 99, m3: 92, title: "一拍即合的靈感共鳴挚友", sub: "腦洞大開的最佳損友兼軍師，每次聊天都能激盪出意想不到的新點子。", adv: "包容度極高、不喜歡道德綁架，就算很久沒聯絡，一見面依然像昨天剛聊過。", tip: "把一起討論的創意點子真正落地執行，你們會是很棒的創業或創作搭檔。" }
+          friend: { score: 97, m1: 96, m2: 99, m3: 92, title: "一拍即合的靈感共鳴摯友", sub: "腦洞大開的最佳損友兼軍師，每次聊天都能激盪出意想不到的新點子。", adv: "包容度極高、不喜歡道德綁架，就算很久沒聯絡，一見面依然像昨天剛聊過。", tip: "把一起討論的創意點子真正落地執行，你們會是很棒的創業或創作搭檔。" }
         },
         "water-water": {
           love: { score: 95, m1: 96, m2: 93, m3: 92, title: "不用多說就能懂的深情伴侶", sub: "情感細膩且共情力極強，一個眼神就能察覺對方的情緒起伏與溫柔需求。", adv: "願意為愛全心付出，能打造充滿儀式感與心靈歸屬感的親密關係。", tip: "別把所有情緒都悶在心裡猜測，練習直接說出需求，能避免不必要的胡思亂想。" },
-          friend: { score: 94, m1: 90, m2: 96, m3: 95, title: "最懂彼此心事的療癒系閨蜜／知己", sub: "擁有極高的同理心與傾聽力，是彼此在深夜裡最安心的情緒避風港。", adv: "記得彼此的每個重要紀念日與小習慣，總能在對方最需要安慰時遞上溫暖。", tip: "一起接觸藝術、音樂或大自然散步，能幫你們把累積的負能量快速清空。" }
+          friend: { score: 94, m1: 90, m2: 96, m3: 95, title: "最懂彼此心事的療癒系知己", sub: "擁有極高的同理心與傾聽力，是彼此在深夜裡最安心的情緒避風港。", adv: "記得彼此的每個重要紀念日與小習慣，總能在對方最需要安慰時遞上溫暖。", tip: "一起接觸藝術、音樂或大自然散步，能幫你們把累積的負能量快速清空。" }
         },
         "air-fire": {
           love: { score: 90, m1: 94, m2: 93, m3: 83, title: "火花四射的創意活力組合", sub: "火象的熱情行動力遇上風象的機智靈感，每天相處都充滿新鮮感與驚喜。", adv: "彼此樂觀開朗、不愛翻舊帳，能一起探索世界、擴大生活圈。", tip: "火象需要明確的偏愛與熱情回應，風象記得多表達在乎，感情會更穩固。" },
@@ -2174,7 +2618,7 @@
     }
 
     /* ==========================================
-       5. 個人命盤推演、幸運色與 7 大解析邏輯
+       6. 個人命盤推演、幸運色與 7 大解析邏輯
     ========================================== */
     function getSunZodiacIndex(month, day) {
       if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 0;
@@ -2235,7 +2679,7 @@
       document.getElementById("waterPct").textContent = `${weights.water}%`;
       document.getElementById("waterBar").style.width = `${weights.water}%`;
 
-      document.getElementById("goToSunDetailBtn").textContent = `查看【${sunZ.name}】7 大解析 →`;
+      document.getElementById("goToSunDetailBtn").textContent = `【${sunZ.name}】7 大解析 →`;
       luckyZodiacSelect.value = sunIdx;
       personAZodiac.value = sunIdx;
       calculateSynastry();
@@ -2272,6 +2716,7 @@
           const finalColor = luckyColorsPool[Math.floor(Math.random() * luckyColorsPool.length)];
           const luckyNum = Math.floor(Math.random() * 9) + 1;
 
+          currentLuckyHex = finalColor.hex;
           swatch.style.backgroundColor = finalColor.hex;
           swatch.style.boxShadow = `0 0 24px ${finalColor.hex}, inset -5px -5px 12px rgba(0,0,0,0.35)`;
           badge.textContent = `${selectedZodiac.symbol} ${selectedZodiac.name}・今日專屬能量色`;
@@ -2378,7 +2823,7 @@
     function goBack() {
       detailView.style.display = "none";
       gridSection.style.display = "block";
-      headerSubtitle.textContent = "解讀星辰運行的隱密語言——推演個人本命盤、雙人愛情友情合盤，探索十二星座 7 大心理維度";
+      headerSubtitle.textContent = "解讀星辰運行的隱密語言——推演個人本命盤、雙人愛情友情合盤，一鍵生成 IG 限動美圖";
     }
 
     initApp();
