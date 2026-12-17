@@ -18,6 +18,7 @@
       --mystic-violet: #9333ea;
       --rose-accent: #fb7185;
       --cyan-accent: #38bdf8;
+      --emerald-accent: #34d399;
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
@@ -130,7 +131,7 @@
       color: var(--gold-light);
     }
 
-    /* 黑膠唱片懸浮 Suno 音樂控制器 */
+    /* 黑膠唱片懸浮背景音樂控制器 */
     .music-widget {
       display: flex;
       align-items: center;
@@ -244,9 +245,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1.5rem;
-      background: linear-gradient(90deg, rgba(18, 25, 52, 0.78) 0%, rgba(44, 22, 74, 0.58) 100%);
+      background: linear-gradient(90deg, rgba(16, 24, 54, 0.85) 0%, rgba(36, 24, 68, 0.72) 100%);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(245, 196, 81, 0.25);
+      border: 1px solid rgba(245, 196, 81, 0.28);
       border-radius: 20px;
       padding: 1.25rem 2rem;
       margin-bottom: 1.5rem;
@@ -358,21 +359,74 @@
       top: 0;
       left: 8%;
       right: 8%;
-      height: 1px;
+      height: 2px;
       background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-      opacity: 0.7;
+      opacity: 0.85;
     }
 
+    /* ==========================================
+       五大區塊專屬獨立色系配置
+    ========================================== */
+    /* 1. 🪐 個人本命星盤區 — 神秘星雲紫 */
+    .luxury-card.violet-accent {
+      background: linear-gradient(155deg, rgba(46, 20, 82, 0.88) 0%, rgba(18, 13, 44, 0.92) 100%);
+      border-color: rgba(192, 132, 252, 0.42);
+      box-shadow: 0 16px 40px rgba(46, 16, 101, 0.35), inset 0 1px 0 rgba(216, 180, 254, 0.18);
+    }
     .luxury-card.violet-accent::before {
       background: linear-gradient(90deg, transparent, #c084fc, transparent);
     }
 
+    /* 2. 🎨 今日幸運色與開運能量區 — 曜金琥珀黃 */
+    .luxury-card.gold-accent {
+      background: linear-gradient(155deg, rgba(66, 42, 12, 0.88) 0%, rgba(28, 19, 12, 0.92) 100%);
+      border-color: rgba(245, 196, 81, 0.45);
+      box-shadow: 0 16px 40px rgba(120, 53, 15, 0.3), inset 0 1px 0 rgba(254, 240, 138, 0.18);
+    }
+    .luxury-card.gold-accent::before {
+      background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+    }
+
+    /* 3. 🃏 每日宇宙塔羅抽牌區 — 極光幻藍青 */
+    .luxury-card.tarot-accent {
+      background: linear-gradient(135deg, rgba(10, 48, 72, 0.9) 0%, rgba(11, 24, 54, 0.94) 100%);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 40px rgba(12, 74, 110, 0.32), inset 0 1px 0 rgba(125, 211, 252, 0.18);
+    }
+    .luxury-card.tarot-accent::before {
+      background: linear-gradient(90deg, transparent, #38bdf8, #7dd3fc, transparent);
+    }
+
+    /* 4. 💞 雙人愛情／友情合盤區 — 微醺玫瑰粉 */
+    .luxury-card.rose-accent {
+      background: linear-gradient(135deg, rgba(72, 16, 44, 0.88) 0%, rgba(34, 12, 42, 0.92) 100%);
+      border-color: rgba(251, 113, 133, 0.45);
+      box-shadow: 0 16px 40px rgba(136, 19, 55, 0.32), inset 0 1px 0 rgba(253, 164, 175, 0.18);
+    }
     .luxury-card.rose-accent::before {
       background: linear-gradient(90deg, transparent, #fb7185, transparent);
     }
 
-    .luxury-card.tarot-accent::before {
-      background: linear-gradient(90deg, transparent, #38bdf8, #f5c451, transparent);
+    /* 5. 🌟 十二星座聖殿區 — 翡翠星夜綠 */
+    .sanctuary-wrapper {
+      background: linear-gradient(160deg, rgba(10, 50, 44, 0.78) 0%, rgba(7, 22, 30, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      border-radius: 22px;
+      padding: 1.55rem 1.7rem 1.75rem;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(6, 78, 59, 0.3), inset 0 1px 0 rgba(110, 231, 183, 0.15);
+    }
+    .sanctuary-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #34d399, transparent);
+      opacity: 0.85;
     }
 
     .card-header-row {
@@ -394,6 +448,7 @@
     }
 
     .violet-accent .card-kicker { color: #d8b4fe; }
+    .gold-accent .card-kicker { color: #fcd34d; }
     .rose-accent .card-kicker { color: #fda4af; }
     .tarot-accent .card-kicker { color: #7dd3fc; }
 
@@ -406,7 +461,8 @@
 
     .card-desc {
       font-size: 0.84rem;
-      color: var(--text-muted);
+      color: #dbeafe;
+      opacity: 0.82;
       margin-top: 0.15rem;
     }
 
@@ -415,8 +471,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
       font-size: 0.74rem;
@@ -424,9 +480,9 @@
     }
 
     .reset-mem-btn {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       border: none;
-      color: #cbd5e1;
+      color: #e2e8f0;
       font-size: 0.7rem;
       padding: 0.12rem 0.45rem;
       border-radius: 999px;
@@ -435,7 +491,7 @@
     }
 
     .reset-mem-btn:hover {
-      background: rgba(251, 113, 133, 0.3);
+      background: rgba(251, 113, 133, 0.35);
       color: #ffffff;
     }
 
@@ -447,9 +503,9 @@
     }
 
     .form-input {
-      background: rgba(6, 10, 24, 0.88);
+      background: rgba(6, 10, 24, 0.85);
       color: var(--text-primary);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 0.58rem 0.85rem;
       border-radius: 10px;
       font-size: 0.88rem;
@@ -479,7 +535,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.32);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -556,7 +612,7 @@
       flex-direction: column;
       gap: 0.9rem;
       padding-top: 1rem;
-      border-top: 1px solid rgba(216, 180, 254, 0.2);
+      border-top: 1px solid rgba(216, 180, 254, 0.25);
     }
 
     .chart-summary-grid {
@@ -566,8 +622,8 @@
     }
 
     .planet-card {
-      background: rgba(7, 11, 26, 0.78);
-      border: 1px solid rgba(168, 85, 247, 0.28);
+      background: rgba(10, 8, 28, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.32);
       border-radius: 12px;
       padding: 0.8rem 0.9rem;
     }
@@ -600,8 +656,8 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.75rem;
-      background: rgba(7, 11, 26, 0.65);
-      border: 1px solid var(--border-subtle);
+      background: rgba(10, 8, 28, 0.65);
+      border: 1px solid rgba(192, 132, 252, 0.2);
       border-radius: 12px;
       padding: 0.7rem 0.9rem;
     }
@@ -617,7 +673,7 @@
     .bar-track {
       width: 100%;
       height: 5px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -642,7 +698,7 @@
       justify-content: space-between;
       gap: 0.9rem;
       padding-top: 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(251, 191, 36, 0.25);
       flex: 1;
     }
 
@@ -665,9 +721,9 @@
 
     .lucky-badge {
       display: inline-block;
-      background: rgba(245, 196, 81, 0.14);
+      background: rgba(245, 196, 81, 0.16);
       color: var(--gold-light);
-      border: 1px solid rgba(245, 196, 81, 0.3);
+      border: 1px solid rgba(245, 196, 81, 0.35);
       font-size: 0.72rem;
       padding: 0.1rem 0.6rem;
       border-radius: 999px;
@@ -688,8 +744,8 @@
     }
 
     .shop-recommend-card {
-      background: rgba(6, 10, 24, 0.78);
-      border: 1px solid rgba(245, 196, 81, 0.26);
+      background: rgba(20, 14, 8, 0.78);
+      border: 1px solid rgba(245, 196, 81, 0.32);
       border-radius: 12px;
       padding: 0.75rem 0.95rem;
       display: flex;
@@ -719,7 +775,7 @@
 
     .shop-btn {
       flex: 1;
-      background: rgba(245, 196, 81, 0.12);
+      background: rgba(245, 196, 81, 0.14);
       border: 1px solid var(--gold-border);
       color: var(--gold-light);
       padding: 0.42rem 0.7rem;
@@ -738,8 +794,8 @@
     }
 
     .shop-btn.secondary {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
       color: #7dd3fc;
     }
 
@@ -749,12 +805,10 @@
     }
 
     /* ==========================================
-       每日宇宙塔羅抽牌占卜專區 (3D 翻牌互動)
+       每日宇宙塔羅抽牌占卜專區 (極光幻藍青)
     ========================================== */
     .tarot-section {
       margin-bottom: 1.6rem;
-      background: linear-gradient(135deg, rgba(16, 22, 52, 0.82) 0%, rgba(28, 18, 62, 0.72) 100%);
-      border-color: rgba(56, 189, 248, 0.32);
     }
 
     .tarot-workspace {
@@ -769,8 +823,8 @@
       flex-direction: column;
       align-items: center;
       gap: 0.9rem;
-      background: rgba(6, 10, 24, 0.65);
-      border: 1px solid rgba(245, 196, 81, 0.22);
+      background: rgba(5, 18, 34, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 16px;
       padding: 1.25rem 1rem;
     }
@@ -813,24 +867,23 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
     }
 
-    /* 塔羅牌背（燙金星象陣） */
     .tarot-back {
-      background: radial-gradient(circle at center, #251a4c 0%, #0d1228 85%);
-      border: 2px solid rgba(245, 196, 81, 0.65);
+      background: radial-gradient(circle at center, #0e3a5c 0%, #09152b 85%);
+      border: 2px solid rgba(56, 189, 248, 0.7);
     }
 
     .tarot-back::before {
       content: "";
       position: absolute;
       inset: 7px;
-      border: 1px dashed rgba(245, 196, 81, 0.42);
+      border: 1px dashed rgba(125, 211, 252, 0.45);
       border-radius: 9px;
     }
 
     .tarot-back-sigil {
       font-size: 2rem;
-      color: var(--gold-light);
-      text-shadow: 0 0 14px rgba(245, 196, 81, 0.75);
+      color: #bae6fd;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
       margin-bottom: 0.35rem;
     }
 
@@ -838,13 +891,12 @@
       font-family: "Cinzel", serif;
       font-size: 0.64rem;
       letter-spacing: 2px;
-      color: var(--gold-primary);
+      color: #7dd3fc;
     }
 
-    /* 塔羅牌面（抽中後顯示） */
     .tarot-front {
-      background: linear-gradient(170deg, #1f193c 0%, #0b1024 100%);
-      border: 2px solid #f5c451;
+      background: linear-gradient(170deg, #0f2c48 0%, #081226 100%);
+      border: 2px solid #38bdf8;
       transform: rotateY(180deg);
       text-align: center;
       justify-content: space-between;
@@ -854,7 +906,7 @@
     .tarot-num {
       font-family: "Cinzel", serif;
       font-size: 0.72rem;
-      color: var(--gold-primary);
+      color: #7dd3fc;
       letter-spacing: 1.5px;
     }
 
@@ -879,20 +931,20 @@
       font-size: 0.68rem;
       padding: 0.1rem 0.45rem;
       border-radius: 999px;
-      background: rgba(245, 196, 81, 0.18);
-      color: var(--gold-light);
-      border: 1px solid rgba(245, 196, 81, 0.35);
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
 
     .tarot-orientation-pill.rev {
-      background: rgba(168, 85, 247, 0.22);
+      background: rgba(168, 85, 247, 0.24);
       color: #e9d5ff;
       border-color: rgba(192, 132, 252, 0.45);
     }
 
     .tarot-reading-panel {
-      background: rgba(7, 11, 26, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(5, 16, 32, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 16px;
       padding: 1.35rem 1.5rem;
       display: flex;
@@ -907,13 +959,13 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       padding-bottom: 0.8rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.18);
     }
 
     .tarot-reading-header h3 {
       font-family: "Noto Serif TC", serif;
       font-size: 1.24rem;
-      color: var(--gold-light);
+      color: #bae6fd;
     }
 
     .tarot-keywords {
@@ -923,12 +975,12 @@
     }
 
     .tarot-oracle-quote {
-      background: rgba(245, 196, 81, 0.08);
-      border-left: 3px solid var(--gold-primary);
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 3px solid #38bdf8;
       padding: 0.65rem 0.9rem;
       border-radius: 0 10px 10px 0;
       font-size: 0.9rem;
-      color: #fef9c3;
+      color: #e0f2fe;
       font-weight: 500;
     }
 
@@ -944,17 +996,17 @@
       flex-wrap: wrap;
     }
 
-    /* 雙人星座愛情／友情合盤計算機 */
+    /* ==========================================
+       雙人星座愛情／友情合盤計算機 (微醺玫瑰粉)
+    ========================================== */
     .synastry-section {
-      margin-bottom: 2.3rem;
-      background: linear-gradient(135deg, rgba(22, 24, 52, 0.78) 0%, rgba(44, 18, 48, 0.65) 100%);
-      border-color: rgba(251, 113, 133, 0.32);
+      margin-bottom: 1.8rem;
     }
 
     .mode-switch-group {
       display: inline-flex;
-      background: rgba(6, 10, 24, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(20, 8, 22, 0.85);
+      border: 1px solid rgba(251, 113, 133, 0.25);
       border-radius: 999px;
       padding: 0.25rem;
       gap: 0.25rem;
@@ -998,8 +1050,8 @@
     }
 
     .pair-picker-box {
-      background: rgba(7, 11, 26, 0.72);
-      border: 1px solid rgba(251, 113, 133, 0.22);
+      background: rgba(24, 8, 24, 0.72);
+      border: 1px solid rgba(251, 113, 133, 0.28);
       border-radius: 16px;
       padding: 1.25rem;
       display: flex;
@@ -1052,8 +1104,8 @@
     }
 
     .synastry-result-board {
-      background: rgba(7, 11, 26, 0.78);
-      border: 1px solid rgba(245, 196, 81, 0.25);
+      background: rgba(24, 8, 24, 0.78);
+      border: 1px solid rgba(251, 113, 133, 0.28);
       border-radius: 16px;
       padding: 1.25rem 1.45rem;
       display: flex;
@@ -1067,7 +1119,7 @@
       justify-content: space-between;
       gap: 1.2rem;
       padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(253, 164, 175, 0.16);
     }
 
     .score-ring-box {
@@ -1080,18 +1132,18 @@
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(251, 113, 133, 0.22), rgba(15, 23, 42, 0.95));
+      background: radial-gradient(circle, rgba(251, 113, 133, 0.26), rgba(20, 8, 24, 0.95));
       border: 2px solid #fb7185;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 22px rgba(251, 113, 133, 0.35);
+      box-shadow: 0 0 22px rgba(251, 113, 133, 0.38);
       flex-shrink: 0;
     }
 
     .score-circle.friend-mode {
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.95));
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24), rgba(15, 23, 42, 0.95));
       border-color: #38bdf8;
       box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
     }
@@ -1106,13 +1158,13 @@
 
     .score-unit {
       font-size: 0.66rem;
-      color: var(--gold-light);
+      color: #fecdd3;
     }
 
     .pair-headline h3 {
       font-family: "Noto Serif TC", serif;
       font-size: 1.18rem;
-      color: var(--gold-light);
+      color: #fecdd3;
       margin-bottom: 0.2rem;
     }
 
@@ -1134,8 +1186,8 @@
     }
 
     .insight-pill-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 10px;
       padding: 0.7rem 0.85rem;
       font-size: 0.82rem;
@@ -1150,7 +1202,9 @@
       font-size: 0.84rem;
     }
 
-    /* 十二星座聖殿區 */
+    /* ==========================================
+       十二星座聖殿區 (翡翠星夜綠)
+    ========================================== */
     .sanctuary-header {
       display: flex;
       justify-content: space-between;
@@ -1159,7 +1213,7 @@
       gap: 1rem;
       margin-bottom: 1.25rem;
       padding-bottom: 0.8rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.25);
     }
 
     .sanctuary-title-group {
@@ -1171,7 +1225,7 @@
     .sanctuary-title-group h2 {
       font-family: "Noto Serif TC", serif;
       font-size: 1.38rem;
-      color: #ffffff;
+      color: #ecfdf5;
       letter-spacing: 1.2px;
     }
 
@@ -1179,7 +1233,7 @@
       font-family: "Cinzel", serif;
       font-size: 0.75rem;
       letter-spacing: 2px;
-      color: var(--gold-primary);
+      color: #6ee7b7;
     }
 
     .filter-pills {
@@ -1189,9 +1243,9 @@
     }
 
     .filter-pill {
-      background: rgba(15, 22, 44, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-secondary);
+      background: rgba(6, 28, 26, 0.8);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: #d1fae5;
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -1200,14 +1254,14 @@
     }
 
     .filter-pill:hover {
-      border-color: var(--gold-primary);
-      color: var(--gold-light);
+      border-color: #34d399;
+      color: #ffffff;
     }
 
     .filter-pill.active {
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #090d1e;
-      border-color: var(--gold-primary);
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #022c22;
+      border-color: #34d399;
       font-weight: 700;
     }
 
@@ -1218,9 +1272,9 @@
     }
 
     .zodiac-card {
-      background: linear-gradient(165deg, rgba(22, 31, 62, 0.75) 0%, rgba(10, 15, 34, 0.9) 100%);
+      background: linear-gradient(165deg, rgba(14, 42, 42, 0.82) 0%, rgba(8, 18, 28, 0.94) 100%);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.22);
       border-radius: 18px;
       padding: 1.35rem 0.75rem 1.2rem;
       text-align: center;
@@ -1235,7 +1289,7 @@
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.14);
       border-radius: 13px;
       pointer-events: none;
       transition: border-color 0.28s;
@@ -1243,9 +1297,9 @@
 
     .zodiac-card:hover {
       transform: translateY(-6px);
-      background: linear-gradient(165deg, rgba(35, 48, 92, 0.88) 0%, rgba(15, 21, 48, 0.96) 100%);
-      border-color: rgba(245, 196, 81, 0.7);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 196, 81, 0.22);
+      background: linear-gradient(165deg, rgba(20, 64, 58, 0.92) 0%, rgba(10, 26, 36, 0.98) 100%);
+      border-color: rgba(52, 211, 153, 0.75);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(52, 211, 153, 0.25);
     }
 
     .zodiac-card:hover::after {
@@ -1256,7 +1310,8 @@
       font-family: "Cinzel", serif;
       font-size: 0.66rem;
       letter-spacing: 2px;
-      color: var(--text-muted);
+      color: #a7f3d0;
+      opacity: 0.75;
       display: block;
       margin-bottom: 0.45rem;
     }
@@ -1266,8 +1321,8 @@
       height: 54px;
       margin: 0 auto 0.55rem;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 196, 81, 0.18) 0%, rgba(245, 196, 81, 0.02) 70%);
-      border: 1px solid rgba(245, 196, 81, 0.26);
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, rgba(245, 196, 81, 0.04) 70%);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1277,7 +1332,7 @@
     .zodiac-card:hover .symbol-halo {
       transform: scale(1.08);
       border-color: var(--gold-primary);
-      box-shadow: 0 0 18px rgba(245, 196, 81, 0.35);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.38);
     }
 
     .zodiac-symbol {
@@ -1296,7 +1351,8 @@
 
     .zodiac-date {
       font-size: 0.76rem;
-      color: var(--text-muted);
+      color: #a7f3d0;
+      opacity: 0.8;
       margin-bottom: 0.55rem;
     }
 
@@ -1305,9 +1361,9 @@
       padding: 0.15rem 0.6rem;
       font-size: 0.7rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(6, 28, 26, 0.75);
       color: #fde68a;
-      border: 1px solid rgba(245, 196, 81, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.28);
     }
 
     /* 單一星座深度解析頁 */
@@ -1317,9 +1373,9 @@
     }
 
     .detail-hero-card {
-      background: linear-gradient(135deg, rgba(22, 31, 62, 0.85), rgba(46, 22, 78, 0.58));
+      background: linear-gradient(135deg, rgba(16, 56, 52, 0.88), rgba(24, 32, 68, 0.75));
       backdrop-filter: blur(20px);
-      border: 1px solid var(--gold-border);
+      border: 1px solid rgba(52, 211, 153, 0.45);
       border-radius: 20px;
       padding: 1.4rem 2rem;
       margin-bottom: 1.4rem;
@@ -1340,7 +1396,7 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 196, 81, 0.24), rgba(168, 85, 247, 0.12));
+      background: radial-gradient(circle, rgba(245, 196, 81, 0.24), rgba(52, 211, 153, 0.15));
       border: 1px solid var(--gold-primary);
       display: flex;
       align-items: center;
@@ -1353,7 +1409,7 @@
       font-family: "Cinzel", serif;
       font-size: 0.74rem;
       letter-spacing: 3px;
-      color: var(--gold-primary);
+      color: #6ee7b7;
       display: block;
     }
 
@@ -1369,7 +1425,7 @@
     }
 
     .back-btn {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-primary);
       border: 1px solid var(--gold-border);
       padding: 0.58rem 1.2rem;
@@ -1399,10 +1455,10 @@
     }
 
     .tab-btn {
-      background: var(--glass-surface);
+      background: rgba(12, 34, 42, 0.8);
       backdrop-filter: blur(12px);
       color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(52, 211, 153, 0.25);
       padding: 0.85rem 1.1rem;
       border-radius: 12px;
       cursor: pointer;
@@ -1427,7 +1483,7 @@
     }
 
     .tab-btn.vip-tab {
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(245, 196, 81, 0.14));
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.32), rgba(245, 196, 81, 0.16));
       border-color: rgba(192, 132, 252, 0.55);
       color: #f3e8ff;
     }
@@ -1438,9 +1494,9 @@
     }
 
     .content-box {
-      background: var(--glass-surface);
+      background: rgba(10, 28, 36, 0.84);
       backdrop-filter: blur(20px);
-      border: 1px solid rgba(245, 196, 81, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.32);
       border-radius: 20px;
       padding: 2.2rem 2.5rem;
       min-height: 360px;
@@ -1601,6 +1657,7 @@
       .tarot-card-slot { width: 96px; height: 156px; }
       .detail-workspace { grid-template-columns: 1fr; }
       .category-tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .sanctuary-wrapper { padding: 1.15rem 1rem 1.35rem; }
     }
   </style>
 </head>
@@ -1611,7 +1668,7 @@
   <!-- 隱藏的高解析 IG 限動圖卡繪製畫布 (1080 x 1920) -->
   <canvas id="storyExportCanvas" width="1080" height="1920" style="display: none;"></canvas>
 
-  <!-- 隱藏的 Suno 音樂播放器（支援三首自動輪播） -->
+  <!-- 隱藏的背景音樂播放器（支援三首自動輪播） -->
   <audio id="sunoAudio" preload="auto"></audio>
   <input type="file" id="localAudioPicker" accept="audio/*" multiple style="display: none;" onchange="addCustomSongs(event)">
 
@@ -1632,16 +1689,16 @@
     </div>
 
     <div class="music-widget" id="musicWidget">
-      <div class="vinyl-disc" title="Suno 原創原聲帶"></div>
+      <div class="vinyl-disc" title="背景音樂"></div>
       <div class="track-info-box" id="trackTitleTooltip" title="目前播放歌曲">
-        <span class="song-title-text" id="songTitleText">Suno 主題曲 ①</span>
+        <span class="song-title-text" id="songTitleText">背景音樂 ①</span>
         <span class="track-counter" id="trackCounter">(1/3)</span>
       </div>
       <button class="player-ctrl-btn" onclick="prevTrack()" title="上一首">⏮</button>
       <button class="player-ctrl-btn play-main" id="playPauseBtn" onclick="toggleSunoMusic()" title="播放 / 暫停">▶</button>
       <button class="player-ctrl-btn" onclick="nextTrack()" title="下一首">⏭</button>
       <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="65" title="調整音量" oninput="updateMusicVolume()">
-      <button class="upload-song-btn" onclick="document.getElementById('localAudioPicker').click()" title="可一次多選電腦裡的 Suno 歌曲加入輪播">📂 加歌</button>
+      <button class="upload-song-btn" onclick="document.getElementById('localAudioPicker').click()" title="可一次多選電腦裡的音樂加入輪播">📂 加歌</button>
     </div>
   </nav>
 
@@ -1671,7 +1728,7 @@
 
     <!-- 雙欄等高互動儀表板 -->
     <div class="tools-grid" id="toolsAnchor">
-      <!-- 左欄：個人專屬完整星座命盤查詢（支援 localStorage 自動記憶） -->
+      <!-- 左欄：個人專屬完整星座命盤查詢（神秘星雲紫） -->
       <section class="luxury-card violet-accent">
         <div>
           <div class="card-header-row">
@@ -1747,8 +1804,8 @@
         </div>
       </section>
 
-      <!-- 右欄：今日星座幸運色抽籤 + 開運好物推薦 -->
-      <section class="luxury-card">
+      <!-- 右欄：今日星座幸運色抽籤 + 開運好物推薦（曜金琥珀黃） -->
+      <section class="luxury-card gold-accent">
         <div>
           <div class="card-header-row">
             <div>
@@ -1788,7 +1845,7 @@
       </section>
     </div>
 
-    <!-- 新增專區：每日宇宙塔羅抽牌占卜（22 張大阿爾克那正逆位 + 3D 翻牌動畫） -->
+    <!-- 每日宇宙塔羅抽牌占卜專區（極光幻藍青） -->
     <section class="luxury-card tarot-accent tarot-section" id="tarotSection">
       <div class="card-header-row">
         <div>
@@ -1863,7 +1920,7 @@
       </div>
     </section>
 
-    <!-- 雙人星座愛情／友情合盤計算機 -->
+    <!-- 雙人星座愛情／友情合盤計算機（微醺玫瑰粉） -->
     <section class="luxury-card rose-accent synastry-section" id="synastrySection">
       <div class="card-header-row">
         <div>
@@ -1945,8 +2002,8 @@
       </div>
     </section>
 
-    <!-- 畫面一：十二星座聖殿 -->
-    <div id="gridSection">
+    <!-- 畫面一：十二星座聖殿（翡翠星夜綠） -->
+    <div id="gridSection" class="sanctuary-wrapper">
       <div class="sanctuary-header">
         <div class="sanctuary-title-group">
           <h2>🌟 十二星座聖殿</h2>
@@ -2167,12 +2224,12 @@
     animateStarfield();
 
     /* ==========================================
-       2. Suno 三首原創歌曲輪播＋全方位自動播放引擎
+       2. 背景音樂三首輪播＋全方位自動播放引擎
     ========================================== */
     const playlist = [
-      { title: "Suno 主題曲 ①", src: "bgm.mp3" },
-      { title: "Suno 主題曲 ②", src: "bgm2.mp3" },
-      { title: "Suno 主題曲 ③", src: "bgm3.mp3" }
+      { title: "背景音樂 ①", src: "bgm.mp3" },
+      { title: "背景音樂 ②", src: "bgm2.mp3" },
+      { title: "背景音樂 ③", src: "bgm3.mp3" }
     ];
 
     let currentTrackIndex = 0;
@@ -2279,7 +2336,7 @@
       {
         num: "II", name: "女祭司 The High Priestess", icon: "🌙",
         upright: { kw: "靜心洞察・直覺覺醒・智慧沉澱", quote: "「答案不在外界的喧囂裡，靜下來傾聽你內心第一個浮現的直覺。」", career: "適合深度研究、資料分析、幕後規劃與觀察局勢，先看清全貌再出手最穩妥。", love: "用溫柔傾聽取代急著給建議，細膩的陪伴與靈魂共鳴能讓關係更加深厚。" },
-        reversed: { kw: "釋放思慮・走出內耗・適度傾訴", quote: "「別把所有疑問都鎖在心裡反覆推演，適時找信任的人聊聊吧。」", career: "避免過度猶豫或懷疑自己的專業判斷，相信過去累積的經驗並果斷推進。", love: "情緒敏感時容易胡思亂想，直接温和地向對方確認心意，能立刻化解不安。" }
+        reversed: { kw: "釋放思慮・走出內耗・適度傾訴", quote: "「別把所有疑問都鎖在心裡反覆推演，適時找信任的人聊聊吧。」", career: "避免過度猶豫或懷疑自己的專業判斷，相信過去累積的經驗並果斷推進。", love: "情緒敏感時容易胡思亂想，直接溫和地向對方確認心意，能立刻化解不安。" }
       },
       {
         num: "III", name: "皇后 The Empress", icon: "👑",
@@ -2692,7 +2749,6 @@
       personAZodiac.innerHTML = optionsHtml;
       personBZodiac.innerHTML = optionsHtml;
 
-      // 讀取 localStorage 記憶狀態並還原
       const saved = loadSavedState();
 
       if (saved.birthDate) {
@@ -2715,7 +2771,6 @@
         calculateSynastry(false);
       }
 
-      // 若今天已經抽過塔羅牌，自動還原今日神諭
       if (saved.dailyTarot && saved.dailyTarot.dateKey === getTodayDateKey()) {
         applyTarotReadingUI(saved.dailyTarot);
       }
@@ -2806,7 +2861,6 @@
       const W = 1080;
       const H = 1920;
 
-      // 1. 深邃夜空漸層底色
       const bgGrad = c.createLinearGradient(0, 0, W, H);
       bgGrad.addColorStop(0, "#070b1e");
       bgGrad.addColorStop(0.45, type === "natal" ? "#161238" : (type === "tarot" ? "#18133d" : "#241033"));
@@ -2814,7 +2868,6 @@
       c.fillStyle = bgGrad;
       c.fillRect(0, 0, W, H);
 
-      // 2. 光暈星雲
       const glow1 = c.createRadialGradient(220, 320, 20, 220, 320, 480);
       glow1.addColorStop(0, type === "tarot" ? "rgba(56, 189, 248, 0.28)" : (type === "natal" ? "rgba(168, 85, 247, 0.28)" : "rgba(251, 113, 133, 0.3)"));
       glow1.addColorStop(1, "rgba(0,0,0,0)");
@@ -2827,7 +2880,6 @@
       c.fillStyle = glow2;
       c.fillRect(0, 0, W, H);
 
-      // 3. 隨機星辰光點
       for (let i = 0; i < 120; i++) {
         const sx = (i * 197) % W;
         const sy = (i * 353) % H;
@@ -2838,7 +2890,6 @@
         c.fill();
       }
 
-      // 4. 塔羅雙層燙金外框
       c.strokeStyle = "rgba(245, 196, 81, 0.55)";
       c.lineWidth = 3;
       drawRoundRect(c, 56, 68, W - 112, H - 136, 44);
@@ -2849,7 +2900,6 @@
       drawRoundRect(c, 74, 86, W - 148, H - 172, 34);
       c.stroke();
 
-      // 5. 頂部品牌標題
       c.textAlign = "center";
       c.fillStyle = "#f5c451";
       c.font = "bold 36px Cinzel, serif";
@@ -2865,7 +2915,6 @@
       c.fillText(subtitleMap[type], W / 2, 218);
 
       if (type === "natal") {
-        // === 模板 A：個人本命星盤 IG 限動卡 ===
         const sunText = document.getElementById("chartSunSign").textContent;
         const moonText = document.getElementById("chartMoonSign").textContent;
         const ascText = document.getElementById("chartAscSign").textContent;
@@ -2976,13 +3025,11 @@
         wrapCanvasText(c, luckyAdvice, 305, 1495, 620, 40, 3);
 
       } else if (type === "tarot") {
-        // === 模板 B：每日宇宙塔羅牌 IG 限動卡 ===
         const state = currentTarotState || { cardIdx: 17, isReversed: false };
         const cardObj = majorArcanaDeck[state.cardIdx];
         const reading = state.isReversed ? cardObj.reversed : cardObj.upright;
         const posLabel = state.isReversed ? "逆位 REVERSED" : "正位 UPRIGHT";
 
-        // 繪製中央金色塔羅牌卡面
         const cardW = 340;
         const cardH = 510;
         const cardX = (W - cardW) / 2;
@@ -3015,7 +3062,6 @@
         c.font = "bold 26px Cinzel, 'Noto Sans TC', sans-serif";
         c.fillText(posLabel, W / 2, cardY + 455);
 
-        // 牌名與關鍵字
         c.fillStyle = "#ffffff";
         c.font = "bold 52px 'Noto Serif TC', serif";
         c.fillText(cardObj.name, W / 2, 875);
@@ -3024,7 +3070,6 @@
         c.font = "28px 'Noto Sans TC', sans-serif";
         c.fillText(`✦ ${reading.kw} ✦`, W / 2, 932);
 
-        // 宇宙神諭金句框
         c.fillStyle = "rgba(15, 22, 46, 0.88)";
         drawRoundRect(c, 96, 985, W - 192, 240, 26);
         c.fill();
@@ -3040,7 +3085,6 @@
         c.font = "31px 'Noto Serif TC', serif";
         wrapCanvasText(c, reading.quote, W / 2, 1105, W - 260, 48, 3);
 
-        // 感情與行動指引框
         c.fillStyle = "rgba(12, 18, 38, 0.88)";
         drawRoundRect(c, 96, 1265, W - 192, 390, 28);
         c.fill();
@@ -3057,7 +3101,6 @@
         wrapCanvasText(c, reading.love, W / 2, 1392, W - 250, 48, 4);
 
       } else {
-        // === 模板 C：雙人星座愛情／友情合盤 IG 限動卡 ===
         const idxA = parseInt(personAZodiac.value, 10);
         const idxB = parseInt(personBZodiac.value, 10);
         const zA = zodiacData[idxA];
@@ -3134,7 +3177,6 @@
         wrapCanvasText(c, tipText, W / 2, 1458, W - 260, 50, 4);
       }
 
-      // 6. 底部浮水印
       c.textAlign = "center";
       c.fillStyle = "#94a3b8";
       c.font = "24px 'Noto Sans TC', sans-serif";
